@@ -4,58 +4,201 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Refund Policy — Volly</title>
-  <link rel="canonical" href="https://volly.space/refund/">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Volly refund policy.">
+  <link rel="canonical" href="https://volly.space/refund">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --border: #2a2a32;
+      --text: #e8e8ed;
+      --text-muted: #8a8a96;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --radius: 12px;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0c; color: #e8e8ed; line-height: 1.8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
+
     nav {
-      padding: 16px 24px; background: rgba(10,10,12,0.8);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid #2a2a32;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(10, 10, 12, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-size: 20px; font-weight: 700; color: #e8e8ed; text-decoration: none; }
-    .logo span { color: #6366f1; }
-    .back { color: #8a8a96; text-decoration: none; font-size: 14px; }
-    .back:hover { color: #e8e8ed; }
-    main { max-width: 720px; margin: 0 auto; padding: 64px 24px 120px; }
-    h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .updated { font-size: 14px; color: #8a8a96; margin-bottom: 48px; }
-    h2 { font-size: 20px; font-weight: 600; margin-top: 40px; margin-bottom: 12px; }
-    p, li { font-size: 15px; color: #b0b0bc; margin-bottom: 16px; }
-    ul { padding-left: 24px; }
-    li { margin-bottom: 8px; }
-    a { color: #818cf8; }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 140px 24px 80px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+    }
+
+    p { margin: 12px 0; color: var(--text-muted); }
+    p strong { color: var(--text); font-weight: 700; }
+
+    ul {
+      margin: 8px 0 0 18px;
+      color: var(--text-muted);
+    }
+
+    li { margin: 8px 0; }
+
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <nav><div class="nav-inner"><a href="../" class="logo">Volly<span>.</span></a><a href="../" class="back">Home</a></div></nav>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">Volly<span>.</span></a>
+      <a href="/" class="nav-link">Back to home</a>
+    </div>
+  </nav>
+
   <main>
+    <div class="section-label">Refunds</div>
     <h1>Refund Policy</h1>
-    <p class="updated">Last updated: February 9, 2026</p>
+    <div class="updated">Last updated: December 7, 2026</div>
 
-    <h2>Free Trial</h2>
-    <p>Volly offers a 3-day free trial. If the software works fine during the trial period, it means Volly is functioning as intended on your system.</p>
+    <p>Volly includes a <strong>14-day free trial</strong>, with all features available and no payment card required. Please check compatibility with your Mac and connected devices before purchasing. The trial never charges you automatically.</p>
 
-    <h2>30-Day Money-Back Guarantee</h2>
-    <p>If Volly still doesn't meet your expectations after the trial, you can request a full refund within <strong>30 days</strong> of purchase — no questions asked.</p>
+    <h2>After purchase</h2>
+    <p>We do not offer a separate change-of-mind money-back guarantee after purchase, to the extent permitted by law. This does not exclude refunds or other remedies for defective or misdescribed software where required by applicable law.</p>
+    <p>Your non-waivable consumer rights remain unaffected. Refunds are also subject to <a href="https://polar.sh/legal/checkout-buyer-terms">Polar’s buyer terms</a> and applicable payment network rules. Polar, as Merchant of Record, may issue a refund under its policies.</p>
 
-    <h2>After 30 Days</h2>
-    <p>Refunds after the 30-day period are generally not available. For example, we cannot guarantee full compatibility when reinstalling on different hardware at a later date. We encourage you to make your purchase decision based on your experience during the trial period.</p>
+    <h2>How to request a refund</h2>
+    <ul>
+      <li>Use the support details on your Polar receipt for billing and refund questions.</li>
+      <li>Email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a> with the email you used to purchase and your order/receipt details.</li>
+      <li>Include a short description of the problem. Approved refunds are processed through Polar.</li>
+    </ul>
 
-    <h2>How to Request a Refund</h2>
-    <p>To request a refund, email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a> with your order number or the email address used for the purchase. We will process your refund within 5 business days.</p>
+    <h2>Before you open a card dispute</h2>
+    <p>If something goes wrong with a payment, your license key, or compatibility with your setup, please email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a> before filing a dispute (chargeback) with your card issuer. We will look into it promptly and either fix the problem or review any refund that applies.</p>
+    <p>This is a request, not a condition. It does not limit your rights under applicable law, Polar’s buyer terms, or your card issuer’s rules.</p>
 
-    <h2>Refund Method</h2>
-    <p>Refunds are processed by Paddle.com, our payment provider, and will be returned to the original payment method. Processing time depends on your bank or card issuer.</p>
-
-    <h2>Contact</h2>
-    <p>For refund requests or questions, email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
+    <h2>Notes</h2>
+    <ul>
+      <li><strong>Moving to another Mac:</strong> deactivate the previous activation in your Polar customer portal, then activate the same key on your new Mac.</li>
+      <li>After a refund, the license key may be disabled.</li>
+      <li>If you purchased under an earlier refund policy, the terms offered at your purchase remain applicable.</li>
+    </ul>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">&copy; 2026 Tsuki Inc. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refund">Refund</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

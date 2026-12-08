@@ -4,73 +4,231 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Volly</title>
-  <link rel="canonical" href="https://volly.space/privacy/">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Volly privacy policy.">
+  <link rel="canonical" href="https://volly.space/privacy">
   <style>
+    code { overflow-wrap: anywhere; }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --surface-hover: #1c1c22;
+      --border: #2a2a32;
+      --text: #e8e8ed;
+      --text-muted: #8a8a96;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --radius: 12px;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0c; color: #e8e8ed; line-height: 1.8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
+
     nav {
-      padding: 16px 24px; background: rgba(10,10,12,0.8);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid #2a2a32;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(10, 10, 12, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-size: 20px; font-weight: 700; color: #e8e8ed; text-decoration: none; }
-    .logo span { color: #6366f1; }
-    .back { color: #8a8a96; text-decoration: none; font-size: 14px; }
-    .back:hover { color: #e8e8ed; }
-    main { max-width: 720px; margin: 0 auto; padding: 64px 24px 120px; }
-    h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .updated { font-size: 14px; color: #8a8a96; margin-bottom: 48px; }
-    h2 { font-size: 20px; font-weight: 600; margin-top: 40px; margin-bottom: 12px; }
-    p, li { font-size: 15px; color: #b0b0bc; margin-bottom: 16px; }
-    ul { padding-left: 24px; }
-    li { margin-bottom: 8px; }
-    a { color: #818cf8; }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 140px 24px 80px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+    }
+
+    p { margin: 12px 0; color: var(--text-muted); }
+    p strong { color: var(--text); font-weight: 700; }
+
+    ul {
+      margin: 8px 0 0 18px;
+      color: var(--text-muted);
+    }
+
+    li { margin: 8px 0; }
+
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <nav><div class="nav-inner"><a href="../" class="logo">Volly<span>.</span></a><a href="../" class="back">Home</a></div></nav>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">Volly<span>.</span></a>
+      <a href="/" class="nav-link">Back to home</a>
+    </div>
+  </nav>
+
   <main>
+    <div class="section-label">Privacy</div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: February 9, 2026</p>
+    <div class="updated">Last updated: December 7, 2026</div>
 
-    <h2>Overview</h2>
-    <p>Volly is a macOS menu bar app for audio volume control. We are committed to protecting your privacy. This policy explains what data we collect and how we use it.</p>
+    <p><strong>Volly is a local macOS app.</strong> We do not run ads and we don’t collect analytics or tracking data.</p>
 
-    <h2>Data We Collect</h2>
-    <p><strong>We do not collect any personal data through the app.</strong> Volly runs entirely on your Mac and does not send any data to external servers. Specifically:</p>
+    <h2>Who we are</h2>
+    <p>Volly and this website (volly.space) are operated by Tsuki Inc. (“we”, “us”). For personal data we handle ourselves, such as support email, Tsuki Inc. is the data controller. Contact: <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
+    <p>Purchases are sold by Polar as Merchant of Record. Polar handles order, payment, and tax records under its own <a href="https://polar.sh/legal/privacy-policy">privacy policy</a>.</p>
+
+    <h2>Information we may process</h2>
     <ul>
-      <li>No analytics or tracking</li>
-      <li>No audio data is recorded or transmitted</li>
-      <li>No usage data is collected</li>
-      <li>No cookies (the app has no network features)</li>
+      <li><strong>Purchase &amp; receipt details:</strong> Polar, our Merchant of Record, processes your email and payment details to complete your order, issue receipts, and support tax compliance.</li>
+      <li><strong>License activation and validation:</strong> Volly contacts Polar when you activate a license and periodically while using a paid license. Activation includes your license key, a device identifier, and your Mac’s name so you can recognize the activation in the customer portal. Validation includes your license key and activation ID. Polar also receives connection information such as your IP address.</li>
+      <li><strong>Local trial and license records:</strong> trial dates, license details, and verification timestamps are stored in your Mac’s Keychain. Trial and license records are preserved when you uninstall Volly so an ordinary reinstall can recover them.</li>
+      <li><strong>Support:</strong> if you contact us by email, we receive the information you provide (such as your email address and order details).</li>
     </ul>
 
-    <h2>Payment Data</h2>
-    <p>Purchases are processed by <a href="https://www.paddle.com">Paddle.com</a>, our Merchant of Record. Paddle collects your payment information (name, email, payment details) to process transactions. Please refer to <a href="https://www.paddle.com/legal/privacy">Paddle's Privacy Policy</a> for details on how they handle your data.</p>
+    <h2>How we use information</h2>
+    <ul>
+      <li>To process purchases and deliver receipts and license keys.</li>
+      <li>To validate license keys and prevent fraud/abuse.</li>
+      <li>To respond to support requests.</li>
+    </ul>
 
-    <h2>License Verification</h2>
-    <p>Volly may contact Paddle's servers to verify your license key. This transmits only the license key itself — no other personal information.</p>
+    <h2>Sharing</h2>
+    <p>We share information only with service providers necessary to run purchases and licensing (for example, Polar as our Merchant of Record and payment provider).</p>
 
-    <h2>Website</h2>
-    <p>This website (volly.space) is hosted on GitHub Pages. GitHub may collect basic server logs (IP addresses, browser info). See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</p>
+    <h2>Website and third-party requests</h2>
+    <ul>
+      <li>This website sets no cookies and uses no analytics, advertising, or tracking scripts.</li>
+      <li>Pages load no fonts, scripts, images, or stylesheets from third-party servers. Text uses the fonts already on your device.</li>
+      <li>The site is hosted on GitHub Pages. Like any web host, GitHub receives technical request data such as your IP address when you load a page.</li>
+      <li>Links to Polar (checkout, customer portal, buyer terms) open Polar’s own site, where Polar’s privacy policy applies. This website sends nothing to Polar until you follow such a link.</li>
+    </ul>
 
-    <h2>Third-Party Services</h2>
-    <p>We use Google Fonts on this website, which may collect basic usage data per <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+    <h2>Data retention</h2>
+    <ul>
+      <li><strong>Local trial and license records:</strong> kept in your Mac’s Keychain, along with a fallback device identifier and rejected-license fingerprint in app preferences (<code>~/Library/Preferences/com.volly.app.plist</code>), until you remove them. Uninstalling Volly preserves these records so a reinstall can recover your license or trial state; you can remove them in Keychain Access and by deleting the preference file (or running <code>defaults delete com.volly.app</code>).</li>
+      <li><strong>Order, payment, and tax records:</strong> kept by Polar for as long as its policies and legal tax and accounting obligations require. We run no server or database of our own for order data; we see order details in Polar’s dashboard.</li>
+      <li><strong>Support email:</strong> kept while we handle your request and for a reasonable period afterwards, or until you ask us to delete it, unless the law requires us to keep it longer.</li>
+    </ul>
 
-    <h2>Children's Privacy</h2>
-    <p>Volly is not directed at children under 13. We do not knowingly collect data from children.</p>
-
-    <h2>Changes</h2>
-    <p>We may update this policy as needed. Changes will be posted on this page with an updated date.</p>
+    <h2>Your rights</h2>
+    <p>Depending on where you live, laws such as the GDPR or the CCPA may give you the right to access, correct, delete, restrict the processing of, or receive a portable copy of your personal data, and to object to certain processing.</p>
+    <ul>
+      <li><strong>Data we hold (support email):</strong> email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>. We answer within the time applicable law requires.</li>
+      <li><strong>Order, payment, and license activation data:</strong> use the <a href="https://polar.sh/tsuki-inc/portal">Polar customer portal</a> or contact Polar. You can also email us and we will pass your request to Polar.</li>
+      <li><strong>Data on your Mac:</strong> you control it directly, as described under Data retention.</li>
+    </ul>
+    <p>You may also lodge a complaint with your local data protection authority.</p>
 
     <h2>Contact</h2>
-    <p>Questions about this policy? Email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
+    <p>If you have questions, contact us at <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">&copy; 2026 Tsuki Inc. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refund">Refund</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

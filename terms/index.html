@@ -3,77 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms of Service — Volly</title>
-  <link rel="canonical" href="https://volly.space/terms/">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Terms — Volly</title>
+  <meta name="description" content="Volly terms and license.">
+  <link rel="canonical" href="https://volly.space/terms">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --surface-hover: #1c1c22;
+      --border: #2a2a32;
+      --text: #e8e8ed;
+      --text-muted: #8a8a96;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --radius: 12px;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #0a0a0c; color: #e8e8ed; line-height: 1.8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
+
     nav {
-      padding: 16px 24px; background: rgba(10,10,12,0.8);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid #2a2a32;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 24px;
+      background: rgba(10, 10, 12, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-size: 20px; font-weight: 700; color: #e8e8ed; text-decoration: none; }
-    .logo span { color: #6366f1; }
-    .back { color: #8a8a96; text-decoration: none; font-size: 14px; }
-    .back:hover { color: #e8e8ed; }
-    main { max-width: 720px; margin: 0 auto; padding: 64px 24px 120px; }
-    h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .updated { font-size: 14px; color: #8a8a96; margin-bottom: 48px; }
-    h2 { font-size: 20px; font-weight: 600; margin-top: 40px; margin-bottom: 12px; }
-    p, li { font-size: 15px; color: #b0b0bc; margin-bottom: 16px; }
-    ul { padding-left: 24px; }
-    li { margin-bottom: 8px; }
-    a { color: #818cf8; }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 140px 24px 80px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 28px 0 10px;
+    }
+
+    p { margin: 12px 0; color: var(--text-muted); }
+    p strong { color: var(--text); font-weight: 700; }
+
+    ul {
+      margin: 8px 0 0 18px;
+      color: var(--text-muted);
+    }
+
+    li { margin: 8px 0; }
+
+    a { color: var(--accent-hover); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
   </style>
 </head>
 <body>
-  <nav><div class="nav-inner"><a href="../" class="logo">Volly<span>.</span></a><a href="../" class="back">Home</a></div></nav>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="logo">Volly<span>.</span></a>
+      <a href="/" class="nav-link">Back to home</a>
+    </div>
+  </nav>
+
   <main>
-    <h1>Terms of Service</h1>
-    <p class="updated">Last updated: February 9, 2026</p>
+    <div class="section-label">Terms</div>
+    <h1>Terms &amp; License</h1>
+    <div class="updated">Last updated: October 18, 2026</div>
 
-    <h2>1. Agreement</h2>
-    <p>By purchasing or using Volly ("the Software"), developed and operated by Tsuki Inc., you agree to these Terms of Service. If you do not agree, do not use the Software.</p>
+    <p>These terms govern your use of Volly (“Software”). By downloading, installing, or using Volly, you agree to these terms.</p>
 
-    <h2>2. License</h2>
-    <p>Upon purchase, you receive a non-exclusive, non-transferable license to use Volly on your personal macOS devices. This license is for personal or commercial use by a single user.</p>
-
-    <h2>3. Restrictions</h2>
-    <p>You may not:</p>
+    <h2>License</h2>
     <ul>
-      <li>Redistribute, resell, or sublicense the Software</li>
-      <li>Reverse engineer, decompile, or disassemble the Software</li>
-      <li>Remove or modify any proprietary notices</li>
-      <li>Use the Software for any unlawful purpose</li>
+      <li><strong>One Mac at a time:</strong> each purchase grants a license key with one active Mac allocation.</li>
+      <li><strong>Moving to another Mac:</strong> deactivate the previous activation in the Polar customer portal, then activate your key on your new Mac. This also lets you recover an activation after resetting your Mac.</li>
+      <li><strong>Personal use:</strong> you may move the license between your own Macs, but may not sell or share the key with other people.</li>
+      <li><strong>No redistribution:</strong> you may not resell, redistribute, or make the Software available to others.</li>
     </ul>
 
-    <h2>4. Payment</h2>
-    <p>Payments are processed by Paddle.com ("Merchant of Record"). By purchasing, you also agree to <a href="https://www.paddle.com/legal/terms">Paddle's Terms</a>. All prices are in USD unless otherwise stated.</p>
+    <h2>Free trial</h2>
+    <p>You can try all features for 14 days from first launch without registering a payment card. The trial does not automatically become a paid purchase. Please check your audio devices, monitor brightness, and sleep/wake behavior before buying.</p>
 
-    <h2>5. Updates</h2>
-    <p>Your purchase includes free updates to the Software. We are not obligated to provide updates indefinitely but aim to support the Software for a reasonable period.</p>
+    <h2>Purchases</h2>
+    <p>Volly costs US$9 as a one-time purchase for one Mac at a time. Applicable taxes and the final total are shown at checkout. There is no subscription or recurring renewal.</p>
+    <p>An internet connection is required to activate and periodically verify your license. A successfully verified license can be used offline for up to 30 days. Deactivated or revoked activations lose access when next verified.</p>
 
-    <h2>6. Disclaimer</h2>
-    <p>The Software is provided "as is" without warranty of any kind. We do not guarantee that the Software will be error-free or uninterrupted. Use is at your own risk.</p>
+    <h2>Compatibility</h2>
+    <p>Volly requires an Apple Silicon Mac (M1 or later) running macOS 14 or later. Intel Macs are not supported. Feature availability depends on your Mac, displays, audio devices, adapters, and connections. Use the trial to check your setup. Future operating systems and hardware are not guaranteed to be compatible. This does not limit rights or remedies under applicable law.</p>
 
-    <h2>7. Limitation of Liability</h2>
-    <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, or consequential damages arising from the use of the Software.</p>
+    <h2>Refunds</h2>
+    <p>Refunds are handled according to our <a href="/refund">Refund Policy</a>. Approved refunds may disable associated license keys.</p>
 
-    <h2>8. Termination</h2>
-    <p>We may terminate your license if you violate these terms. Upon termination, you must stop using and delete the Software.</p>
+    <h2>Payment processing</h2>
+    <p>Payments are processed by Polar, our Merchant of Record. Polar handles checkout, invoicing, and applicable sales tax/VAT collection.</p>
 
-    <h2>9. Changes</h2>
-    <p>We may update these terms at any time. Continued use of the Software constitutes acceptance of the updated terms.</p>
+    <h2>Disclaimer</h2>
+    <p>The Software is provided “as is” without warranties of any kind, to the maximum extent permitted by law.</p>
 
-    <h2>10. Contact</h2>
-    <p>For questions about these terms, contact Tsuki Inc. at <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
+    <h2>Contact</h2>
+    <p>Questions? Contact <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
   </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">&copy; 2026 Tsuki Inc. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refund">Refund</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
