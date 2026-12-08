@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — Volly</title>
   <meta name="description" content="Volly privacy policy.">
-  <link rel="canonical" href="https://volly.space/privacy">
+  <link rel="canonical" href="https://volly.space/privacy/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     code { overflow-wrap: anywhere; }
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -141,7 +143,9 @@
 
     .footer-links {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 0;
       list-style: none;
     }
 
@@ -152,6 +156,14 @@
     }
 
     .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      main { padding: 112px 20px 64px; }
+      footer { padding: 32px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 8px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -224,9 +236,9 @@
       <div class="footer-text">&copy; 2026 Tsuki Inc. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="/refund">Refund</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund</a></li>
       </ul>
     </div>
   </footer>

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms — Volly</title>
   <meta name="description" content="Volly terms and license.">
-  <link rel="canonical" href="https://volly.space/terms">
+  <link rel="canonical" href="https://volly.space/terms/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -139,7 +141,9 @@
 
     .footer-links {
       display: flex;
-      gap: 24px;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin: 0;
       list-style: none;
     }
 
@@ -150,6 +154,14 @@
     }
 
     .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      main { padding: 112px 20px 64px; }
+      footer { padding: 32px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { gap: 8px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -163,7 +175,7 @@
   <main>
     <div class="section-label">Terms</div>
     <h1>Terms &amp; License</h1>
-    <div class="updated">Last updated: October 18, 2026</div>
+    <div class="updated">Last updated: December 7, 2026</div>
 
     <p>These terms govern your use of Volly (“Software”). By downloading, installing, or using Volly, you agree to these terms.</p>
 
@@ -186,7 +198,7 @@
     <p>Volly requires an Apple Silicon Mac (M1 or later) running macOS 14 or later. Intel Macs are not supported. Feature availability depends on your Mac, displays, audio devices, adapters, and connections. Use the trial to check your setup. Future operating systems and hardware are not guaranteed to be compatible. This does not limit rights or remedies under applicable law.</p>
 
     <h2>Refunds</h2>
-    <p>Refunds are handled according to our <a href="/refund">Refund Policy</a>. Approved refunds may disable associated license keys.</p>
+    <p>Refunds are handled according to our <a href="/refund/">Refund Policy</a>. Approved refunds may disable associated license keys.</p>
 
     <h2>Payment processing</h2>
     <p>Payments are processed by Polar, our Merchant of Record. Polar handles checkout, invoicing, and applicable sales tax/VAT collection.</p>
@@ -203,9 +215,9 @@
       <div class="footer-text">&copy; 2026 Tsuki Inc. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
-        <li><a href="/privacy">Privacy</a></li>
-        <li><a href="/terms">Terms</a></li>
-        <li><a href="/refund">Refund</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/refund/">Refund</a></li>
       </ul>
     </div>
   </footer>
