@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://volly.space/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://volly.space/ko/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://volly.space/ja/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://volly.space/zh-hans/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://volly.space/de/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://volly.space/es/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://volly.space/fr/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/"/>
@@ -85,6 +85,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/"/>
   </url>
   <url><loc>https://volly.space/privacy/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://volly.space/terms/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://volly.space/refund/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://volly.space/terms/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://volly.space/refund/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

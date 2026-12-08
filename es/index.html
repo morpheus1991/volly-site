@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volly — Volumen del monitor en Mac | HDMI, USB-C, DisplayPort</title>
-  <meta name="description" content="¿No funcionan las teclas de volumen del Mac con tu monitor? Volly recupera el control en HDMI, USB-C y DisplayPort para ajustar el volumen desde el teclado.">
+  <meta name="description" content="¿No funcionan las teclas de volumen del Mac con tu monitor? Volly añade control de volumen desde el teclado en muchas pantallas HDMI, USB-C y DisplayPort.">
   <link rel="canonical" href="https://volly.space/es/">
   <link rel="alternate" hreflang="en" href="https://volly.space/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
   <meta property="og:title" content="Volly — Recupera el volumen de tu monitor externo en Mac">
-  <meta property="og:description" content="¿No funcionan las teclas de volumen con tu monitor externo? Volly recupera los controles desactivados en pantallas HDMI, USB-C y DisplayPort.">
+  <meta property="og:description" content="¿No funcionan las teclas de volumen con tu monitor externo? Volly añade control de volumen desde el teclado en muchas pantallas HDMI, USB-C y DisplayPort.">
   <meta property="og:url" content="https://volly.space/es/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="Volly. Volumen y brillo del monitor desde tu teclado. Apple Silicon, macOS 14 o posterior, US$9 en un solo pago.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Volly — Recupera el volumen de tu monitor externo en Mac">
-  <meta name="twitter:description" content="¿No funcionan las teclas de volumen con tu monitor externo? Volly recupera los controles desactivados en pantallas HDMI, USB-C y DisplayPort.">
+  <meta name="twitter:description" content="¿No funcionan las teclas de volumen con tu monitor externo? Volly añade control de volumen desde el teclado en muchas pantallas HDMI, USB-C y DisplayPort.">
   <meta name="twitter:image" content="https://volly.space/og-image.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
@@ -511,6 +511,20 @@
       .cta-long { display: none; }
       .cta-short { display: inline; }
     }
+    /* ───────── Pre-checkout gate ───────── */
+    .gate { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden; }
+    .gate::backdrop { background: rgba(3,4,8,.72); }
+    .gate-in { position: relative; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px 22px; }
+    .gate h2 { font-size: 22px; line-height: 1.2; padding-right: 36px; }
+    .gate-intro { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+    .gate-warn { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,196,107,.45); background: rgba(255,196,107,.1); color: var(--light); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+    .gate-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 14px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+    .gate-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--sound-strong); cursor: pointer; }
+    .gate-cta { margin-top: 20px; }
+    .gate-cta .btn { flex: 1 1 100%; padding: 10px 18px; text-align: center; }
+    #gate-go[aria-disabled="true"] { color: var(--mute); border-style: dashed; background: transparent; cursor: not-allowed; }
+    .gate-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mute); font-size: 22px; line-height: 1; cursor: pointer; }
+    .gate-close:hover { color: var(--text); background: rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -522,13 +536,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Volly",
-  "description": "Una app de la barra de menús que recupera el control del volumen y el brillo de monitores externos en Mac con Apple Silicon.",
+  "description": "Una app de la barra de menús que añade control del volumen y el brillo en muchos monitores externos en Mac con Apple Silicon.",
   "url": "https://volly.space/es/",
   "operatingSystem": "macOS 14.0+",
   "applicationCategory": "UtilitiesApplication",
   "processorRequirements": "Apple Silicon (M1 o posterior)",
-  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg",
-  "softwareVersion": "1.2",
+  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg",
+  "softwareVersion": "1.3",
   "image": "https://volly.space/og-image.png",
   "publisher": {
     "@type": "Organization",
@@ -555,7 +569,7 @@
       "name": "¿Por qué no funcionan las teclas de volumen de mi Mac con el monitor externo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "macOS desactiva el control de volumen del audio enviado por HDMI, DisplayPort y Thunderbolt porque estas conexiones transportan una señal digital de nivel fijo. Apple no admite CEC (control de electrónica de consumo), así que las teclas de volumen dejan de funcionar. Volly evita por completo esta limitación."
+        "text": "macOS desactiva el control de volumen del audio enviado por HDMI, DisplayPort y Thunderbolt porque estas conexiones transportan una señal digital de nivel fijo. Apple no admite CEC (control de electrónica de consumo), así que las teclas de volumen dejan de funcionar. Volly evita esta limitación en muchas configuraciones, mediante el control de volumen del propio monitor (DDC) o el volumen por software."
       }
     },
     {
@@ -563,7 +577,7 @@
       "name": "¿Por qué se desactiva el control de volumen del Mac con una pantalla externa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cuando el Mac envía audio a los altavoces de un monitor externo, macOS considera que el flujo tiene volumen fijo y desactiva el control. Volly crea un dispositivo de audio virtual que recupera el control completo: funcionan tanto el deslizador como las teclas."
+        "text": "Cuando el Mac envía audio a los altavoces de un monitor externo, macOS considera que el flujo tiene volumen fijo y desactiva el control. Cuando el monitor no se puede controlar directamente, Volly dirige el audio a través de un dispositivo de audio virtual para que el deslizador y las teclas puedan cambiar el volumen. Este volumen por software solo funciona con salidas estéreo."
       }
     },
     {
@@ -571,7 +585,7 @@
       "name": "¿Funciona Volly con monitores HDMI, USB-C, DisplayPort y Thunderbolt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly permite controlar el audio en muchas configuraciones HDMI, USB-C, DisplayPort y Thunderbolt. La compatibilidad y el brillo dependen del hardware y las conexiones. El volumen por software solo funciona con salidas estéreo. Los monitores conectados al puerto HDMI integrado del Mac normalmente no se pueden controlar por DDC, y algunos ajustes del menú del monitor (OSD), como ahorro de energía, contraste dinámico o HDR, pueden impedirlo. Comprueba tus dispositivos con la prueba gratuita de 14 días."
+        "text": "Volly permite controlar el audio en muchas configuraciones HDMI, USB-C, DisplayPort y Thunderbolt. Debido a las limitaciones de la propia aplicación, el hardware, el firmware del monitor, los cables y macOS, Volly no puede garantizar la compatibilidad con todas las configuraciones. El volumen por software solo funciona con salidas estéreo. Los monitores conectados al puerto HDMI integrado del Mac normalmente no se pueden controlar por DDC, y algunos ajustes del menú del monitor (OSD), como ahorro de energía, contraste dinámico o HDR, pueden impedirlo. Usa la prueba gratuita de 14 días para probar tus dispositivos antes de comprar; no se garantiza la compatibilidad con otros Mac, monitores ni futuros cambios de macOS o hardware."
       }
     },
     {
@@ -579,7 +593,7 @@
       "name": "¿Qué diferencia hay entre Volly y MonitorControl?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MonitorControl depende exclusivamente de DDC, que no funciona en muchos monitores, sobre todo en puertos HDMI de M1 y determinados modelos Samsung/Dell. Volly admite DDC cuando está disponible, pero también incluye un proxy de audio por software: así puedes controlar el volumen incluso cuando DDC no funciona."
+        "text": "MonitorControl ajusta el volumen de monitores externos mediante DDC, que algunos monitores y conexiones no admiten (por ejemplo, el puerto HDMI integrado de algunos Mac y determinados modelos Samsung/Dell). Volly usa DDC cuando está disponible y también incluye un proxy de audio por software, por lo que a menudo puedes controlar el volumen donde DDC no está disponible. El volumen por software solo funciona con salidas estéreo."
       }
     },
     {
@@ -603,7 +617,7 @@
       "name": "¿Puedo trasladar mi licencia a otro Mac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Desactiva el Mac anterior en tu portal de cliente de Polar y activa la misma clave en el nuevo. Cada licencia permite un Mac activo a la vez."
+        "text": "Sí. Desactiva el Mac anterior en tu portal de cliente de Polar y activa la misma clave en el nuevo. Cada licencia permite un Mac activo a la vez. Ten en cuenta que trasladar una licencia no garantiza la compatibilidad con otro Mac, monitor o futuros cambios de macOS o hardware. No se ofrecen reembolsos por incompatibilidad con otro Mac, monitor, hardware o una futura versión de macOS, salvo cuando lo exija la legislación aplicable."
       }
     },
     {
@@ -662,7 +676,7 @@
       </ul>
       <div class="bar-right">
         <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">Idioma: Español</span><span class="lang-cur" aria-hidden="true">Español</span></summary><ul class="lang-list"><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></details>
-        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg"><span class="cta-long">Prueba gratis 14 días</span><span class="cta-short">Prueba gratis</span></a>
+        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg"><span class="cta-long">Prueba gratis 14 días</span><span class="cta-short">Prueba gratis</span></a>
         <a class="bar-icon" href="#menu" aria-label="Ir a la demostración del menú de Volly"><svg><use href="#i-vmeter"/></svg></a>
       </div>
     </nav>
@@ -679,11 +693,11 @@
       <div class="hero-copy">
         <h1>Volumen del monitor,<br>desde tu teclado.</h1>
         <div class="hero-side">
-          <p>¿Cansado de buscar los botones detrás del monitor para cambiar el volumen? Con Volly, solo tienes que pulsar las teclas de volumen del teclado. Eso es todo.</p>
+          <p>¿Cansado de buscar los botones detrás del monitor para cambiar el volumen? En configuraciones compatibles, Volly te permite usar las teclas de volumen del teclado.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">Prueba gratis 14 días</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Comprar Volly – US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">Prueba gratis 14 días</a>
           </div>
+          <p class="fine buy-link"><a href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>¿Ya lo probaste? Comprar licencia →</a></p>
           <p class="fine req"><strong>Apple Silicon (M1 o posterior) · macOS 14+</strong><br>US$9, pago único (más impuestos; los impuestos aplicables se muestran al pagar). Pago gestionado por Polar.</p>
         </div>
       </div>
@@ -752,7 +766,7 @@
         </div>
         <div class="problem-body">
           <p>Conectas un monitor externo por HDMI, USB-C o DisplayPort, pulsas las teclas de volumen y no pasa nada. Abres el control de volumen y descubres que está completamente desactivado.</p>
-          <p>macOS no permite controlar el volumen de la mayoría de altavoces de pantallas externas. Uses HDMI, Thunderbolt o DisplayPort, el volumen está bloqueado.</p>
+          <p>macOS no ofrece control de volumen para la mayoría de altavoces de pantallas externas. Conectes por HDMI, Thunderbolt o DisplayPort, el volumen suele estar bloqueado.</p>
           <p>Esa frustración es precisamente la razón por la que creamos Volly.</p>
         </div>
       </div>
@@ -822,7 +836,7 @@
     <section class="sec" id="features">
       <div class="wrap">
         <h2>Olvídate de los incómodos botones del monitor.</h2>
-        <p class="lede">Volly hace que controlar el volumen de tu monitor externo sea tan fácil como el de los altavoces integrados.</p>
+        <p class="lede">En configuraciones compatibles, Volly te permite controlar el volumen de tu monitor externo de forma parecida a los altavoces integrados.</p>
 
         <div class="feature-grid">
           <article class="card tilt">
@@ -834,15 +848,15 @@
               <div class="mini-mon"></div>
             </div>
             <h3>Control de volumen del monitor</h3>
-            <p>Controla el volumen de altavoces de monitores HDMI, USB-C y DisplayPort directamente desde tu Mac. Ya no tendrás que buscar diminutos botones.</p>
+            <p>Controla el volumen de los altavoces de muchos monitores HDMI, USB-C y DisplayPort directamente desde tu Mac, sin buscar diminutos botones.</p>
           </article>
 
           <article class="card tilt">
             <div class="art art-hud" aria-hidden="true">
               <div class="hud"><svg><use href="#i-vol"/></svg><div class="segs" id="segs"></div></div>
             </div>
-            <h3>Las teclas de volumen funcionan</h3>
-            <p>¿Teclas de volumen del Mac desactivadas? Ya no. Las teclas de tu teclado funcionan con los altavoces del monitor externo igual que con los integrados.</p>
+            <h3>Usa tus teclas de volumen</h3>
+            <p>¿Control de volumen del Mac desactivado? En configuraciones compatibles, las teclas de tu teclado controlan los altavoces del monitor externo de forma parecida a los integrados.</p>
           </article>
 
           <article class="card tilt">
@@ -914,19 +928,19 @@
         <div>
           <details open>
             <summary>¿Por qué no funcionan las teclas de volumen de mi Mac con el monitor externo?</summary>
-            <p>macOS desactiva el control de volumen del audio enviado por HDMI, DisplayPort y Thunderbolt porque estas conexiones transportan una señal digital de nivel fijo. Apple no admite CEC (control de electrónica de consumo), así que las teclas de volumen dejan de funcionar. Volly evita por completo esta limitación.</p>
+            <p>macOS desactiva el control de volumen del audio enviado por HDMI, DisplayPort y Thunderbolt porque estas conexiones transportan una señal digital de nivel fijo. Apple no admite CEC (control de electrónica de consumo), así que las teclas de volumen dejan de funcionar. Volly evita esta limitación en muchas configuraciones, mediante el control de volumen del propio monitor (DDC) o el volumen por software.</p>
           </details>
           <details>
             <summary>¿Por qué se desactiva el control de volumen del Mac con una pantalla externa?</summary>
-            <p>Cuando el Mac envía audio a los altavoces de un monitor externo, macOS considera que el flujo tiene volumen fijo y desactiva el control. Volly crea un dispositivo de audio virtual que recupera el control completo: funcionan tanto el deslizador como las teclas.</p>
+            <p>Cuando el Mac envía audio a los altavoces de un monitor externo, macOS considera que el flujo tiene volumen fijo y desactiva el control. Cuando el monitor no se puede controlar directamente, Volly dirige el audio a través de un dispositivo de audio virtual para que el deslizador y las teclas puedan cambiar el volumen. Este volumen por software solo funciona con salidas estéreo.</p>
           </details>
           <details>
             <summary>¿Funciona Volly con monitores HDMI, USB-C, DisplayPort y Thunderbolt?</summary>
-            <p>Volly permite controlar el audio en muchas configuraciones HDMI, USB-C, DisplayPort y Thunderbolt. La compatibilidad y el brillo dependen del hardware y las conexiones. El volumen por software solo funciona con salidas estéreo. Los monitores conectados al puerto HDMI integrado del Mac normalmente no se pueden controlar por DDC, y algunos ajustes del menú del monitor (OSD), como ahorro de energía, contraste dinámico o HDR, pueden impedirlo. Comprueba tus dispositivos con la prueba gratuita de 14 días.</p>
+            <p>Volly permite controlar el audio en muchas configuraciones HDMI, USB-C, DisplayPort y Thunderbolt. Debido a las limitaciones de la propia aplicación, el hardware, el firmware del monitor, los cables y macOS, Volly no puede garantizar la compatibilidad con todas las configuraciones. El volumen por software solo funciona con salidas estéreo. Los monitores conectados al puerto HDMI integrado del Mac normalmente no se pueden controlar por DDC, y algunos ajustes del menú del monitor (OSD), como ahorro de energía, contraste dinámico o HDR, pueden impedirlo. Usa la prueba gratuita de 14 días para probar tus dispositivos antes de comprar; no se garantiza la compatibilidad con otros Mac, monitores ni futuros cambios de macOS o hardware.</p>
           </details>
           <details>
             <summary>¿Qué diferencia hay entre Volly y MonitorControl?</summary>
-            <p>MonitorControl depende exclusivamente de DDC, que no funciona en muchos monitores, sobre todo en puertos HDMI de M1 y determinados modelos Samsung/Dell. Volly admite DDC cuando está disponible, pero también incluye un proxy de audio por software: así puedes controlar el volumen incluso cuando DDC no funciona.</p>
+            <p>MonitorControl ajusta el volumen de monitores externos mediante DDC, que algunos monitores y conexiones no admiten (por ejemplo, el puerto HDMI integrado de algunos Mac y determinados modelos Samsung/Dell). Volly usa DDC cuando está disponible y también incluye un proxy de audio por software, por lo que a menudo puedes controlar el volumen donde DDC no está disponible. El volumen por software solo funciona con salidas estéreo.</p>
           </details>
           <details>
             <summary>¿Funciona Volly en Mac mini, MacBook Pro, MacBook Air e iMac?</summary>
@@ -938,7 +952,7 @@
           </details>
           <details>
             <summary>¿Puedo trasladar mi licencia a otro Mac?</summary>
-            <p>Sí. Desactiva el Mac anterior en tu portal de cliente de Polar y activa la misma clave en el nuevo. Cada licencia permite un Mac activo a la vez.</p>
+            <p>Sí. Desactiva el Mac anterior en tu portal de cliente de Polar y activa la misma clave en el nuevo. Cada licencia permite un Mac activo a la vez. Ten en cuenta que trasladar una licencia no garantiza la compatibilidad con otro Mac, monitor o futuros cambios de macOS o hardware. No se ofrecen reembolsos por incompatibilidad con otro Mac, monitor, hardware o una futura versión de macOS, salvo cuando lo exija la legislación aplicable.</p>
           </details>
           <details>
             <summary>¿Cómo recibo mi clave de licencia?</summary>
@@ -957,14 +971,14 @@
       <div class="wrap buy-grid">
         <div>
           <h2>Volumen del monitor, sin complicaciones.</h2>
-          <p class="lede">Prueba todas las funciones gratis durante 14 días. Paga una vez para seguir usando Volly.</p>
+          <p class="lede">Prueba Volly gratis durante 14 días con tu propia configuración. Cómpralo solo si te funciona bien y quieres seguir usándolo.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">Prueba gratis 14 días</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Comprar Volly – US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">Prueba gratis 14 días</a>
+            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>Comprar Volly – US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon (M1 o posterior) · macOS 14+</strong><br>US$9, pago único (más impuestos; los impuestos aplicables se muestran al pagar). Pago gestionado por Polar. ¿Ya lo compraste? <a href="https://polar.sh/tsuki-inc/portal">Gestiona tu licencia</a>.</p>
           <div class="buy-notes">
-            <p class="fine">No necesitas tarjeta para la prueba. Comprueba audio, brillo y suspensión/reactivación con tus dispositivos antes de comprar. Sin suscripciones ni cobros automáticos. Los impuestos aplicables se muestran al pagar. Consulta las condiciones de compra y los derechos del consumidor en nuestra <a href="/refund/" hreflang="en">política de reembolso (en inglés)</a>.</p>
+            <p class="fine">La prueba gratuita de 14 días (sin tarjeta ni cobros automáticos) te permite comprobar si Volly funciona de forma fiable en tu entorno. Debido a las limitaciones de la propia aplicación, el hardware, el firmware del monitor, los cables y macOS, Volly no puede garantizar la compatibilidad con todas las configuraciones. Comprueba primero el audio, el brillo y la suspensión/reactivación, y compra solo si te funciona bien. Tras la compra, no se garantiza la compatibilidad con otros Mac, otros monitores ni futuros cambios de macOS o hardware. Salvo cuando lo exija la legislación aplicable, las compras realizadas después de la prueba no dan derecho a reembolso por estas limitaciones de compatibilidad ni por cambios posteriores de Mac, monitor, hardware o macOS. Los impuestos aplicables se muestran al pagar. Consulta las condiciones de compra y los derechos del consumidor en nuestra <a href="/refund/" hreflang="en">política de reembolso (en inglés)</a>.</p>
             <p class="fine">¿Problemas con un pago, tu licencia o la compatibilidad? Escribe a <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a> antes de iniciar una disputa de tarjeta (contracargo). Lo investigaremos pronto para resolverlo o revisar cualquier reembolso aplicable.</p>
           </div>
         </div>
@@ -973,10 +987,10 @@
           <div class="card tilt license">
             <div class="price"><strong>US$9</strong><span>pago único, más impuestos<br>Los impuestos aplicables se muestran al pagar</span></div>
             <ul class="terms">
-              <li><b>Prueba gratuita de 14 días</b>Todas las funciones, sin tarjeta. Nunca se cobra automáticamente.</li>
+              <li><b>Prueba gratuita de 14 días</b>Todas las funciones, sin tarjeta ni cobros automáticos. Usa los 14 días para probar Volly en tu propio Mac y tus monitores, y compra solo cuando hayas comprobado que te funciona.</li>
               <li><b>Un Mac a la vez</b>Traslada tu licencia a otro Mac desde el <a href="https://polar.sh/tsuki-inc/portal">portal de cliente de Polar</a>.</li>
               <li><b>Hasta 30 días sin conexión</b>Volly necesita internet para activarse y verificar la licencia periódicamente. Tras una verificación correcta, sigue funcionando sin conexión hasta 30 días.</li>
-              <li><b>Apple Silicon (M1 o posterior), macOS 14 Sonoma o posterior</b>Los Mac con Intel no son compatibles. El volumen por software solo funciona con salidas estéreo.</li>
+              <li><b>Apple Silicon (M1 o posterior), macOS 14 Sonoma o posterior</b>Los Mac con Intel no son compatibles. El volumen por software solo funciona con salidas estéreo. No se garantiza la compatibilidad con otros Mac, monitores ni futuros cambios de macOS o hardware.</li>
               <li><b>Vendido por Polar</b>Polar es nuestro vendedor oficial (Merchant of Record) y gestiona el pago, las facturas y el impuesto sobre ventas o el IVA.</li>
             </ul>
           </div>
@@ -998,6 +1012,23 @@
       <nav class="foot-lang" aria-label="Idioma"><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es" aria-current="page">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
+
+  <dialog class="gate" id="buy-gate" aria-labelledby="gate-title">
+    <div class="gate-in">
+      <h2 id="gate-title">Comprueba esto antes de pagar</h2>
+      <p class="gate-warn" data-warn="other" role="alert" hidden>Este dispositivo no parece un Mac. Volly solo funciona en Mac con Apple Silicon (M1 o posterior) y macOS 14 o posterior. Compra solo si vas a usarlo en un Mac así.</p>
+      <p class="gate-warn" data-warn="intel" role="alert" hidden>Se ha detectado un Mac con Intel. Volly solo funciona con Apple Silicon (M1 o posterior); no lo compres para este Mac.</p>
+      <p class="gate-intro">Salvo que la ley lo exija, las compras no se reembolsan por problemas de compatibilidad. Confirma primero estos dos puntos.</p>
+      <label class="gate-check"><input type="checkbox" autofocus><span>Uso un Mac con Apple Silicon (M1 o posterior) y macOS 14 o posterior. Los Mac con Intel no son compatibles.</span></label>
+      <label class="gate-check"><input type="checkbox"><span>He instalado la prueba gratuita de 14 días y he comprobado que Volly funciona con mi Mac, monitor, cable y audio.</span></label>
+      <div class="cta gate-cta">
+        <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">Primero, la prueba gratuita de 14 días</a>
+        <a class="btn btn-quiet" id="gate-go" role="link" aria-disabled="true" aria-describedby="gate-hint" data-href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz?utm_source=web_modal">Comprobado: continuar al pago de US$9</a>
+      </div>
+      <p class="fine" id="gate-hint">Marca las dos casillas para continuar. Polar gestiona el pago y los impuestos aplicables se muestran allí.</p>
+      <button type="button" class="gate-close" id="gate-close" aria-label="Cerrar">×</button>
+    </div>
+  </dialog>
 
   <script>window.VOLLY_I18N = {
   "names": [
@@ -1752,6 +1783,36 @@
     if (lang) {
       document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); } });
+    }
+
+    /* ───────── Pre-checkout gate: buy links open a dialog; without JS they stay plain checkout links ───────── */
+    var gate = $('#buy-gate');
+    if (gate && gate.showModal) {
+      var go = $('#gate-go'), boxes = $$('input[type="checkbox"]', gate), opener = null;
+      var warn = function (kind) { $$('.gate-warn', gate).forEach(function (w) { w.hidden = w.getAttribute('data-warn') !== kind; }); };
+      var sync = function () {
+        if (boxes.every(function (b) { return b.checked; })) { go.setAttribute('href', go.getAttribute('data-href')); go.removeAttribute('aria-disabled'); }
+        else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
+      };
+      /* Client hints only: the legacy UA string says "Intel Mac OS X" on every Mac, so it is never read. */
+      var detect = function () {
+        var uad = navigator.userAgentData, hinted = !!(uad && uad.platform);
+        var p = hinted ? uad.platform : navigator.platform || '';
+        var mac = hinted ? p === 'macOS' : /^Mac/.test(p) && !(navigator.maxTouchPoints > 1);
+        warn(p && !mac ? 'other' : '');
+        if (mac && hinted && uad.getHighEntropyValues) {
+          uad.getHighEntropyValues(['architecture']).then(function (v) { if (v && v.architecture === 'x86') warn('intel'); }, function () {});
+        }
+      };
+      boxes.forEach(function (b) { b.addEventListener('change', sync); });
+      $$('a[data-buy]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); opener = a; boxes.forEach(function (b) { b.checked = false; }); sync(); detect(); gate.showModal(); });
+      });
+      $('#gate-close').addEventListener('click', function () { gate.close(); });
+      var downOnGate = false;
+      gate.addEventListener('pointerdown', function (e) { downOnGate = e.target === gate; });
+      gate.addEventListener('click', function (e) { if (downOnGate && e.target === gate) gate.close(); downOnGate = false; });
+      gate.addEventListener('close', function () { if (opener) opener.focus(); });
     }
   })();
   </script>

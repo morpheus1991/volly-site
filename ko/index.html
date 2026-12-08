@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volly — Mac 외장 모니터 볼륨 조절 | HDMI, USB-C, DisplayPort</title>
-  <meta name="description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly로 HDMI, USB-C, DisplayPort 모니터 스피커 볼륨을 키보드에서 조절하세요.">
+  <meta name="description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly로 다양한 HDMI, USB-C, DisplayPort 모니터 볼륨을 키보드로 조절하세요.">
   <link rel="canonical" href="https://volly.space/ko/">
   <link rel="alternate" hreflang="en" href="https://volly.space/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
   <meta property="og:title" content="Volly — Mac 외장 모니터 볼륨 조절 문제 해결">
-  <meta property="og:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly가 HDMI, USB-C, DisplayPort 디스플레이의 비활성화된 볼륨 조절을 되살립니다.">
+  <meta property="og:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly는 다양한 HDMI, USB-C, DisplayPort 디스플레이에 키보드 볼륨 조절을 더합니다.">
   <meta property="og:url" content="https://volly.space/ko/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="Volly. 모니터 볼륨과 밝기를 키보드로 조절하세요. Apple Silicon, macOS 14 이상, US$9 일회성 결제.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Volly — Mac 외장 모니터 볼륨 조절 문제 해결">
-  <meta name="twitter:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly가 HDMI, USB-C, DisplayPort 디스플레이의 비활성화된 볼륨 조절을 되살립니다.">
+  <meta name="twitter:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly는 다양한 HDMI, USB-C, DisplayPort 디스플레이에 키보드 볼륨 조절을 더합니다.">
   <meta name="twitter:image" content="https://volly.space/og-image.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
@@ -511,6 +511,20 @@
       .cta-long { display: none; }
       .cta-short { display: inline; }
     }
+    /* ───────── Pre-checkout gate ───────── */
+    .gate { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden; }
+    .gate::backdrop { background: rgba(3,4,8,.72); }
+    .gate-in { position: relative; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px 22px; }
+    .gate h2 { font-size: 22px; line-height: 1.2; padding-right: 36px; }
+    .gate-intro { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+    .gate-warn { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,196,107,.45); background: rgba(255,196,107,.1); color: var(--light); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+    .gate-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 14px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+    .gate-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--sound-strong); cursor: pointer; }
+    .gate-cta { margin-top: 20px; }
+    .gate-cta .btn { flex: 1 1 100%; padding: 10px 18px; text-align: center; }
+    #gate-go[aria-disabled="true"] { color: var(--mute); border-style: dashed; background: transparent; cursor: not-allowed; }
+    .gate-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mute); font-size: 22px; line-height: 1; cursor: pointer; }
+    .gate-close:hover { color: var(--text); background: rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -522,13 +536,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Volly",
-  "description": "Apple Silicon Mac에서 외장 모니터의 볼륨과 밝기 조절을 되살리는 메뉴 막대 앱입니다.",
+  "description": "Apple Silicon Mac에서 다양한 외장 모니터의 볼륨과 밝기를 조절하는 메뉴 막대 앱입니다.",
   "url": "https://volly.space/ko/",
   "operatingSystem": "macOS 14.0+",
   "applicationCategory": "UtilitiesApplication",
   "processorRequirements": "Apple Silicon(M1 이상)",
-  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg",
-  "softwareVersion": "1.2",
+  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg",
+  "softwareVersion": "1.3",
   "image": "https://volly.space/og-image.png",
   "publisher": {
     "@type": "Organization",
@@ -555,7 +569,7 @@
       "name": "외장 모니터에서 Mac 볼륨 키가 작동하지 않는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 이 제한을 완전히 우회합니다."
+        "text": "HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 많은 환경에서 모니터 자체의 볼륨 제어(DDC)나 소프트웨어 볼륨으로 이 제한을 우회합니다."
       }
     },
     {
@@ -563,7 +577,7 @@
       "name": "외장 디스플레이를 연결하면 Mac 볼륨 슬라이더가 비활성화되는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mac이 외장 모니터 스피커로 오디오를 출력하면 macOS는 오디오 스트림의 볼륨이 고정되어 있다고 판단해 볼륨 슬라이더를 비활성화합니다. Volly는 가상 오디오 기기를 만들어 볼륨 조절을 복원합니다. 슬라이더와 키보드 키 모두 작동합니다."
+        "text": "Mac이 외장 모니터 스피커로 오디오를 출력하면 macOS는 오디오 스트림의 볼륨이 고정되어 있다고 판단해 볼륨 슬라이더를 비활성화합니다. 모니터를 직접 제어할 수 없을 때 Volly는 오디오를 가상 오디오 기기로 보내 슬라이더와 키보드 키로 볼륨을 조절할 수 있게 합니다. 이 소프트웨어 볼륨은 스테레오 출력에서만 작동합니다."
       }
     },
     {
@@ -571,7 +585,7 @@
       "name": "Volly는 HDMI, USB-C, DisplayPort, Thunderbolt 모니터에서 작동하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly는 다양한 HDMI, USB-C, DisplayPort, Thunderbolt 구성에서 오디오 조절을 지원합니다. 호환성과 밝기 조절은 하드웨어와 연결 방식에 따라 달라집니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다. Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없으며, 모니터 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수 있습니다. 14일 무료 체험으로 사용 중인 기기를 확인하세요."
+        "text": "Volly는 다양한 HDMI, USB-C, DisplayPort, Thunderbolt 구성에서 오디오 조절을 지원합니다. 앱 자체와 하드웨어, 모니터 펌웨어, 케이블, macOS의 한계로 모든 환경에서의 호환성을 보장할 수 없습니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다. Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없으며, 모니터 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수 있습니다. 구매 전 14일 무료 체험으로 사용 중인 기기를 테스트하세요. 다른 Mac, 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성은 보장되지 않습니다."
       }
     },
     {
@@ -579,7 +593,7 @@
       "name": "Volly와 MonitorControl은 어떻게 다른가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MonitorControl은 DDC에만 의존하며, 이는 많은 모니터에서 작동하지 않습니다. 특히 M1 HDMI 포트와 일부 Samsung/Dell 모델이 해당합니다. Volly는 가능할 때 DDC를 지원하고 소프트웨어 오디오 프록시도 포함하므로 DDC가 작동하지 않아도 볼륨을 조절할 수 있습니다."
+        "text": "MonitorControl은 DDC로 외장 모니터 볼륨을 조절하는데, 일부 모니터와 연결 방식은 DDC를 지원하지 않습니다(예: 일부 Mac의 내장 HDMI 포트, 일부 Samsung/Dell 모델). Volly는 가능할 때 DDC를 사용하고 소프트웨어 오디오 프록시도 포함하므로, DDC를 쓸 수 없는 환경에서도 볼륨을 조절할 수 있는 경우가 많습니다. 소프트웨어 볼륨은 스테레오 출력에서만 작동합니다."
       }
     },
     {
@@ -603,7 +617,7 @@
       "name": "라이선스를 다른 Mac으로 옮길 수 있나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "네. Polar 고객 포털에서 이전 Mac을 비활성화한 뒤 새 Mac에서 같은 키로 활성화하세요. 라이선스마다 한 번에 Mac 한 대를 활성화할 수 있습니다."
+        "text": "네. Polar 고객 포털에서 이전 Mac을 비활성화한 뒤 새 Mac에서 같은 키로 활성화하세요. 라이선스마다 한 번에 Mac 한 대를 활성화할 수 있습니다. 라이선스를 옮겨도 다른 Mac, 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성이 보장되는 것은 아닙니다. 다른 Mac, 모니터, 하드웨어 또는 향후 macOS 버전에서의 호환성 문제로 인한 환불은 관련 법률에 따라 요구되는 경우를 제외하고 제공되지 않습니다."
       }
     },
     {
@@ -662,7 +676,7 @@
       </ul>
       <div class="bar-right">
         <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">언어: 한국어</span><span class="lang-cur" aria-hidden="true">한국어</span></summary><ul class="lang-list"><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></details>
-        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg"><span class="cta-long">14일 무료 체험</span><span class="cta-short">무료 체험</span></a>
+        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg"><span class="cta-long">14일 무료 체험</span><span class="cta-short">무료 체험</span></a>
         <a class="bar-icon" href="#menu" aria-label="Volly 메뉴 데모로 이동"><svg><use href="#i-vmeter"/></svg></a>
       </div>
     </nav>
@@ -679,11 +693,11 @@
       <div class="hero-copy">
         <h1>모니터 볼륨,<br>키보드로 조절하세요.</h1>
         <div class="hero-side">
-          <p>볼륨을 바꾸려고 모니터 뒤로 손을 뻗는 일, 이제 그만하세요. Volly가 있으면 키보드의 볼륨 키만 누르면 됩니다. 그게 전부입니다.</p>
+          <p>볼륨을 바꾸려고 모니터 뒤로 손을 뻗는 일이 번거로우셨나요? 지원되는 환경에서는 Volly로 키보드 볼륨 키를 대신 쓸 수 있습니다.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">14일 무료 체험</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Volly 구매 - US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">14일 무료 체험</a>
           </div>
+          <p class="fine buy-link"><a href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>이미 체험하셨나요? 라이선스 구매 →</a></p>
           <p class="fine req"><strong>Apple Silicon(M1 이상) · macOS 14 이상</strong><br>US$9 일회성 결제(세금 별도, 해당 세금은 결제 시 표시). 결제는 Polar에서 처리합니다.</p>
         </div>
       </div>
@@ -752,7 +766,7 @@
         </div>
         <div class="problem-body">
           <p>HDMI, USB-C 또는 DisplayPort로 외장 모니터를 연결하고 키보드 볼륨 키를 눌러도 아무 일도 일어나지 않습니다. 볼륨 슬라이더를 열어 보면 완전히 비활성화되어 있습니다.</p>
-          <p>macOS는 대부분의 외장 디스플레이 스피커의 볼륨 조절을 지원하지 않습니다. HDMI, Thunderbolt, DisplayPort 중 어떤 케이블을 쓰든 볼륨은 잠겨 있습니다.</p>
+          <p>macOS는 대부분의 외장 디스플레이 스피커에 볼륨 조절을 제공하지 않습니다. HDMI, Thunderbolt, DisplayPort 중 무엇으로 연결하든 볼륨은 대개 잠겨 있습니다.</p>
           <p>바로 그 답답함 때문에 Volly를 만들었습니다.</p>
         </div>
       </div>
@@ -822,7 +836,7 @@
     <section class="sec" id="features">
       <div class="wrap">
         <h2>불편한 모니터 버튼은 이제 그만.</h2>
-        <p class="lede">Volly로 외장 모니터 볼륨도 내장 스피커처럼 쉽게 조절하세요.</p>
+        <p class="lede">지원되는 환경에서는 Volly로 외장 모니터 볼륨을 내장 스피커와 비슷하게 조절할 수 있습니다.</p>
 
         <div class="feature-grid">
           <article class="card tilt">
@@ -834,15 +848,15 @@
               <div class="mini-mon"></div>
             </div>
             <h3>모니터 볼륨 조절</h3>
-            <p>HDMI, USB-C, DisplayPort 모니터 스피커의 볼륨을 Mac에서 바로 조절하세요. 작은 모니터 버튼을 찾을 필요가 없습니다.</p>
+            <p>다양한 HDMI, USB-C, DisplayPort 모니터의 스피커 볼륨을 Mac에서 바로 조절할 수 있어, 작은 모니터 버튼을 찾지 않아도 됩니다.</p>
           </article>
 
           <article class="card tilt">
             <div class="art art-hud" aria-hidden="true">
               <div class="hud"><svg><use href="#i-vol"/></svg><div class="segs" id="segs"></div></div>
             </div>
-            <h3>볼륨 키가 바로 작동합니다</h3>
-            <p>Mac 볼륨 키가 비활성화되나요? 이제 내장 스피커처럼 외장 모니터 스피커에서도 키보드 볼륨 키가 작동합니다.</p>
+            <h3>볼륨 키를 그대로 사용</h3>
+            <p>Mac 볼륨 슬라이더가 비활성화되어 있나요? 지원되는 환경에서는 내장 스피커와 비슷하게 키보드 볼륨 키로 외장 모니터 스피커를 조절할 수 있습니다.</p>
           </article>
 
           <article class="card tilt">
@@ -914,19 +928,19 @@
         <div>
           <details open>
             <summary>외장 모니터에서 Mac 볼륨 키가 작동하지 않는 이유는 무엇인가요?</summary>
-            <p>HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 이 제한을 완전히 우회합니다.</p>
+            <p>HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 많은 환경에서 모니터 자체의 볼륨 제어(DDC)나 소프트웨어 볼륨으로 이 제한을 우회합니다.</p>
           </details>
           <details>
             <summary>외장 디스플레이를 연결하면 Mac 볼륨 슬라이더가 비활성화되는 이유는 무엇인가요?</summary>
-            <p>Mac이 외장 모니터 스피커로 오디오를 출력하면 macOS는 오디오 스트림의 볼륨이 고정되어 있다고 판단해 볼륨 슬라이더를 비활성화합니다. Volly는 가상 오디오 기기를 만들어 볼륨 조절을 복원합니다. 슬라이더와 키보드 키 모두 작동합니다.</p>
+            <p>Mac이 외장 모니터 스피커로 오디오를 출력하면 macOS는 오디오 스트림의 볼륨이 고정되어 있다고 판단해 볼륨 슬라이더를 비활성화합니다. 모니터를 직접 제어할 수 없을 때 Volly는 오디오를 가상 오디오 기기로 보내 슬라이더와 키보드 키로 볼륨을 조절할 수 있게 합니다. 이 소프트웨어 볼륨은 스테레오 출력에서만 작동합니다.</p>
           </details>
           <details>
             <summary>Volly는 HDMI, USB-C, DisplayPort, Thunderbolt 모니터에서 작동하나요?</summary>
-            <p>Volly는 다양한 HDMI, USB-C, DisplayPort, Thunderbolt 구성에서 오디오 조절을 지원합니다. 호환성과 밝기 조절은 하드웨어와 연결 방식에 따라 달라집니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다. Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없으며, 모니터 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수 있습니다. 14일 무료 체험으로 사용 중인 기기를 확인하세요.</p>
+            <p>Volly는 다양한 HDMI, USB-C, DisplayPort, Thunderbolt 구성에서 오디오 조절을 지원합니다. 앱 자체와 하드웨어, 모니터 펌웨어, 케이블, macOS의 한계로 모든 환경에서의 호환성을 보장할 수 없습니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다. Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없으며, 모니터 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수 있습니다. 구매 전 14일 무료 체험으로 사용 중인 기기를 테스트하세요. 다른 Mac, 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성은 보장되지 않습니다.</p>
           </details>
           <details>
             <summary>Volly와 MonitorControl은 어떻게 다른가요?</summary>
-            <p>MonitorControl은 DDC에만 의존하며, 이는 많은 모니터에서 작동하지 않습니다. 특히 M1 HDMI 포트와 일부 Samsung/Dell 모델이 해당합니다. Volly는 가능할 때 DDC를 지원하고 소프트웨어 오디오 프록시도 포함하므로 DDC가 작동하지 않아도 볼륨을 조절할 수 있습니다.</p>
+            <p>MonitorControl은 DDC로 외장 모니터 볼륨을 조절하는데, 일부 모니터와 연결 방식은 DDC를 지원하지 않습니다(예: 일부 Mac의 내장 HDMI 포트, 일부 Samsung/Dell 모델). Volly는 가능할 때 DDC를 사용하고 소프트웨어 오디오 프록시도 포함하므로, DDC를 쓸 수 없는 환경에서도 볼륨을 조절할 수 있는 경우가 많습니다. 소프트웨어 볼륨은 스테레오 출력에서만 작동합니다.</p>
           </details>
           <details>
             <summary>Volly는 Mac mini, MacBook Pro, MacBook Air, iMac에서 작동하나요?</summary>
@@ -938,7 +952,7 @@
           </details>
           <details>
             <summary>라이선스를 다른 Mac으로 옮길 수 있나요?</summary>
-            <p>네. Polar 고객 포털에서 이전 Mac을 비활성화한 뒤 새 Mac에서 같은 키로 활성화하세요. 라이선스마다 한 번에 Mac 한 대를 활성화할 수 있습니다.</p>
+            <p>네. Polar 고객 포털에서 이전 Mac을 비활성화한 뒤 새 Mac에서 같은 키로 활성화하세요. 라이선스마다 한 번에 Mac 한 대를 활성화할 수 있습니다. 라이선스를 옮겨도 다른 Mac, 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성이 보장되는 것은 아닙니다. 다른 Mac, 모니터, 하드웨어 또는 향후 macOS 버전에서의 호환성 문제로 인한 환불은 관련 법률에 따라 요구되는 경우를 제외하고 제공되지 않습니다.</p>
           </details>
           <details>
             <summary>라이선스 키는 어떻게 받나요?</summary>
@@ -957,14 +971,14 @@
       <div class="wrap buy-grid">
         <div>
           <h2>모니터 볼륨, 간편하게 조절하세요.</h2>
-          <p class="lede">14일 동안 모든 기능을 무료로 체험하세요. 한 번 결제하면 Volly를 계속 사용할 수 있습니다.</p>
+          <p class="lede">사용 중인 환경에서 Volly를 14일 동안 무료로 테스트하세요. 잘 동작하고 계속 사용하고 싶을 때만 구매하세요.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">14일 무료 체험</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Volly 구매 - US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">14일 무료 체험</a>
+            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>Volly 구매 - US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon(M1 이상) · macOS 14 이상</strong><br>US$9 일회성 결제(세금 별도, 해당 세금은 결제 시 표시). 결제는 Polar에서 처리합니다. 이미 구매하셨나요? <a href="https://polar.sh/tsuki-inc/portal">라이선스 관리</a>.</p>
           <div class="buy-notes">
-            <p class="fine">체험에는 카드가 필요하지 않습니다. 구매 전 사용 중인 기기로 오디오, 밝기, 잠자기 및 깨우기를 확인하세요. 구독이나 자동 결제는 없습니다. 해당 세금은 결제 시 표시됩니다. 구매 조건과 소비자 권리는 <a href="/refund/" hreflang="en">환불 정책(영문)</a>을 확인하세요.</p>
+            <p class="fine">14일 무료 체험(카드 불필요, 자동 결제 없음)은 사용 중인 환경에서 Volly가 안정적으로 동작하는지 테스트하기 위한 기간입니다. 앱 자체, 하드웨어, 모니터 펌웨어, 케이블, macOS의 한계로 모든 환경에서의 호환성을 보장할 수 없습니다. 먼저 오디오, 밝기, 잠자기 및 깨우기를 확인하고 잘 동작할 때만 구매하세요. 구매 후 다른 Mac, 다른 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성은 보장되지 않습니다. 관련 법률에 따라 환불이 요구되는 경우를 제외하고, 체험 후 구매한 경우 이러한 호환성 한계나 이후 Mac, 모니터, 하드웨어 또는 macOS 변경으로 인한 사유는 환불 대상이 아닙니다. 해당 세금은 결제 시 표시됩니다. 구매 조건과 소비자 권리는 <a href="/refund/" hreflang="en">환불 정책(영문)</a>을 확인하세요.</p>
             <p class="fine">결제, 라이선스, 호환성에 문제가 있나요? 카드 이의 제기(차지백) 전에 <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>으로 이메일을 보내 주세요. 신속히 확인하여 해결하거나 적용 가능한 환불을 검토하겠습니다.</p>
           </div>
         </div>
@@ -973,10 +987,10 @@
           <div class="card tilt license">
             <div class="price"><strong>US$9</strong><span>일회성 결제, 세금 별도<br>해당 세금은 결제 시 표시</span></div>
             <ul class="terms">
-              <li><b>14일 무료 체험</b>모든 기능을 제공하며 카드가 필요하지 않습니다. 자동 결제되지 않습니다.</li>
+              <li><b>14일 무료 체험</b>모든 기능을 제공하며 카드가 필요하지 않고 자동 결제되지 않습니다. 14일 동안 사용 중인 Mac과 모니터에서 Volly를 테스트하고, 잘 동작하는 것을 확인한 뒤에만 구매하세요.</li>
               <li><b>한 번에 Mac 한 대</b><a href="https://polar.sh/tsuki-inc/portal">Polar 고객 포털</a>에서 다른 Mac으로 라이선스를 옮기세요.</li>
               <li><b>최대 30일 오프라인 사용</b>Volly는 활성화와 정기적인 라이선스 확인에 인터넷이 필요합니다. 확인에 성공하면 최대 30일 동안 오프라인으로 계속 작동합니다.</li>
-              <li><b>Apple Silicon(M1 이상), macOS 14 Sonoma 이상</b>Intel Mac은 지원하지 않습니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다.</li>
+              <li><b>Apple Silicon(M1 이상), macOS 14 Sonoma 이상</b>Intel Mac은 지원하지 않습니다. 소프트웨어 볼륨은 스테레오 출력만 지원합니다. 다른 Mac, 모니터 또는 향후 macOS 또는 하드웨어가 변경된 환경에서의 호환성은 보장되지 않습니다.</li>
               <li><b>판매자: Polar</b>Polar는 공식 판매자로서 결제, 청구서, 판매세 또는 부가가치세를 처리합니다.</li>
             </ul>
           </div>
@@ -998,6 +1012,23 @@
       <nav class="foot-lang" aria-label="언어"><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
+
+  <dialog class="gate" id="buy-gate" aria-labelledby="gate-title">
+    <div class="gate-in">
+      <h2 id="gate-title">결제 전에 확인해 주세요</h2>
+      <p class="gate-warn" data-warn="other" role="alert" hidden>이 기기는 Mac이 아닌 것으로 보입니다. Volly는 macOS 14 이상을 실행하는 Apple Silicon Mac(M1 이상)에서만 작동합니다. 그런 Mac에서 사용할 경우에만 구매하세요.</p>
+      <p class="gate-warn" data-warn="intel" role="alert" hidden>Intel Mac이 감지되었습니다. Volly는 Apple Silicon(M1 이상) 전용이므로 이 Mac에서 쓸 용도로는 구매하지 마세요.</p>
+      <p class="gate-intro">관련 법령이 요구하는 경우를 제외하고, 호환성 문제를 이유로 한 환불은 제공되지 않습니다. 아래 두 가지를 먼저 확인해 주세요.</p>
+      <label class="gate-check"><input type="checkbox" autofocus><span>Apple Silicon Mac(M1 이상)과 macOS 14 이상을 사용하고 있습니다. Intel Mac은 지원되지 않습니다.</span></label>
+      <label class="gate-check"><input type="checkbox"><span>14일 무료 체험을 설치해 내 Mac, 모니터, 케이블, 오디오에서 Volly가 정상 동작하는 것을 확인했습니다.</span></label>
+      <div class="cta gate-cta">
+        <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">14일 무료 체험 먼저 받기</a>
+        <a class="btn btn-quiet" id="gate-go" role="link" aria-disabled="true" aria-describedby="gate-hint" data-href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz?utm_source=web_modal">확인했습니다, US$9 결제 진행</a>
+      </div>
+      <p class="fine" id="gate-hint">두 항목을 모두 체크하면 결제로 진행할 수 있습니다. 결제는 Polar에서 처리하며 해당 세금은 결제 화면에 표시됩니다.</p>
+      <button type="button" class="gate-close" id="gate-close" aria-label="닫기">×</button>
+    </div>
+  </dialog>
 
   <script>window.VOLLY_I18N = {
   "names": [
@@ -1752,6 +1783,36 @@
     if (lang) {
       document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); } });
+    }
+
+    /* ───────── Pre-checkout gate: buy links open a dialog; without JS they stay plain checkout links ───────── */
+    var gate = $('#buy-gate');
+    if (gate && gate.showModal) {
+      var go = $('#gate-go'), boxes = $$('input[type="checkbox"]', gate), opener = null;
+      var warn = function (kind) { $$('.gate-warn', gate).forEach(function (w) { w.hidden = w.getAttribute('data-warn') !== kind; }); };
+      var sync = function () {
+        if (boxes.every(function (b) { return b.checked; })) { go.setAttribute('href', go.getAttribute('data-href')); go.removeAttribute('aria-disabled'); }
+        else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
+      };
+      /* Client hints only: the legacy UA string says "Intel Mac OS X" on every Mac, so it is never read. */
+      var detect = function () {
+        var uad = navigator.userAgentData, hinted = !!(uad && uad.platform);
+        var p = hinted ? uad.platform : navigator.platform || '';
+        var mac = hinted ? p === 'macOS' : /^Mac/.test(p) && !(navigator.maxTouchPoints > 1);
+        warn(p && !mac ? 'other' : '');
+        if (mac && hinted && uad.getHighEntropyValues) {
+          uad.getHighEntropyValues(['architecture']).then(function (v) { if (v && v.architecture === 'x86') warn('intel'); }, function () {});
+        }
+      };
+      boxes.forEach(function (b) { b.addEventListener('change', sync); });
+      $$('a[data-buy]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); opener = a; boxes.forEach(function (b) { b.checked = false; }); sync(); detect(); gate.showModal(); });
+      });
+      $('#gate-close').addEventListener('click', function () { gate.close(); });
+      var downOnGate = false;
+      gate.addEventListener('pointerdown', function (e) { downOnGate = e.target === gate; });
+      gate.addEventListener('click', function (e) { if (downOnGate && e.target === gate) gate.close(); downOnGate = false; });
+      gate.addEventListener('close', function () { if (opener) opener.focus(); });
     }
   })();
   </script>

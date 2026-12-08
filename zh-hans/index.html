@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volly — Mac 外接显示器音量控制 | HDMI, USB-C, DisplayPort</title>
-  <meta name="description" content="Mac 外接显示器的音量键失灵？Volly 恢复 HDMI、USB-C 和 DisplayPort 显示器的音量控制，让你用键盘调节扬声器音量。">
+  <meta name="description" content="Mac 外接显示器的音量键失灵？Volly 为许多 HDMI、USB-C 和 DisplayPort 显示器加入键盘音量控制。">
   <link rel="canonical" href="https://volly.space/zh-hans/">
   <link rel="alternate" hreflang="en" href="https://volly.space/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
   <meta property="og:title" content="Volly — 恢复 Mac 外接显示器音量控制">
-  <meta property="og:description" content="Mac 外接显示器的音量键失灵？Volly 恢复 HDMI、USB-C 和 DisplayPort 显示器上变灰的音量控制。">
+  <meta property="og:description" content="Mac 外接显示器的音量键失灵？Volly 为许多 HDMI、USB-C 和 DisplayPort 显示器加入键盘音量控制。">
   <meta property="og:url" content="https://volly.space/zh-hans/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="Volly。用键盘调节显示器音量和亮度。Apple Silicon，macOS 14 及以上，US$9 一次性付款。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Volly — 恢复 Mac 外接显示器音量控制">
-  <meta name="twitter:description" content="Mac 外接显示器的音量键失灵？Volly 恢复 HDMI、USB-C 和 DisplayPort 显示器上变灰的音量控制。">
+  <meta name="twitter:description" content="Mac 外接显示器的音量键失灵？Volly 为许多 HDMI、USB-C 和 DisplayPort 显示器加入键盘音量控制。">
   <meta name="twitter:image" content="https://volly.space/og-image.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
@@ -511,6 +511,20 @@
       .cta-long { display: none; }
       .cta-short { display: inline; }
     }
+    /* ───────── Pre-checkout gate ───────── */
+    .gate { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden; }
+    .gate::backdrop { background: rgba(3,4,8,.72); }
+    .gate-in { position: relative; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px 22px; }
+    .gate h2 { font-size: 22px; line-height: 1.2; padding-right: 36px; }
+    .gate-intro { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+    .gate-warn { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,196,107,.45); background: rgba(255,196,107,.1); color: var(--light); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+    .gate-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 14px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+    .gate-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--sound-strong); cursor: pointer; }
+    .gate-cta { margin-top: 20px; }
+    .gate-cta .btn { flex: 1 1 100%; padding: 10px 18px; text-align: center; }
+    #gate-go[aria-disabled="true"] { color: var(--mute); border-style: dashed; background: transparent; cursor: not-allowed; }
+    .gate-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mute); font-size: 22px; line-height: 1; cursor: pointer; }
+    .gate-close:hover { color: var(--text); background: rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -522,13 +536,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Volly",
-  "description": "在 Apple Silicon Mac 上恢复外接显示器音量和亮度控制的菜单栏应用。",
+  "description": "在 Apple Silicon Mac 上为许多外接显示器提供音量和亮度控制的菜单栏应用。",
   "url": "https://volly.space/zh-hans/",
   "operatingSystem": "macOS 14.0+",
   "applicationCategory": "UtilitiesApplication",
   "processorRequirements": "Apple Silicon（M1 或更新机型）",
-  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg",
-  "softwareVersion": "1.2",
+  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg",
+  "softwareVersion": "1.3",
   "image": "https://volly.space/og-image.png",
   "publisher": {
     "@type": "Organization",
@@ -555,7 +569,7 @@
       "name": "为什么 Mac 音量键在外接显示器上不起作用？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HDMI、DisplayPort 和 Thunderbolt 连接传输固定电平的数字信号，因此 macOS 会禁用这些连接的音量控制。Apple 不支持 CEC（消费电子控制），所以键盘音量键会失效。Volly 完全绕过了这一限制。"
+        "text": "HDMI、DisplayPort 和 Thunderbolt 连接传输固定电平的数字信号，因此 macOS 会禁用这些连接的音量控制。Apple 不支持 CEC（消费电子控制），所以键盘音量键会失效。在许多配置上，Volly 通过显示器自身的音量控制（DDC）或软件音量绕过这一限制。"
       }
     },
     {
@@ -563,7 +577,7 @@
       "name": "为什么连接外接显示器后 Mac 音量滑块变灰了？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mac 通过外接显示器扬声器输出音频时，macOS 将音频流视为固定音量，因此将音量滑块变灰。Volly 创建虚拟音频设备以恢复完整的音量控制，滑块和键盘按键都能使用。"
+        "text": "Mac 通过外接显示器扬声器输出音频时，macOS 将音频流视为固定音量，因此将音量滑块变灰。当无法直接控制显示器时，Volly 会让音频经过一个虚拟音频设备，使滑块和键盘按键可以调节音量。这种软件音量仅适用于立体声输出。"
       }
     },
     {
@@ -571,7 +585,7 @@
       "name": "Volly 支持 HDMI、USB-C、DisplayPort 和 Thunderbolt 显示器吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly 支持许多 HDMI、USB-C、DisplayPort 和 Thunderbolt 配置的音频控制。兼容性和亮度控制取决于硬件和连接方式。软件音量仅支持立体声输出。连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制，显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。请通过 14 天免费试用检查你的设备。"
+        "text": "Volly 支持许多 HDMI、USB-C、DisplayPort 和 Thunderbolt 配置的音频控制。由于应用本身、硬件、显示器固件、线缆和 macOS 的限制，Volly 无法保证兼容所有配置。软件音量仅支持立体声输出。连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制，显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。购买前，请通过 14 天免费试用测试你自己的设备；不保证兼容其他 Mac、显示器或未来 macOS 或硬件变更后的环境。"
       }
     },
     {
@@ -579,7 +593,7 @@
       "name": "Volly 与 MonitorControl 有什么区别？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MonitorControl 仅依赖 DDC，而 DDC 在许多显示器上无法工作，尤其是 M1 的 HDMI 端口和某些 Samsung/Dell 型号。Volly 在可用时支持 DDC，同时提供软件音频代理，因此即使 DDC 不工作也能控制音量。"
+        "text": "MonitorControl 通过 DDC 调节外接显示器音量，而部分显示器和连接方式不支持 DDC（例如某些 Mac 的内置 HDMI 端口以及某些 Samsung/Dell 型号）。Volly 在可用时使用 DDC，同时提供软件音频代理，因此在 DDC 不可用的情况下通常也能控制音量。软件音量仅适用于立体声输出。"
       }
     },
     {
@@ -603,7 +617,7 @@
       "name": "我可以将许可证转移到另一台 Mac 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "可以。在 Polar 客户门户中停用旧 Mac，然后在新 Mac 上使用同一个密钥激活。每份许可证同时只能激活一台 Mac。"
+        "text": "可以。在 Polar 客户门户中停用旧 Mac，然后在新 Mac 上使用同一个密钥激活。每份许可证同时只能激活一台 Mac。请注意，转移许可证并不保证兼容不同的 Mac、显示器或未来 macOS 或硬件变更后的环境。对于其他 Mac、显示器、硬件或未来 macOS 版本上的不兼容问题，不予退款，但适用法律要求退款的情况除外。"
       }
     },
     {
@@ -662,7 +676,7 @@
       </ul>
       <div class="bar-right">
         <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">语言: 简体中文</span><span class="lang-cur" aria-hidden="true">简体中文</span></summary><ul class="lang-list"><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></details>
-        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg"><span class="cta-long">免费试用 14 天</span><span class="cta-short">免费试用</span></a>
+        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg"><span class="cta-long">免费试用 14 天</span><span class="cta-short">免费试用</span></a>
         <a class="bar-icon" href="#menu" aria-label="前往 Volly 菜单实时演示"><svg><use href="#i-vmeter"/></svg></a>
       </div>
     </nav>
@@ -679,11 +693,11 @@
       <div class="hero-copy">
         <h1>显示器音量，<br>用键盘就能调。</h1>
         <div class="hero-side">
-          <p>还在为了调音量把手伸到显示器后面？有了 Volly，只需按下键盘上的音量键。就这么简单。</p>
+          <p>还在为了调音量把手伸到显示器后面？在受支持的配置上，Volly 让你改用键盘上的音量键。</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">免费试用 14 天</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">购买 Volly - US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">免费试用 14 天</a>
           </div>
+          <p class="fine buy-link"><a href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>已经试用过？购买许可证 →</a></p>
           <p class="fine req"><strong>Apple Silicon（M1 或更新机型）· macOS 14 及以上</strong><br>US$9 一次性付款（不含税，适用税费在结账时显示）。由 Polar 处理结账。</p>
         </div>
       </div>
@@ -752,7 +766,7 @@
         </div>
         <div class="problem-body">
           <p>你通过 HDMI、USB-C 或 DisplayPort 连接外接显示器，按下键盘音量键，却毫无反应。打开音量滑块，发现它完全变灰了。</p>
-          <p>macOS 不支持大多数外接显示器扬声器的音量控制。无论使用 HDMI、Thunderbolt 还是 DisplayPort 线缆，音量都被锁定。</p>
+          <p>macOS 不为大多数外接显示器扬声器提供音量控制。无论通过 HDMI、Thunderbolt 还是 DisplayPort 连接，音量通常都被锁定。</p>
           <p>正是这种困扰，让我们开发了 Volly。</p>
         </div>
       </div>
@@ -822,7 +836,7 @@
     <section class="sec" id="features">
       <div class="wrap">
         <h2>告别难用的显示器按钮。</h2>
-        <p class="lede">Volly 让外接显示器的音量控制像内置扬声器一样简单。</p>
+        <p class="lede">在受支持的配置上，Volly 让你像使用内置扬声器那样调节外接显示器的音量。</p>
 
         <div class="feature-grid">
           <article class="card tilt">
@@ -834,15 +848,15 @@
               <div class="mini-mon"></div>
             </div>
             <h3>显示器音量控制</h3>
-            <p>直接在 Mac 上调节 HDMI、USB-C 和 DisplayPort 显示器扬声器的音量，不必再摸索小小的显示器按钮。</p>
+            <p>直接在 Mac 上调节许多 HDMI、USB-C 和 DisplayPort 显示器的扬声器音量，不必再摸索小小的显示器按钮。</p>
           </article>
 
           <article class="card tilt">
             <div class="art art-hud" aria-hidden="true">
               <div class="hud"><svg><use href="#i-vol"/></svg><div class="segs" id="segs"></div></div>
             </div>
-            <h3>音量键直接可用</h3>
-            <p>Mac 音量键变灰了？现在不会了。键盘音量键可以控制外接显示器扬声器，就像内置扬声器一样。</p>
+            <h3>继续使用音量键</h3>
+            <p>Mac 音量滑块变灰了？在受支持的配置上，键盘音量键可以控制外接显示器扬声器，用起来与内置扬声器相近。</p>
           </article>
 
           <article class="card tilt">
@@ -914,19 +928,19 @@
         <div>
           <details open>
             <summary>为什么 Mac 音量键在外接显示器上不起作用？</summary>
-            <p>HDMI、DisplayPort 和 Thunderbolt 连接传输固定电平的数字信号，因此 macOS 会禁用这些连接的音量控制。Apple 不支持 CEC（消费电子控制），所以键盘音量键会失效。Volly 完全绕过了这一限制。</p>
+            <p>HDMI、DisplayPort 和 Thunderbolt 连接传输固定电平的数字信号，因此 macOS 会禁用这些连接的音量控制。Apple 不支持 CEC（消费电子控制），所以键盘音量键会失效。在许多配置上，Volly 通过显示器自身的音量控制（DDC）或软件音量绕过这一限制。</p>
           </details>
           <details>
             <summary>为什么连接外接显示器后 Mac 音量滑块变灰了？</summary>
-            <p>Mac 通过外接显示器扬声器输出音频时，macOS 将音频流视为固定音量，因此将音量滑块变灰。Volly 创建虚拟音频设备以恢复完整的音量控制，滑块和键盘按键都能使用。</p>
+            <p>Mac 通过外接显示器扬声器输出音频时，macOS 将音频流视为固定音量，因此将音量滑块变灰。当无法直接控制显示器时，Volly 会让音频经过一个虚拟音频设备，使滑块和键盘按键可以调节音量。这种软件音量仅适用于立体声输出。</p>
           </details>
           <details>
             <summary>Volly 支持 HDMI、USB-C、DisplayPort 和 Thunderbolt 显示器吗？</summary>
-            <p>Volly 支持许多 HDMI、USB-C、DisplayPort 和 Thunderbolt 配置的音频控制。兼容性和亮度控制取决于硬件和连接方式。软件音量仅支持立体声输出。连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制，显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。请通过 14 天免费试用检查你的设备。</p>
+            <p>Volly 支持许多 HDMI、USB-C、DisplayPort 和 Thunderbolt 配置的音频控制。由于应用本身、硬件、显示器固件、线缆和 macOS 的限制，Volly 无法保证兼容所有配置。软件音量仅支持立体声输出。连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制，显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。购买前，请通过 14 天免费试用测试你自己的设备；不保证兼容其他 Mac、显示器或未来 macOS 或硬件变更后的环境。</p>
           </details>
           <details>
             <summary>Volly 与 MonitorControl 有什么区别？</summary>
-            <p>MonitorControl 仅依赖 DDC，而 DDC 在许多显示器上无法工作，尤其是 M1 的 HDMI 端口和某些 Samsung/Dell 型号。Volly 在可用时支持 DDC，同时提供软件音频代理，因此即使 DDC 不工作也能控制音量。</p>
+            <p>MonitorControl 通过 DDC 调节外接显示器音量，而部分显示器和连接方式不支持 DDC（例如某些 Mac 的内置 HDMI 端口以及某些 Samsung/Dell 型号）。Volly 在可用时使用 DDC，同时提供软件音频代理，因此在 DDC 不可用的情况下通常也能控制音量。软件音量仅适用于立体声输出。</p>
           </details>
           <details>
             <summary>Volly 能在 Mac mini、MacBook Pro、MacBook Air 和 iMac 上运行吗？</summary>
@@ -938,7 +952,7 @@
           </details>
           <details>
             <summary>我可以将许可证转移到另一台 Mac 吗？</summary>
-            <p>可以。在 Polar 客户门户中停用旧 Mac，然后在新 Mac 上使用同一个密钥激活。每份许可证同时只能激活一台 Mac。</p>
+            <p>可以。在 Polar 客户门户中停用旧 Mac，然后在新 Mac 上使用同一个密钥激活。每份许可证同时只能激活一台 Mac。请注意，转移许可证并不保证兼容不同的 Mac、显示器或未来 macOS 或硬件变更后的环境。对于其他 Mac、显示器、硬件或未来 macOS 版本上的不兼容问题，不予退款，但适用法律要求退款的情况除外。</p>
           </details>
           <details>
             <summary>如何获取许可证密钥？</summary>
@@ -957,14 +971,14 @@
       <div class="wrap buy-grid">
         <div>
           <h2>轻松调节显示器音量。</h2>
-          <p class="lede">免费体验全部功能 14 天。一次付款，即可继续使用 Volly。</p>
+          <p class="lede">在你自己的使用环境中免费测试 Volly 14 天。只有确认它运行良好，并且你想继续使用时，才购买。</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">免费试用 14 天</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">购买 Volly - US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">免费试用 14 天</a>
+            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>购买 Volly - US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon（M1 或更新机型）· macOS 14 及以上</strong><br>US$9 一次性付款（不含税，适用税费在结账时显示）。由 Polar 处理结账。 已经购买？<a href="https://polar.sh/tsuki-inc/portal">管理许可证</a>。</p>
           <div class="buy-notes">
-            <p class="fine">试用无需银行卡。购买前，请使用你的设备检查音频、亮度和睡眠/唤醒功能。没有订阅或自动扣费。适用税费会在结账时显示。购买条款和消费者权利请参阅<a href="/refund/" hreflang="en">退款政策（英文）</a>。</p>
+            <p class="fine">14 天免费试用（无需银行卡，不会自动扣费）是为了让你测试 Volly 在你的使用环境中能否稳定运行。由于应用本身、硬件、显示器固件、线缆和 macOS 的限制，Volly 无法保证兼容所有配置。请先检查音频、亮度和睡眠/唤醒功能，确认运行良好后再购买。购买后，不保证兼容其他 Mac、不同的显示器或未来 macOS 或硬件变更后的环境。除适用法律要求退款的情况外，试用后购买的产品不因这些兼容性限制或之后的 Mac、显示器、硬件或 macOS 变更而获得退款。适用税费会在结账时显示。购买条款和消费者权利请参阅<a href="/refund/" hreflang="en">退款政策（英文）</a>。</p>
             <p class="fine">付款、许可证或兼容性有问题？向发卡机构提出争议（拒付）前，请先发送邮件至 <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>。我们会及时调查，解决问题或审核适用的退款。</p>
           </div>
         </div>
@@ -973,10 +987,10 @@
           <div class="card tilt license">
             <div class="price"><strong>US$9</strong><span>一次性付款，不含税<br>适用税费在结账时显示</span></div>
             <ul class="terms">
-              <li><b>14 天免费试用</b>全部功能，无需银行卡，绝不自动扣费。</li>
+              <li><b>14 天免费试用</b>全部功能，无需银行卡，绝不自动扣费。请利用这 14 天在你自己的 Mac 和显示器上测试 Volly，确认它能正常运行后再购买。</li>
               <li><b>同时使用一台 Mac</b>通过<a href="https://polar.sh/tsuki-inc/portal">Polar 客户门户</a>将许可证转移到另一台 Mac。</li>
               <li><b>最多离线使用 30 天</b>Volly 需要联网激活并定期验证许可证。每次验证成功后，可继续离线使用最多 30 天。</li>
-              <li><b>Apple Silicon（M1 或更新机型），macOS 14 Sonoma 或更高版本</b>不支持 Intel Mac。软件音量仅支持立体声输出。</li>
+              <li><b>Apple Silicon（M1 或更新机型），macOS 14 Sonoma 或更高版本</b>不支持 Intel Mac。软件音量仅支持立体声输出。不保证兼容其他 Mac、显示器或未来 macOS 或硬件变更后的环境。</li>
               <li><b>由 Polar 销售</b>Polar 是登记销售商，负责结账、发票及销售税或增值税。</li>
             </ul>
           </div>
@@ -998,6 +1012,23 @@
       <nav class="foot-lang" aria-label="语言"><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
+
+  <dialog class="gate" id="buy-gate" aria-labelledby="gate-title">
+    <div class="gate-in">
+      <h2 id="gate-title">付款前请确认</h2>
+      <p class="gate-warn" data-warn="other" role="alert" hidden>此设备看起来不是 Mac。Volly 仅可在运行 macOS 14 或更高版本的 Apple Silicon Mac（M1 或更新机型）上使用。请仅在要用于这类 Mac 时购买。</p>
+      <p class="gate-warn" data-warn="intel" role="alert" hidden>检测到 Intel Mac。Volly 仅支持 Apple Silicon（M1 或更新机型），请不要为这台 Mac 购买。</p>
+      <p class="gate-intro">除法律另有要求外，不因兼容性问题退款。请先确认以下两点。</p>
+      <label class="gate-check"><input type="checkbox" autofocus><span>我使用的是 Apple Silicon Mac（M1 或更新机型），系统为 macOS 14 或更高版本。不支持 Intel Mac。</span></label>
+      <label class="gate-check"><input type="checkbox"><span>我已安装 14 天免费试用版，并确认 Volly 在我的 Mac、显示器、线缆和音频设备上正常工作。</span></label>
+      <div class="cta gate-cta">
+        <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">先获取 14 天免费试用</a>
+        <a class="btn btn-quiet" id="gate-go" role="link" aria-disabled="true" aria-describedby="gate-hint" data-href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz?utm_source=web_modal">已确认，继续支付 US$9</a>
+      </div>
+      <p class="fine" id="gate-hint">勾选两项后即可继续付款。付款由 Polar 处理，适用税费会在结账页面显示。</p>
+      <button type="button" class="gate-close" id="gate-close" aria-label="关闭">×</button>
+    </div>
+  </dialog>
 
   <script>window.VOLLY_I18N = {
   "names": [
@@ -1752,6 +1783,36 @@
     if (lang) {
       document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); } });
+    }
+
+    /* ───────── Pre-checkout gate: buy links open a dialog; without JS they stay plain checkout links ───────── */
+    var gate = $('#buy-gate');
+    if (gate && gate.showModal) {
+      var go = $('#gate-go'), boxes = $$('input[type="checkbox"]', gate), opener = null;
+      var warn = function (kind) { $$('.gate-warn', gate).forEach(function (w) { w.hidden = w.getAttribute('data-warn') !== kind; }); };
+      var sync = function () {
+        if (boxes.every(function (b) { return b.checked; })) { go.setAttribute('href', go.getAttribute('data-href')); go.removeAttribute('aria-disabled'); }
+        else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
+      };
+      /* Client hints only: the legacy UA string says "Intel Mac OS X" on every Mac, so it is never read. */
+      var detect = function () {
+        var uad = navigator.userAgentData, hinted = !!(uad && uad.platform);
+        var p = hinted ? uad.platform : navigator.platform || '';
+        var mac = hinted ? p === 'macOS' : /^Mac/.test(p) && !(navigator.maxTouchPoints > 1);
+        warn(p && !mac ? 'other' : '');
+        if (mac && hinted && uad.getHighEntropyValues) {
+          uad.getHighEntropyValues(['architecture']).then(function (v) { if (v && v.architecture === 'x86') warn('intel'); }, function () {});
+        }
+      };
+      boxes.forEach(function (b) { b.addEventListener('change', sync); });
+      $$('a[data-buy]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); opener = a; boxes.forEach(function (b) { b.checked = false; }); sync(); detect(); gate.showModal(); });
+      });
+      $('#gate-close').addEventListener('click', function () { gate.close(); });
+      var downOnGate = false;
+      gate.addEventListener('pointerdown', function (e) { downOnGate = e.target === gate; });
+      gate.addEventListener('click', function (e) { if (downOnGate && e.target === gate) gate.close(); downOnGate = false; });
+      gate.addEventListener('close', function () { if (opener) opener.focus(); });
     }
   })();
   </script>

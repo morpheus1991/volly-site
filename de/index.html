@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Volly — Mac-Monitorlautstärke regeln | HDMI, USB-C, DisplayPort</title>
-  <meta name="description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly aktiviert die Lautstärkeregelung für HDMI, USB-C und DisplayPort direkt über deine Tastatur.">
+  <meta name="description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly ergänzt bei vielen HDMI-, USB-C- und DisplayPort-Displays die Lautstärkeregelung per Tastatur.">
   <link rel="canonical" href="https://volly.space/de/">
   <link rel="alternate" hreflang="en" href="https://volly.space/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
   <meta property="og:title" content="Volly — Lautstärkeregelung für externe Mac-Monitore">
-  <meta property="og:description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly aktiviert ausgegraute Lautstärkeregler für HDMI-, USB-C- und DisplayPort-Displays.">
+  <meta property="og:description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly ergänzt bei vielen HDMI-, USB-C- und DisplayPort-Displays die Lautstärkeregelung per Tastatur.">
   <meta property="og:url" content="https://volly.space/de/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_DE">
@@ -34,7 +34,7 @@
   <meta property="og:image:alt" content="Volly. Monitorlautstärke und Helligkeit über deine Tastatur. Apple Silicon, macOS 14 oder neuer, US$9 einmalig.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Volly — Lautstärkeregelung für externe Mac-Monitore">
-  <meta name="twitter:description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly aktiviert ausgegraute Lautstärkeregler für HDMI-, USB-C- und DisplayPort-Displays.">
+  <meta name="twitter:description" content="Mac-Lautstärketasten ohne Funktion am externen Monitor? Volly ergänzt bei vielen HDMI-, USB-C- und DisplayPort-Displays die Lautstärkeregelung per Tastatur.">
   <meta name="twitter:image" content="https://volly.space/og-image.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
@@ -511,6 +511,20 @@
       .cta-long { display: none; }
       .cta-short { display: inline; }
     }
+    /* ───────── Pre-checkout gate ───────── */
+    .gate { width: min(520px, calc(100vw - 24px)); margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: hidden; }
+    .gate::backdrop { background: rgba(3,4,8,.72); }
+    .gate-in { position: relative; max-height: calc(100vh - 26px); max-height: calc(100dvh - 26px); overflow-y: auto; overscroll-behavior: contain; padding: 26px 24px 22px; }
+    .gate h2 { font-size: 22px; line-height: 1.2; padding-right: 36px; }
+    .gate-intro { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.5; }
+    .gate-warn { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,196,107,.45); background: rgba(255,196,107,.1); color: var(--light); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
+    .gate-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; margin-top: 14px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+    .gate-check input { width: 20px; height: 20px; margin-top: 1px; accent-color: var(--sound-strong); cursor: pointer; }
+    .gate-cta { margin-top: 20px; }
+    .gate-cta .btn { flex: 1 1 100%; padding: 10px 18px; text-align: center; }
+    #gate-go[aria-disabled="true"] { color: var(--mute); border-style: dashed; background: transparent; cursor: not-allowed; }
+    .gate-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mute); font-size: 22px; line-height: 1; cursor: pointer; }
+    .gate-close:hover { color: var(--text); background: rgba(255,255,255,.08); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -522,13 +536,13 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Volly",
-  "description": "Eine Menüleisten-App, die Lautstärke- und Helligkeitsregelung für externe Monitore an Apple Silicon Macs zurückbringt.",
+  "description": "Eine Menüleisten-App, die Lautstärke- und Helligkeitsregelung für viele externe Monitore an Apple Silicon Macs ergänzt.",
   "url": "https://volly.space/de/",
   "operatingSystem": "macOS 14.0+",
   "applicationCategory": "UtilitiesApplication",
   "processorRequirements": "Apple Silicon (M1 oder neuer)",
-  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg",
-  "softwareVersion": "1.2",
+  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg",
+  "softwareVersion": "1.3",
   "image": "https://volly.space/og-image.png",
   "publisher": {
     "@type": "Organization",
@@ -555,7 +569,7 @@
       "name": "Warum funktionieren meine Mac-Lautstärketasten am externen Monitor nicht?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "macOS deaktiviert die Lautstärkeregelung für Audio über HDMI, DisplayPort und Thunderbolt, da diese Verbindungen ein digitales Signal mit festem Pegel übertragen. Apple unterstützt CEC (Consumer Electronics Control) nicht, daher funktionieren die Lautstärketasten nicht mehr. Volly umgeht diese Einschränkung vollständig."
+        "text": "macOS deaktiviert die Lautstärkeregelung für Audio über HDMI, DisplayPort und Thunderbolt, da diese Verbindungen ein digitales Signal mit festem Pegel übertragen. Apple unterstützt CEC (Consumer Electronics Control) nicht, daher funktionieren die Lautstärketasten nicht mehr. Volly umgeht diese Einschränkung in vielen Setups, entweder über die Lautstärkeregelung des Monitors (DDC) oder per Software-Lautstärke."
       }
     },
     {
@@ -563,7 +577,7 @@
       "name": "Warum ist der Mac-Lautstärkeregler bei einem externen Display ausgegraut?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wenn dein Mac Audio über externe Monitorlautsprecher ausgibt, stuft macOS den Audiostream als unveränderlich ein und deaktiviert den Lautstärkeregler. Volly erstellt ein virtuelles Audiogerät, das die volle Lautstärkeregelung zurückbringt — Regler und Tastatur funktionieren beide."
+        "text": "Wenn dein Mac Audio über externe Monitorlautsprecher ausgibt, stuft macOS den Audiostream als unveränderlich ein und deaktiviert den Lautstärkeregler. Lässt sich der Monitor nicht direkt steuern, leitet Volly das Audio über ein virtuelles Audiogerät, sodass Regler und Tastatur die Lautstärke ändern können. Diese Software-Lautstärke funktioniert nur mit Stereoausgängen."
       }
     },
     {
@@ -571,7 +585,7 @@
       "name": "Funktioniert Volly mit HDMI-, USB-C-, DisplayPort- und Thunderbolt-Monitoren?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly unterstützt die Audioregelung in vielen HDMI-, USB-C-, DisplayPort- und Thunderbolt-Konfigurationen. Kompatibilität und Helligkeitsregelung hängen von Hardware und Verbindungen ab. Software-Lautstärke funktioniert nur mit Stereoausgängen. Monitore am integrierten HDMI-Anschluss eines Mac lassen sich meist nicht über DDC steuern. Manche Einstellungen im Monitormenü (OSD), etwa Energiesparen, dynamischer Kontrast oder HDR, können dies ebenfalls verhindern. Prüfe deine Geräte mit der 14-tägigen kostenlosen Testphase."
+        "text": "Volly unterstützt die Audioregelung in vielen HDMI-, USB-C-, DisplayPort- und Thunderbolt-Konfigurationen. Aufgrund von Einschränkungen der App selbst sowie bei Hardware, Monitor-Firmware, Kabeln und macOS kann Volly die Kompatibilität nicht für jede Konfiguration garantieren. Software-Lautstärke funktioniert nur mit Stereoausgängen. Monitore am integrierten HDMI-Anschluss eines Mac lassen sich meist nicht über DDC steuern. Manche Einstellungen im Monitormenü (OSD), etwa Energiesparen, dynamischer Kontrast oder HDR, können dies ebenfalls verhindern. Teste deine eigenen Geräte vor dem Kauf mit der 14-tägigen kostenlosen Testphase. Die Kompatibilität mit anderen Macs, Monitoren oder zukünftigen Änderungen an macOS oder der Hardware ist nicht garantiert."
       }
     },
     {
@@ -579,7 +593,7 @@
       "name": "Was unterscheidet Volly von MonitorControl?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MonitorControl setzt ausschließlich auf DDC, das bei vielen Monitoren nicht funktioniert, besonders an M1-HDMI-Anschlüssen und bestimmten Samsung/Dell-Modellen. Volly unterstützt DDC, wenn verfügbar, enthält aber auch einen Software-Audioproxy. Damit funktioniert die Lautstärkeregelung auch ohne DDC."
+        "text": "MonitorControl regelt die Lautstärke externer Monitore über DDC, das manche Monitore und Verbindungen nicht unterstützen (zum Beispiel der integrierte HDMI-Anschluss mancher Macs und bestimmte Samsung/Dell-Modelle). Volly nutzt DDC, wenn verfügbar, und enthält zusätzlich einen Software-Audioproxy. Damit lässt sich die Lautstärke oft auch dort regeln, wo DDC nicht verfügbar ist. Die Software-Lautstärke funktioniert nur mit Stereoausgängen."
       }
     },
     {
@@ -603,7 +617,7 @@
       "name": "Kann ich meine Lizenz auf einen anderen Mac übertragen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Deaktiviere den bisherigen Mac im Polar-Kundenportal und aktiviere denselben Schlüssel auf deinem neuen Mac. Jede Lizenz erlaubt einen gleichzeitig aktiven Mac."
+        "text": "Ja. Deaktiviere den bisherigen Mac im Polar-Kundenportal und aktiviere denselben Schlüssel auf deinem neuen Mac. Jede Lizenz erlaubt einen gleichzeitig aktiven Mac. Beachte, dass das Übertragen einer Lizenz keine Kompatibilität mit einem anderen Mac, Monitor oder zukünftigen Änderungen an macOS oder der Hardware garantiert. Bei Inkompatibilität mit einem anderen Mac, Monitor, anderer Hardware oder einer zukünftigen macOS-Version erfolgt keine Erstattung, es sei denn, das geltende Recht schreibt dies vor."
       }
     },
     {
@@ -662,7 +676,7 @@
       </ul>
       <div class="bar-right">
         <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">Sprache: Deutsch</span><span class="lang-cur" aria-hidden="true">Deutsch</span></summary><ul class="lang-list"><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></details>
-        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg"><span class="cta-long">14 Tage kostenlos testen</span><span class="cta-short">Gratis testen</span></a>
+        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg"><span class="cta-long">14 Tage kostenlos testen</span><span class="cta-short">Gratis testen</span></a>
         <a class="bar-icon" href="#menu" aria-label="Zur Live-Demo des Volly-Menüs"><svg><use href="#i-vmeter"/></svg></a>
       </div>
     </nav>
@@ -679,11 +693,11 @@
       <div class="hero-copy">
         <h1>Monitorlautstärke,<br>direkt per Tastatur.</h1>
         <div class="hero-side">
-          <p>Keine Lust mehr, hinter den Monitor zu greifen, um die Lautstärke zu ändern? Mit Volly drückst du einfach die Lautstärketasten deiner Tastatur. Das ist alles.</p>
+          <p>Keine Lust mehr, hinter den Monitor zu greifen, um die Lautstärke zu ändern? In unterstützten Setups nutzt du mit Volly stattdessen die Lautstärketasten deiner Tastatur.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">14 Tage kostenlos testen</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Volly kaufen – US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">14 Tage kostenlos testen</a>
           </div>
+          <p class="fine buy-link"><a href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>Schon getestet? Lizenz kaufen →</a></p>
           <p class="fine req"><strong>Apple Silicon (M1 oder neuer) · macOS 14+</strong><br>US$9 einmalig (zzgl. Steuern; anfallende Steuern werden im Checkout angezeigt). Checkout über Polar.</p>
         </div>
       </div>
@@ -752,7 +766,7 @@
         </div>
         <div class="problem-body">
           <p>Du schließt einen externen Monitor über HDMI, USB-C oder DisplayPort an, drückst die Lautstärketasten — und nichts passiert. Du öffnest den Lautstärkeregler und siehst, dass er vollständig ausgegraut ist.</p>
-          <p>macOS unterstützt die Lautstärkeregelung für die meisten externen Display-Lautsprecher nicht. Egal welches Kabel du nutzt — HDMI, Thunderbolt, DisplayPort — die Lautstärke bleibt gesperrt.</p>
+          <p>macOS bietet für die meisten externen Display-Lautsprecher keine Lautstärkeregelung. Ob per HDMI, Thunderbolt oder DisplayPort angeschlossen — die Lautstärke ist meist gesperrt.</p>
           <p>Genau wegen dieses Ärgers haben wir Volly entwickelt.</p>
         </div>
       </div>
@@ -822,7 +836,7 @@
     <section class="sec" id="features">
       <div class="wrap">
         <h2>Schluss mit umständlichen Monitortasten.</h2>
-        <p class="lede">Mit Volly regelst du die Lautstärke deines externen Monitors so einfach wie die interner Lautsprecher.</p>
+        <p class="lede">In unterstützten Setups regelst du mit Volly die Lautstärke deines externen Monitors ähnlich wie die interner Lautsprecher.</p>
 
         <div class="feature-grid">
           <article class="card tilt">
@@ -834,15 +848,15 @@
               <div class="mini-mon"></div>
             </div>
             <h3>Monitorlautstärke regeln</h3>
-            <p>Regle die Lautstärke von HDMI-, USB-C- und DisplayPort-Monitorlautsprechern direkt am Mac. Kein Griff mehr zu winzigen Monitortasten.</p>
+            <p>Regle die Lautsprecherlautstärke vieler HDMI-, USB-C- und DisplayPort-Monitore direkt am Mac, ohne nach winzigen Monitortasten zu greifen.</p>
           </article>
 
           <article class="card tilt">
             <div class="art art-hud" aria-hidden="true">
               <div class="hud"><svg><use href="#i-vol"/></svg><div class="segs" id="segs"></div></div>
             </div>
-            <h3>Lautstärketasten funktionieren einfach</h3>
-            <p>Mac-Lautstärketasten ausgegraut? Jetzt nicht mehr. Deine Tastatur regelt externe Monitorlautsprecher genauso wie interne Lautsprecher.</p>
+            <h3>Lautstärketasten nutzen</h3>
+            <p>Mac-Lautstärkeregler ausgegraut? In unterstützten Setups regelt deine Tastatur externe Monitorlautsprecher ähnlich wie interne Lautsprecher.</p>
           </article>
 
           <article class="card tilt">
@@ -914,19 +928,19 @@
         <div>
           <details open>
             <summary>Warum funktionieren meine Mac-Lautstärketasten am externen Monitor nicht?</summary>
-            <p>macOS deaktiviert die Lautstärkeregelung für Audio über HDMI, DisplayPort und Thunderbolt, da diese Verbindungen ein digitales Signal mit festem Pegel übertragen. Apple unterstützt CEC (Consumer Electronics Control) nicht, daher funktionieren die Lautstärketasten nicht mehr. Volly umgeht diese Einschränkung vollständig.</p>
+            <p>macOS deaktiviert die Lautstärkeregelung für Audio über HDMI, DisplayPort und Thunderbolt, da diese Verbindungen ein digitales Signal mit festem Pegel übertragen. Apple unterstützt CEC (Consumer Electronics Control) nicht, daher funktionieren die Lautstärketasten nicht mehr. Volly umgeht diese Einschränkung in vielen Setups, entweder über die Lautstärkeregelung des Monitors (DDC) oder per Software-Lautstärke.</p>
           </details>
           <details>
             <summary>Warum ist der Mac-Lautstärkeregler bei einem externen Display ausgegraut?</summary>
-            <p>Wenn dein Mac Audio über externe Monitorlautsprecher ausgibt, stuft macOS den Audiostream als unveränderlich ein und deaktiviert den Lautstärkeregler. Volly erstellt ein virtuelles Audiogerät, das die volle Lautstärkeregelung zurückbringt — Regler und Tastatur funktionieren beide.</p>
+            <p>Wenn dein Mac Audio über externe Monitorlautsprecher ausgibt, stuft macOS den Audiostream als unveränderlich ein und deaktiviert den Lautstärkeregler. Lässt sich der Monitor nicht direkt steuern, leitet Volly das Audio über ein virtuelles Audiogerät, sodass Regler und Tastatur die Lautstärke ändern können. Diese Software-Lautstärke funktioniert nur mit Stereoausgängen.</p>
           </details>
           <details>
             <summary>Funktioniert Volly mit HDMI-, USB-C-, DisplayPort- und Thunderbolt-Monitoren?</summary>
-            <p>Volly unterstützt die Audioregelung in vielen HDMI-, USB-C-, DisplayPort- und Thunderbolt-Konfigurationen. Kompatibilität und Helligkeitsregelung hängen von Hardware und Verbindungen ab. Software-Lautstärke funktioniert nur mit Stereoausgängen. Monitore am integrierten HDMI-Anschluss eines Mac lassen sich meist nicht über DDC steuern. Manche Einstellungen im Monitormenü (OSD), etwa Energiesparen, dynamischer Kontrast oder HDR, können dies ebenfalls verhindern. Prüfe deine Geräte mit der 14-tägigen kostenlosen Testphase.</p>
+            <p>Volly unterstützt die Audioregelung in vielen HDMI-, USB-C-, DisplayPort- und Thunderbolt-Konfigurationen. Aufgrund von Einschränkungen der App selbst sowie bei Hardware, Monitor-Firmware, Kabeln und macOS kann Volly die Kompatibilität nicht für jede Konfiguration garantieren. Software-Lautstärke funktioniert nur mit Stereoausgängen. Monitore am integrierten HDMI-Anschluss eines Mac lassen sich meist nicht über DDC steuern. Manche Einstellungen im Monitormenü (OSD), etwa Energiesparen, dynamischer Kontrast oder HDR, können dies ebenfalls verhindern. Teste deine eigenen Geräte vor dem Kauf mit der 14-tägigen kostenlosen Testphase. Die Kompatibilität mit anderen Macs, Monitoren oder zukünftigen Änderungen an macOS oder der Hardware ist nicht garantiert.</p>
           </details>
           <details>
             <summary>Was unterscheidet Volly von MonitorControl?</summary>
-            <p>MonitorControl setzt ausschließlich auf DDC, das bei vielen Monitoren nicht funktioniert, besonders an M1-HDMI-Anschlüssen und bestimmten Samsung/Dell-Modellen. Volly unterstützt DDC, wenn verfügbar, enthält aber auch einen Software-Audioproxy. Damit funktioniert die Lautstärkeregelung auch ohne DDC.</p>
+            <p>MonitorControl regelt die Lautstärke externer Monitore über DDC, das manche Monitore und Verbindungen nicht unterstützen (zum Beispiel der integrierte HDMI-Anschluss mancher Macs und bestimmte Samsung/Dell-Modelle). Volly nutzt DDC, wenn verfügbar, und enthält zusätzlich einen Software-Audioproxy. Damit lässt sich die Lautstärke oft auch dort regeln, wo DDC nicht verfügbar ist. Die Software-Lautstärke funktioniert nur mit Stereoausgängen.</p>
           </details>
           <details>
             <summary>Funktioniert Volly auf Mac mini, MacBook Pro, MacBook Air und iMac?</summary>
@@ -938,7 +952,7 @@
           </details>
           <details>
             <summary>Kann ich meine Lizenz auf einen anderen Mac übertragen?</summary>
-            <p>Ja. Deaktiviere den bisherigen Mac im Polar-Kundenportal und aktiviere denselben Schlüssel auf deinem neuen Mac. Jede Lizenz erlaubt einen gleichzeitig aktiven Mac.</p>
+            <p>Ja. Deaktiviere den bisherigen Mac im Polar-Kundenportal und aktiviere denselben Schlüssel auf deinem neuen Mac. Jede Lizenz erlaubt einen gleichzeitig aktiven Mac. Beachte, dass das Übertragen einer Lizenz keine Kompatibilität mit einem anderen Mac, Monitor oder zukünftigen Änderungen an macOS oder der Hardware garantiert. Bei Inkompatibilität mit einem anderen Mac, Monitor, anderer Hardware oder einer zukünftigen macOS-Version erfolgt keine Erstattung, es sei denn, das geltende Recht schreibt dies vor.</p>
           </details>
           <details>
             <summary>Wie erhalte ich meinen Lizenzschlüssel?</summary>
@@ -957,14 +971,14 @@
       <div class="wrap buy-grid">
         <div>
           <h2>Monitorlautstärke, ganz einfach.</h2>
-          <p class="lede">Teste alle Funktionen 14 Tage kostenlos. Zahle einmal, um Volly weiter zu nutzen.</p>
+          <p class="lede">Teste Volly 14 Tage kostenlos mit deiner eigenen Konfiguration. Kaufe es nur, wenn es bei dir gut funktioniert und du es weiter nutzen möchtest.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">14 Tage kostenlos testen</a>
-            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Volly kaufen – US$9</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">14 Tage kostenlos testen</a>
+            <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz" data-buy>Volly kaufen – US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon (M1 oder neuer) · macOS 14+</strong><br>US$9 einmalig (zzgl. Steuern; anfallende Steuern werden im Checkout angezeigt). Checkout über Polar. Schon gekauft? <a href="https://polar.sh/tsuki-inc/portal">Lizenz verwalten</a>.</p>
           <div class="buy-notes">
-            <p class="fine">Für die Testphase ist keine Karte nötig. Prüfe Audio, Helligkeit und Ruhezustand/Aufwachen mit deinen Geräten vor dem Kauf. Kein Abo und keine automatische Abbuchung. Anfallende Steuern werden im Checkout angezeigt. Kaufbedingungen und Verbraucherrechte findest du in unserer <a href="/refund/" hreflang="en">Erstattungsrichtlinie (Englisch)</a>.</p>
+            <p class="fine">Die 14-tägige kostenlose Testphase (keine Karte nötig, keine automatische Abbuchung) dient dazu, zu prüfen, ob Volly in deiner Umgebung zuverlässig funktioniert. Aufgrund von Einschränkungen der App selbst sowie bei Hardware, Monitor-Firmware, Kabeln und macOS kann Volly die Kompatibilität nicht für jede Konfiguration garantieren. Prüfe zuerst Audio, Helligkeit und Ruhezustand/Aufwachen und kaufe nur, wenn alles bei dir gut funktioniert. Nach dem Kauf ist die Kompatibilität mit anderen Macs, anderen Monitoren oder zukünftigen Änderungen an macOS oder der Hardware nicht garantiert. Soweit das geltende Recht keine Erstattung vorschreibt, sind Käufe nach der Testphase aufgrund dieser Kompatibilitätseinschränkungen oder späterer Änderungen an Mac, Monitor, Hardware oder macOS nicht erstattungsfähig. Anfallende Steuern werden im Checkout angezeigt. Kaufbedingungen und Verbraucherrechte findest du in unserer <a href="/refund/" hreflang="en">Erstattungsrichtlinie (Englisch)</a>.</p>
             <p class="fine">Probleme mit Zahlung, Lizenz oder Kompatibilität? Schreibe an <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>, bevor du eine Kartenrückbuchung (Chargeback) einleitest. Wir prüfen es umgehend und lösen das Problem oder prüfen eine mögliche Erstattung.</p>
           </div>
         </div>
@@ -973,10 +987,10 @@
           <div class="card tilt license">
             <div class="price"><strong>US$9</strong><span>Einmalzahlung, zzgl. Steuern<br>Anfallende Steuern siehst du im Checkout</span></div>
             <ul class="terms">
-              <li><b>14 Tage kostenlos testen</b>Alle Funktionen, keine Karte nötig. Es wird nie automatisch abgebucht.</li>
+              <li><b>14 Tage kostenlos testen</b>Alle Funktionen, keine Karte nötig, keine automatische Abbuchung. Nutze die 14 Tage, um Volly auf deinem eigenen Mac und deinen Monitoren zu testen, und kaufe erst, wenn du weißt, dass es bei dir funktioniert.</li>
               <li><b>Ein Mac zur selben Zeit</b>Übertrage deine Lizenz im <a href="https://polar.sh/tsuki-inc/portal">Polar-Kundenportal</a> auf einen anderen Mac.</li>
               <li><b>Bis zu 30 Tage offline</b>Volly benötigt Internet zur Aktivierung und zur gelegentlichen Lizenzprüfung. Nach einer erfolgreichen Prüfung funktioniert es bis zu 30 Tage offline weiter.</li>
-              <li><b>Apple Silicon (M1 oder neuer), macOS 14 Sonoma oder neuer</b>Intel Macs werden nicht unterstützt. Software-Lautstärke funktioniert nur mit Stereoausgängen.</li>
+              <li><b>Apple Silicon (M1 oder neuer), macOS 14 Sonoma oder neuer</b>Intel Macs werden nicht unterstützt. Software-Lautstärke funktioniert nur mit Stereoausgängen. Die Kompatibilität mit anderen Macs, Monitoren oder zukünftigen Änderungen an macOS oder der Hardware ist nicht garantiert.</li>
               <li><b>Verkauft von Polar</b>Polar ist unser Vertragshändler (Merchant of Record) und übernimmt Checkout, Rechnungen sowie Verkaufs- oder Mehrwertsteuer.</li>
             </ul>
           </div>
@@ -998,6 +1012,23 @@
       <nav class="foot-lang" aria-label="Sprache"><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
+
+  <dialog class="gate" id="buy-gate" aria-labelledby="gate-title">
+    <div class="gate-in">
+      <h2 id="gate-title">Vor dem Bezahlen bitte prüfen</h2>
+      <p class="gate-warn" data-warn="other" role="alert" hidden>Dieses Gerät scheint kein Mac zu sein. Volly läuft nur auf Apple Silicon Macs (M1 oder neuer) mit macOS 14 oder neuer. Kaufe nur, wenn du Volly auf einem solchen Mac nutzt.</p>
+      <p class="gate-warn" data-warn="intel" role="alert" hidden>Intel Mac erkannt. Volly läuft nur auf Apple Silicon (M1 oder neuer). Bitte kaufe Volly nicht für diesen Mac.</p>
+      <p class="gate-intro">Soweit gesetzlich nicht anders vorgeschrieben, werden Käufe wegen Kompatibilitätsproblemen nicht erstattet. Bitte bestätige zuerst beide Punkte.</p>
+      <label class="gate-check"><input type="checkbox" autofocus><span>Ich nutze einen Apple Silicon Mac (M1 oder neuer) mit macOS 14 oder neuer. Intel Macs werden nicht unterstützt.</span></label>
+      <label class="gate-check"><input type="checkbox"><span>Ich habe die kostenlose 14-Tage-Testversion installiert und geprüft, dass Volly mit meinem Mac, Monitor, Kabel und Audio funktioniert.</span></label>
+      <div class="cta gate-cta">
+        <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.3/Volly-1.3.dmg">Zuerst 14 Tage kostenlos testen</a>
+        <a class="btn btn-quiet" id="gate-go" role="link" aria-disabled="true" aria-describedby="gate-hint" data-href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz?utm_source=web_modal">Geprüft – weiter zur Zahlung (US$9)</a>
+      </div>
+      <p class="fine" id="gate-hint">Setze beide Häkchen, um fortzufahren. Die Zahlung wird von Polar abgewickelt; anfallende Steuern werden dort angezeigt.</p>
+      <button type="button" class="gate-close" id="gate-close" aria-label="Schließen">×</button>
+    </div>
+  </dialog>
 
   <script>window.VOLLY_I18N = {
   "names": [
@@ -1752,6 +1783,36 @@
     if (lang) {
       document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); } });
+    }
+
+    /* ───────── Pre-checkout gate: buy links open a dialog; without JS they stay plain checkout links ───────── */
+    var gate = $('#buy-gate');
+    if (gate && gate.showModal) {
+      var go = $('#gate-go'), boxes = $$('input[type="checkbox"]', gate), opener = null;
+      var warn = function (kind) { $$('.gate-warn', gate).forEach(function (w) { w.hidden = w.getAttribute('data-warn') !== kind; }); };
+      var sync = function () {
+        if (boxes.every(function (b) { return b.checked; })) { go.setAttribute('href', go.getAttribute('data-href')); go.removeAttribute('aria-disabled'); }
+        else { go.removeAttribute('href'); go.setAttribute('aria-disabled', 'true'); }
+      };
+      /* Client hints only: the legacy UA string says "Intel Mac OS X" on every Mac, so it is never read. */
+      var detect = function () {
+        var uad = navigator.userAgentData, hinted = !!(uad && uad.platform);
+        var p = hinted ? uad.platform : navigator.platform || '';
+        var mac = hinted ? p === 'macOS' : /^Mac/.test(p) && !(navigator.maxTouchPoints > 1);
+        warn(p && !mac ? 'other' : '');
+        if (mac && hinted && uad.getHighEntropyValues) {
+          uad.getHighEntropyValues(['architecture']).then(function (v) { if (v && v.architecture === 'x86') warn('intel'); }, function () {});
+        }
+      };
+      boxes.forEach(function (b) { b.addEventListener('change', sync); });
+      $$('a[data-buy]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); opener = a; boxes.forEach(function (b) { b.checked = false; }); sync(); detect(); gate.showModal(); });
+      });
+      $('#gate-close').addEventListener('click', function () { gate.close(); });
+      var downOnGate = false;
+      gate.addEventListener('pointerdown', function (e) { downOnGate = e.target === gate; });
+      gate.addEventListener('click', function (e) { if (downOnGate && e.target === gate) gate.close(); downOnGate = false; });
+      gate.addEventListener('close', function () { if (opener) opener.focus(); });
     }
   })();
   </script>
