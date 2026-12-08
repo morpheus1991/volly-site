@@ -7,6 +7,14 @@
   <title>Volly — Fix Mac External Monitor Volume Control | HDMI, USB-C, DisplayPort</title>
   <meta name="description" content="Mac volume keys not working with your external monitor? Volly fixes greyed out volume controls on HDMI, USB-C, and DisplayPort displays. Control monitor speaker volume with your keyboard.">
   <link rel="canonical" href="https://volly.space/">
+  <link rel="alternate" hreflang="en" href="https://volly.space/">
+  <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
+  <link rel="alternate" hreflang="ja" href="https://volly.space/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/">
+  <link rel="alternate" hreflang="de" href="https://volly.space/de/">
+  <link rel="alternate" hreflang="es" href="https://volly.space/es/">
+  <link rel="alternate" hreflang="fr" href="https://volly.space/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://volly.space/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
@@ -14,6 +22,13 @@
   <meta property="og:description" content="Mac volume keys not working with your external monitor? Volly fixes greyed out volume controls on HDMI, USB-C, and DisplayPort displays.">
   <meta property="og:url" content="https://volly.space/">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:image" content="https://volly.space/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -469,6 +484,34 @@
       .license { padding: 24px; }
     }
 
+    /* ───────── i18n: language switcher, CJK wrapping, expansion guards ───────── */
+    .lang { position: relative; flex: none; }
+    .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 6px; cursor: pointer; color: var(--mute); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.08); }
+    .lang summary svg { width: 16px; height: 16px; flex: none; }
+    .lang-list { position: absolute; right: 0; top: 38px; min-width: 156px; padding: 6px; list-style: none; border-radius: 10px; background: #1b1c26; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -10px rgba(0,0,0,.8); }
+    .lang-list a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .lang-list a:hover { background: rgba(255,255,255,.08); color: var(--text); }
+    .lang-list a[aria-current="page"] { color: var(--sound); font-weight: 600; }
+    .cta-short { display: none; }
+    .bar-links a, .bar .btn { white-space: nowrap; }
+    .foot-lang { flex-basis: 100%; }
+    .foot-lang ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; }
+    .foot-lang a[aria-current="page"] { color: var(--text); }
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    :lang(ja) { line-break: strict; overflow-wrap: break-word; }
+    :lang(zh-Hans) { overflow-wrap: break-word; }
+    .hero h1:lang(ko), .hero h1:lang(ja), .hero h1:lang(zh-Hans) { line-height: 1.12; letter-spacing: -.02em; }
+    .bb-gain { white-space: normal; width: max-content; max-width: calc(320px * var(--s)); }
+    @media (max-width: 1099px) { .bar-links { display: none; } }
+    @media (max-width: 719px) {
+      .lang-cur { display: none; }
+      .lang summary { width: 30px; padding: 0; justify-content: center; }
+      .lang-list { right: auto; left: 0; }
+      .cta-long { display: none; }
+      .cta-short { display: inline; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
@@ -485,8 +528,8 @@
   "operatingSystem": "macOS 14.0+",
   "applicationCategory": "UtilitiesApplication",
   "processorRequirements": "Apple Silicon (M1 or later)",
-  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.1.2/Volly-1.1.2.dmg",
-  "softwareVersion": "1.1.2",
+  "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg",
+  "softwareVersion": "1.2",
   "image": "https://volly.space/og-image.png",
   "publisher": {
     "@type": "Organization",
@@ -498,13 +541,15 @@
     "priceCurrency": "USD",
     "url": "https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz",
     "availability": "https://schema.org/InStock"
-  }
+  },
+  "inLanguage": "en"
 }
   </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
@@ -600,6 +645,7 @@
       <symbol id="i-notary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.8 7 9.5 4.1-1.7 7-5.3 7-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
       <symbol id="i-remove" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5M13.5 11v5"/></symbol>
       <symbol id="i-driver" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="14" r="3.4"/><circle cx="12" cy="7" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
     </defs>
   </svg>
 
@@ -616,7 +662,8 @@
         <li><a href="#download">Get Volly</a></li>
       </ul>
       <div class="bar-right">
-        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.1.2/Volly-1.1.2.dmg">Try Free for 14 Days</a>
+        <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">Language: English</span><span class="lang-cur" aria-hidden="true">English</span></summary><ul class="lang-list"><li><a href="/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></details>
+        <a class="btn btn-primary btn-small" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg"><span class="cta-long">Try Free for 14 Days</span><span class="cta-short">Try Free</span></a>
         <a class="bar-icon" href="#menu" aria-label="Go to the live Volly menu"><svg><use href="#i-vmeter"/></svg></a>
       </div>
     </nav>
@@ -633,9 +680,9 @@
       <div class="hero-copy">
         <h1>Monitor volume,<br>from your keyboard.</h1>
         <div class="hero-side">
-          <p>Tired of reaching behind your monitor to change the volume? With Volly, just press your keyboard volume keys. That's it.</p>
+          <p>Tired of reaching behind your monitor to change the volume? With Volly, just press your keyboard volume keys. That&#x27;s it.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.1.2/Volly-1.1.2.dmg">Try Free for 14 Days</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">Try Free for 14 Days</a>
             <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Buy Volly - US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon (M1 or later) · macOS 14+</strong><br>US$9 one-time (excl. tax / applicable taxes shown at checkout). Checkout by Polar.</p>
@@ -701,12 +748,12 @@
           <figure class="locked">
             <div class="locked-label">Output volume</div>
             <div class="locked-track" aria-hidden="true"><svg><use href="#i-vol-low"/></svg><i></i><svg><use href="#i-vol"/></svg></div>
-            <figcaption>What macOS shows for most external display speakers: a slider you can't move.</figcaption>
+            <figcaption>What macOS shows for most external display speakers: a slider you can&#x27;t move.</figcaption>
           </figure>
         </div>
         <div class="problem-body">
-          <p>You connect an external monitor via HDMI, USB-C, or DisplayPort, press the volume keys on your keyboard — and nothing happens. You open the volume slider, only to find it's completely greyed out.</p>
-          <p>macOS doesn't support volume control for most external display speakers. No matter what cable you use — HDMI, Thunderbolt, DisplayPort — the volume is locked.</p>
+          <p>You connect an external monitor via HDMI, USB-C, or DisplayPort, press the volume keys on your keyboard — and nothing happens. You open the volume slider, only to find it&#x27;s completely greyed out.</p>
+          <p>macOS doesn&#x27;t support volume control for most external display speakers. No matter what cable you use — HDMI, Thunderbolt, DisplayPort — the volume is locked.</p>
           <p>That frustration is exactly why we built Volly.</p>
         </div>
       </div>
@@ -768,7 +815,7 @@
           </div>
         </div>
 
-        <p class="auto-note">Automatic picks the first method that works: system volume, then the monitor's own volume, then software volume. You can also set a device to always use software volume.</p>
+        <p class="auto-note">Automatic picks the first method that works: system volume, then the monitor&#x27;s own volume, then software volume. You can also set a device to always use software volume.</p>
       </div>
     </section>
 
@@ -776,7 +823,7 @@
     <section class="sec" id="features">
       <div class="wrap">
         <h2>No more awkward monitor buttons.</h2>
-        <p class="lede">Volly makes controlling your external monitor's volume as easy as your built-in speakers.</p>
+        <p class="lede">Volly makes controlling your external monitor&#x27;s volume as easy as your built-in speakers.</p>
 
         <div class="feature-grid">
           <article class="card tilt">
@@ -814,7 +861,7 @@
               <div class="pop"><em></em><b></b><em></em><b></b></div>
             </div>
             <h3>Clean menu bar UI</h3>
-            <p>Lives quietly in your menu bar. Click when you need it, stays out of your way when you don't.</p>
+            <p>Lives quietly in your menu bar. Click when you need it, stays out of your way when you don&#x27;t.</p>
           </article>
         </div>
       </div>
@@ -834,8 +881,8 @@
               <h3>Install and open</h3>
               <p>Install Volly, drag it to Applications, and launch. On first launch, macOS asks you to approve three things. Each one is asked once.</p>
               <ul class="approvals">
-                <li><svg aria-hidden="true"><use href="#i-login"/></svg><div><strong>Login Items</strong><span>Allow Volly's background audio service.</span></div><em>Always</em></li>
-                <li><svg aria-hidden="true"><use href="#i-access"/></svg><div><strong>Accessibility</strong><span>Lets Volly respond to your keyboard's volume keys.</span></div><em>Always</em></li>
+                <li><svg aria-hidden="true"><use href="#i-login"/></svg><div><strong>Login Items</strong><span>Allow Volly&#x27;s background audio service.</span></div><em>Always</em></li>
+                <li><svg aria-hidden="true"><use href="#i-access"/></svg><div><strong>Accessibility</strong><span>Lets Volly respond to your keyboard&#x27;s volume keys.</span></div><em>Always</em></li>
                 <li><svg aria-hidden="true"><use href="#i-driver"/></svg><div><strong>Audio driver</strong><span>Installed with your admin password when a display needs software volume.</span></div><em class="if">Only if needed</em></li>
               </ul>
             </div>
@@ -868,19 +915,19 @@
         <div>
           <details open>
             <summary>Why are my Mac volume keys not working with my external monitor?</summary>
-            <p>macOS disables volume control for audio sent over HDMI, DisplayPort, and Thunderbolt because these connections carry a fixed-level digital signal. Apple doesn't support CEC (Consumer Electronics Control), so your keyboard volume keys simply stop working. Volly bypasses this limitation entirely.</p>
+            <p>macOS disables volume control for audio sent over HDMI, DisplayPort, and Thunderbolt because these connections carry a fixed-level digital signal. Apple doesn&#x27;t support CEC (Consumer Electronics Control), so your keyboard volume keys simply stop working. Volly bypasses this limitation entirely.</p>
           </details>
           <details>
             <summary>Why is my Mac volume slider greyed out with an external display?</summary>
-            <p>When your Mac outputs audio through an external monitor's speakers, macOS greys out the volume slider because it considers the audio stream fixed-volume. Volly creates a virtual audio device that restores full volume control — slider and keyboard keys both work.</p>
+            <p>When your Mac outputs audio through an external monitor&#x27;s speakers, macOS greys out the volume slider because it considers the audio stream fixed-volume. Volly creates a virtual audio device that restores full volume control — slider and keyboard keys both work.</p>
           </details>
           <details>
             <summary>Does Volly work with HDMI, USB-C, DisplayPort, and Thunderbolt monitors?</summary>
-            <p>Volly supports audio control through many HDMI, USB-C, DisplayPort, and Thunderbolt setups. Compatibility and brightness control depend on your hardware and connections. Software volume works with stereo outputs only. Monitors on a Mac's built-in HDMI port usually can't be controlled over DDC, and some monitor menu (OSD) settings such as Eco Saving, Dynamic Contrast, or HDR can block it. Check your own devices with the 14-day free trial.</p>
+            <p>Volly supports audio control through many HDMI, USB-C, DisplayPort, and Thunderbolt setups. Compatibility and brightness control depend on your hardware and connections. Software volume works with stereo outputs only. Monitors on a Mac&#x27;s built-in HDMI port usually can&#x27;t be controlled over DDC, and some monitor menu (OSD) settings such as Eco Saving, Dynamic Contrast, or HDR can block it. Check your own devices with the 14-day free trial.</p>
           </details>
           <details>
-            <summary>What's the difference between Volly and MonitorControl?</summary>
-            <p>MonitorControl relies solely on DDC, which doesn't work on many monitors (especially M1 HDMI ports and certain Samsung/Dell models). Volly supports DDC when available, but also includes a software audio proxy — so volume control works even when DDC doesn't.</p>
+            <summary>What&#x27;s the difference between Volly and MonitorControl?</summary>
+            <p>MonitorControl relies solely on DDC, which doesn&#x27;t work on many monitors (especially M1 HDMI ports and certain Samsung/Dell models). Volly supports DDC when available, but also includes a software audio proxy — so volume control works even when DDC doesn&#x27;t.</p>
           </details>
           <details>
             <summary>Does Volly work on Mac mini, MacBook Pro, MacBook Air, and iMac?</summary>
@@ -913,12 +960,12 @@
           <h2>Monitor volume, the easy way.</h2>
           <p class="lede">Try every feature free for 14 days. Pay once to keep using Volly.</p>
           <div class="cta">
-            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.1.2/Volly-1.1.2.dmg">Try Free for 14 Days</a>
+            <a class="btn btn-primary" href="https://github.com/morpheus1991/volly-site/releases/download/v1.2/Volly-1.2.dmg">Try Free for 14 Days</a>
             <a class="btn btn-quiet" href="https://buy.polar.sh/polar_cl_ArPOBqKHOfoVgDvi0HWLZSoUN3sfWMWPz5tKm18z7rz">Buy Volly - US$9</a>
           </div>
           <p class="fine req"><strong>Apple Silicon (M1 or later) · macOS 14+</strong><br>US$9 one-time (excl. tax / applicable taxes shown at checkout). Checkout by Polar. Already bought? <a href="https://polar.sh/tsuki-inc/portal">Manage your license</a>.</p>
           <div class="buy-notes">
-            <p class="fine">No card required for the trial. Check audio, brightness, and sleep/wake with your own devices before buying. No subscription or automatic charge. Applicable taxes are shown at checkout. See our <a href="/refund/">refund policy</a> for purchase terms and consumer rights.</p>
+            <p class="fine">No card required for the trial. Check audio, brightness, and sleep/wake with your own devices before buying. No subscription or automatic charge. Applicable taxes are shown at checkout. See our <a href="/refund/" hreflang="en">refund policy</a> for purchase terms and consumer rights.</p>
             <p class="fine">Problem with a payment, your license, or compatibility? Email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a> before opening a card dispute (chargeback). We will look into it promptly and fix it or review any refund that applies.</p>
           </div>
         </div>
@@ -941,17 +988,52 @@
 
   <footer>
     <div class="wrap foot">
-      <div>&copy; 2026 Tsuki Inc. All rights reserved.</div>
+      <div>© 2026 Tsuki Inc. All rights reserved.</div>
       <ul class="footer-links">
         <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/terms/">Terms</a></li>
-        <li><a href="/refund/">Refund</a></li>
+        <li><a href="/privacy/" hreflang="en">Privacy</a></li>
+        <li><a href="/terms/" hreflang="en">Terms</a></li>
+        <li><a href="/refund/" hreflang="en">Refund</a></li>
         <li><a href="https://polar.sh/tsuki-inc/portal">Manage License</a></li>
       </ul>
+      <nav class="foot-lang" aria-label="Language"><ul><li><a href="/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
 
+  <script>window.VOLLY_I18N = {
+  "names": [
+    "Ultrawide 34",
+    "Portrait 27"
+  ],
+  "methods": [
+    "Monitor volume (DDC)",
+    "Software volume"
+  ],
+  "paths": {
+    "system": [
+      "When macOS can already change an output's volume, Volly uses that control directly. Nothing sits between your apps and the speakers.",
+      "Typical for built-in speakers, headphones, and outputs that macOS already lets you adjust."
+    ],
+    "ddc": [
+      "Audio leaves your Mac at full level. Volly sends the monitor a volume command over the display cable, and the monitor's own speakers turn down. Brightness uses the same channel.",
+      "Monitors on a Mac's built-in HDMI port usually can't be controlled over DDC. Some settings in the monitor's own menu (OSD), such as Eco Saving, Dynamic Contrast, or HDR, can block it too."
+    ],
+    "software": [
+      "When neither of the first two works, your audio goes through Volly Audio, a virtual output that Volly installs. The level is lowered there, then passed on to your monitor.",
+      "Needs the audio driver. Stereo outputs only; outputs with more than two channels are left unchanged."
+    ]
+  },
+  "mixed": "Mixed",
+  "allCount": "All displays (2)",
+  "briOne": "Brightness for {name}",
+  "briAll": "Brightness for all displays",
+  "hintOne": "Select a screen to adjust its brightness.",
+  "hintAll": "Move the slider to set all displays to the same level.",
+  "mute": "Mute",
+  "unmute": "Unmute",
+  "vollyOn": "virtual output",
+  "vollyOff": "not needed here"
+};</script>
   <script>
   (function () {
     'use strict';
@@ -962,8 +1044,9 @@
     var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
 
     /* ───────── Demo state (mirrors the real menu: Displays | Sound) ───────── */
-    var NAMES = ['Ultrawide 34', 'Portrait 27'];
-    var METHODS = ['Monitor volume (DDC)', 'Software volume'];
+    var I = window.VOLLY_I18N;
+    var NAMES = I.names;
+    var METHODS = I.methods;
     var S = { bri: [0.72, 0.56], sel: 0, all: false, out: 0, vol: [0.45, 0.35], muted: false };
     var hooks = { hud: function () {}, flash: function () {} };
     var effVol = function () { return S.muted ? 0 : S.vol[S.out]; };
@@ -984,10 +1067,10 @@
       var b = curBri(), v = effVol();
       var mixed = S.all && Math.round(S.bri[0] * 100) !== Math.round(S.bri[1] * 100);
       el.bri.value = Math.round(b * 100); fill(el.bri);
-      el.briOut.textContent = mixed ? 'Mixed' : pct(b);
-      el.briName.textContent = S.all ? 'All displays (2)' : NAMES[S.sel];
-      el.bri.setAttribute('aria-label', S.all ? 'Brightness for all displays' : 'Brightness for ' + NAMES[S.sel]);
-      el.hint.textContent = S.all ? 'Move the slider to set all displays to the same level.' : 'Select a screen to adjust its brightness.';
+      el.briOut.textContent = mixed ? I.mixed : pct(b);
+      el.briName.textContent = S.all ? I.allCount : NAMES[S.sel];
+      el.bri.setAttribute('aria-label', S.all ? I.briAll : I.briOne.replace('{name}', NAMES[S.sel]));
+      el.hint.textContent = S.all ? I.hintAll : I.hintOne;
       el.all.setAttribute('aria-pressed', String(S.all));
       el.disp.forEach(function (d, i) {
         d.setAttribute('aria-pressed', String(S.all || S.sel === i));
@@ -998,7 +1081,7 @@
       el.volOut.textContent = el.pvolOut.textContent = el.gainPct.textContent = pct(v);
       el.method.textContent = METHODS[S.out];
       el.muteIcon.setAttribute('href', v === 0 ? '#i-mute' : v < 0.5 ? '#i-vol-low' : '#i-vol');
-      el.mute.setAttribute('aria-label', v > 0 ? 'Mute' : 'Unmute');
+      el.mute.setAttribute('aria-label', v > 0 ? I.mute : I.unmute);
       var n = Math.round(v * 16);
       segEls.forEach(function (e, i) { e.className = i < n ? 'on' : ''; });
       root.style.setProperty('--lux', (S.bri[0] * 0.7 + S.bri[1] * 0.3).toFixed(3));
@@ -1585,11 +1668,7 @@
       var view = $('#board-view'), board = $('#board');
       var fillPath = $('#wave-fill'), linePath = $('#wave-line'), dotEl = $('#arc-dot'), spk = $$('#spk path'), vollyState = $('#volly-state');
       var tabs = $$('.tab'), text = $('#path-text'), note = $('#path-note'), panel = $('#path-panel');
-      var COPY = {
-        system: ["When macOS can already change an output's volume, Volly uses that control directly. Nothing sits between your apps and the speakers.", "Typical for built-in speakers, headphones, and outputs that macOS already lets you adjust."],
-        ddc: ["Audio leaves your Mac at full level. Volly sends the monitor a volume command over the display cable, and the monitor's own speakers turn down. Brightness uses the same channel.", "Monitors on a Mac's built-in HDMI port usually can't be controlled over DDC. Some settings in the monitor's own menu (OSD), such as Eco Saving, Dynamic Contrast, or HDR, can block it too."],
-        software: ["When neither of the first two works, your audio goes through Volly Audio, a virtual output that Volly installs. The level is lowered there, then passed on to your monitor.", "Needs the audio driver. Stereo outputs only; outputs with more than two channels are left unchanged."]
-      };
+      var COPY = I.paths;
       var GX = { system: 0, ddc: 520, software: 260 };
       var mode = 'software', gx = GX[mode], tilt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vol = effVol(), T = 0, last = 0, visible = true, scrollK = 0;
 
@@ -1601,7 +1680,7 @@
           if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
         });
         text.textContent = COPY[m][0]; note.textContent = COPY[m][1];
-        vollyState.textContent = m === 'software' ? 'virtual output' : 'not needed here';
+        vollyState.textContent = m === 'software' ? I.vollyOn : I.vollyOff;
       }
       tabs.forEach(function (t, i) {
         t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); });
@@ -1669,6 +1748,12 @@
         card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
       });
     });
+    /* ───────── Language switcher: native <details>; JS only closes it ───────── */
+    var lang = $('.lang');
+    if (lang) {
+      document.addEventListener('click', function (e) { if (lang.open && !lang.contains(e.target)) lang.open = false; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lang.open) { lang.open = false; $('summary', lang).focus(); } });
+    }
   })();
   </script>
 </body>
