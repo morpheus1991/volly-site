@@ -177,9 +177,9 @@
   <main>
     <div class="section-label">Privacy</div>
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: December 7, 2026</div>
+    <div class="updated">Last updated: December 9, 2026</div>
 
-    <p><strong>Volly is a local macOS app.</strong> We do not run ads and we don’t collect analytics or tracking data.</p>
+    <p><strong>Volly is a local macOS app.</strong> We do not run ads, we do not track you across apps or websites, and we do not build a profile of you. Volly counts a few anonymous events, described under “Anonymous usage counts” below, and you can turn the automatic in-app counts off.</p>
 
     <h2>Who we are</h2>
     <p>Volly and this website (volly.space) are operated by Tsuki Inc. (“we”, “us”). For personal data we handle ourselves, such as support email, Tsuki Inc. is the data controller. Contact: <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>.</p>
@@ -193,22 +193,34 @@
       <li><strong>Support:</strong> if you contact us by email, we receive the information you provide (such as your email address and order details).</li>
     </ul>
 
+    <h2>Anonymous usage counts</h2>
+    <p>To see whether Volly works for the people who try it, we count four anonymous steps: download, first launch, driver installation, and uninstall. The counts go to a small service we run on Cloudflare Workers and are stored in a Cloudflare D1 database.</p>
+    <ul>
+      <li><strong>Download:</strong> the download buttons on this website may pass through our redirect service before GitHub delivers the file. It records the time, the Volly version, the language of the page you came from, your country, and the host name of the referring site (never the full address).</li>
+      <li><strong>First launch, driver installation, and uninstall:</strong> versions of Volly that have the “Share anonymous install &amp; uninstall counts” setting send one automatic event at each of these steps. Each event contains the event name, the app version, the major macOS version (for example, 15), and the app language. The service adds the time and your country.</li>
+      <li><strong>Optional uninstall feedback:</strong> when you uninstall, Volly asks why. If you choose a reason or enter a comment and click “Send Feedback &amp; Uninstall”, Volly sends that single anonymous feedback submission containing the reason you chose, an optional comment of up to 300 characters, whether you were on a trial or a paid license, roughly how long you had used Volly (for example, “1–3 days”), and which volume method was active. Please do not put personal information in the comment.</li>
+      <li><strong>What is never included:</strong> your IP address, browser or device details (User-Agent), any device identifier, your license key, your email address, the name of your Mac, or the names of your audio devices. Events carry no identifier, so we cannot link them to each other, to a purchase, or to you. Cloudflare necessarily receives your IP address to deliver the request and derives the country from it; we do not store the IP address in our database or logs.</li>
+      <li><strong>Turning it off:</strong> turn off “Share anonymous install &amp; uninstall counts” in Volly’s Settings and the app stops all automatic counts (first launch, driver installation, and skipped uninstalls). If you still voluntarily fill out the uninstall survey and click “Send Feedback &amp; Uninstall”, only that feedback submission is sent; clicking “Skip &amp; Uninstall” sends nothing. To download without being counted, use the <a href="https://github.com/morpheus1991/volly-site/releases">GitHub releases page</a> directly.</li>
+    </ul>
+
     <h2>How we use information</h2>
     <ul>
       <li>To process purchases and deliver receipts and license keys.</li>
       <li>To validate license keys and prevent fraud/abuse.</li>
       <li>To respond to support requests.</li>
+      <li>To understand, in aggregate, how many people download, set up, and uninstall Volly, and why they uninstall.</li>
     </ul>
 
     <h2>Sharing</h2>
-    <p>We share information only with service providers necessary to run purchases and licensing (for example, Polar as our Merchant of Record and payment provider).</p>
+    <p>We share information only with service providers necessary to run purchases, licensing, and the anonymous usage counts (for example, Polar as our Merchant of Record and payment provider, and Cloudflare as the host of the counting service).</p>
 
     <h2>Website and third-party requests</h2>
     <ul>
-      <li>This website sets no cookies and uses no analytics, advertising, or tracking scripts.</li>
+      <li>This website sets no cookies, uses no browser storage, and loads no analytics, advertising, or tracking scripts.</li>
       <li>Pages load no fonts, scripts, images, or stylesheets from third-party servers. Text uses the fonts already on your device.</li>
       <li>The site is hosted on GitHub Pages. Like any web host, GitHub receives technical request data such as your IP address when you load a page.</li>
       <li>Links to Polar (checkout, customer portal, buyer terms) open Polar’s own site, where Polar’s privacy policy applies. This website sends nothing to Polar until you follow such a link.</li>
+      <li>Download buttons may link to our redirect service, described under “Anonymous usage counts”. This website sends nothing to it until you click a download button.</li>
     </ul>
 
     <h2>Data retention</h2>
@@ -216,6 +228,7 @@
       <li><strong>Local trial and license records:</strong> kept in your Mac’s Keychain, along with a fallback device identifier and rejected-license fingerprint in app preferences (<code>~/Library/Preferences/com.volly.app.plist</code>), until you remove them. Uninstalling Volly preserves these records so a reinstall can recover your license or trial state; you can remove them in Keychain Access and by deleting the preference file (or running <code>defaults delete com.volly.app</code>).</li>
       <li><strong>Order, payment, and tax records:</strong> kept by Polar for as long as its policies and legal tax and accounting obligations require. We run no server or database of our own for order data; we see order details in Polar’s dashboard.</li>
       <li><strong>Support email:</strong> kept while we handle your request and for a reasonable period afterwards, or until you ask us to delete it, unless the law requires us to keep it longer.</li>
+      <li><strong>Anonymous usage counts:</strong> kept in our Cloudflare D1 database for as long as they help us understand how Volly is used. Because they contain no identifier, we cannot find or delete the records of one particular person.</li>
     </ul>
 
     <h2>Your rights</h2>
@@ -224,6 +237,7 @@
       <li><strong>Data we hold (support email):</strong> email <a href="mailto:admin@tsuki-inc.net">admin@tsuki-inc.net</a>. We answer within the time applicable law requires.</li>
       <li><strong>Order, payment, and license activation data:</strong> use the <a href="https://polar.sh/tsuki-inc/portal">Polar customer portal</a> or contact Polar. You can also email us and we will pass your request to Polar.</li>
       <li><strong>Data on your Mac:</strong> you control it directly, as described under Data retention.</li>
+      <li><strong>Anonymous usage counts:</strong> these cannot be linked to you, so there is nothing we can look up, correct, or delete for an individual. You can turn off automatic in-app counts at any time in Settings.</li>
     </ul>
     <p>You may also lodge a complaint with your local data protection authority.</p>
 
