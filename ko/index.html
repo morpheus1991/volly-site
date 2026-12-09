@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Volly — Mac 외장 모니터 볼륨 조절 | HDMI, USB-C, DisplayPort</title>
-  <meta name="description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly로 다양한 HDMI, USB-C, DisplayPort 모니터 볼륨을 키보드로 조절하세요.">
+  <title>Volly — 맥북·Mac 외장 모니터 볼륨 조절 | HDMI, USB-C, DisplayPort</title>
+  <meta name="description" content="맥북·맥미니 외장 모니터 볼륨 조절이 안 되나요? Volly로 HDMI, USB-C, DisplayPort 모니터 소리를 키보드로 조절하세요.">
   <link rel="canonical" href="https://volly.space/ko/">
   <link rel="alternate" hreflang="en" href="https://volly.space/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/">
@@ -17,8 +17,8 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:site_name" content="Volly">
-  <meta property="og:title" content="Volly — Mac 외장 모니터 볼륨 조절 문제 해결">
-  <meta property="og:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly는 다양한 HDMI, USB-C, DisplayPort 디스플레이에 키보드 볼륨 조절을 더합니다.">
+  <meta property="og:title" content="Volly — 맥북·Mac 외장 모니터 볼륨 조절 문제 해결">
+  <meta property="og:description" content="맥북·맥미니 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly로 HDMI, USB-C, DisplayPort 모니터 소리 조절을 키보드로 해결하세요.">
   <meta property="og:url" content="https://volly.space/ko/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
@@ -33,8 +33,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Volly. 모니터 볼륨과 밝기를 키보드로 조절하세요. Apple Silicon, macOS 14 이상, US$9 일회성 결제.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Volly — Mac 외장 모니터 볼륨 조절 문제 해결">
-  <meta name="twitter:description" content="Mac 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly는 다양한 HDMI, USB-C, DisplayPort 디스플레이에 키보드 볼륨 조절을 더합니다.">
+  <meta name="twitter:title" content="Volly — 맥북·Mac 외장 모니터 볼륨 조절 문제 해결">
+  <meta name="twitter:description" content="맥북·맥미니 외장 모니터에서 볼륨 키가 작동하지 않나요? Volly로 HDMI, USB-C, DisplayPort 모니터 소리 조절을 키보드로 해결하세요.">
   <meta name="twitter:image" content="https://volly.space/og-image.png">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#06070b">
@@ -288,6 +288,7 @@
     .tab[data-mode="ddc"][aria-selected="true"] { border-color: var(--light); }
     .tab[data-mode="ddc"][aria-selected="true"] span { color: var(--light); }
     .path-panel { margin-top: 22px; min-height: 10.5em; }
+    .path-panel[hidden] { display: none; }
     .path-panel p { color: var(--mute); font-size: 16px; }
     .path-panel p + p { margin-top: 10px; font-size: 14px; }
     .path-vol { margin-top: 18px; max-width: 340px; }
@@ -425,6 +426,10 @@
     .faq summary::after { content: ""; position: absolute; right: 8px; top: 26px; width: 9px; height: 9px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
     .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
     .faq details p { color: var(--mute); font-size: 15.5px; padding: 0 40px 22px 0; max-width: 40em; }
+    .faq-guides { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .faq-guides-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .faq-guides ul { list-style: none; display: grid; gap: 8px; }
+    .faq-guides li { font-size: 14.5px; line-height: 1.45; }
 
     /* Get Volly */
     .buy { background: linear-gradient(to bottom, var(--night), var(--desk) 30%); border-bottom: 1px solid var(--line); }
@@ -544,6 +549,12 @@
   "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.6/Volly-1.6.dmg",
   "softwareVersion": "1.6",
   "image": "https://volly.space/og-image.png",
+  "featureList": [
+    "모니터 볼륨 조절",
+    "볼륨 키를 그대로 사용",
+    "화면 하나 또는 모든 화면의 밝기 조절",
+    "깔끔한 메뉴 막대 UI"
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Tsuki Inc."
@@ -566,7 +577,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "외장 모니터에서 Mac 볼륨 키가 작동하지 않는 이유는 무엇인가요?",
+      "name": "맥북·Mac 외장 모니터에서 볼륨 키가 작동하지 않는 이유는 무엇인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 많은 환경에서 모니터 자체의 볼륨 제어(DDC)나 소프트웨어 볼륨으로 이 제한을 우회합니다."
@@ -598,10 +609,10 @@
     },
     {
       "@type": "Question",
-      "name": "Volly는 Mac mini, MacBook Pro, MacBook Air, iMac에서 작동하나요?",
+      "name": "Volly는 Mac mini(맥미니), MacBook Pro, MacBook Air(맥북), iMac에서 작동하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly는 macOS 14(Sonoma) 이상을 실행하는 Apple Silicon Mac(M1 이상)이 필요합니다. Intel Mac은 지원하지 않습니다. 기능 호환성은 기기와 연결 방식에 따라 달라지므로 무료 체험 중 확인하세요."
+        "text": "Volly는 macOS 14(Sonoma) 이상을 실행하는 Apple Silicon Mac(M1, M2, M3, M4 이상)이 필요합니다. Intel Mac은 지원하지 않습니다. 기능 호환성은 기기와 연결 방식에 따라 달라지므로 무료 체험 중 확인하세요."
       }
     },
     {
@@ -691,7 +702,7 @@
       </div>
 
       <div class="hero-copy">
-        <h1>모니터 볼륨,<br>키보드로 조절하세요.</h1>
+        <h1>Mac 모니터 볼륨,<br>키보드로 조절하세요.</h1>
         <div class="hero-side">
           <p>볼륨을 바꾸려고 모니터 뒤로 손을 뻗는 일이 번거로우셨나요? 지원되는 환경에서는 Volly로 키보드 볼륨 키를 대신 쓸 수 있습니다.</p>
           <div class="cta">
@@ -757,7 +768,7 @@
     <section class="sec" id="problem">
       <div class="wrap problem-grid">
         <div>
-          <h2>외장 모니터에서 Mac 볼륨 키가 작동하지 않나요?</h2>
+          <h2>맥북·Mac 외장 모니터에서 볼륨 키가 작동하지 않나요?</h2>
           <figure class="locked">
             <div class="locked-label">출력 음량</div>
             <div class="locked-track" aria-hidden="true"><svg><use href="#i-vol-low"/></svg><i></i><svg><use href="#i-vol"/></svg></div>
@@ -765,7 +776,7 @@
           </figure>
         </div>
         <div class="problem-body">
-          <p>HDMI, USB-C 또는 DisplayPort로 외장 모니터를 연결하고 키보드 볼륨 키를 눌러도 아무 일도 일어나지 않습니다. 볼륨 슬라이더를 열어 보면 완전히 비활성화되어 있습니다.</p>
+          <p>맥북이나 맥미니에 HDMI, USB-C 또는 DisplayPort로 외장 모니터를 연결하고 키보드 볼륨 키를 눌러도 소리 조절이 되지 않습니다. 음량 슬라이더를 열어 보면 완전히 비활성화되어 있습니다.</p>
           <p>macOS는 대부분의 외장 디스플레이 스피커에 볼륨 조절을 제공하지 않습니다. HDMI, Thunderbolt, DisplayPort 중 무엇으로 연결하든 볼륨은 대개 잠겨 있습니다.</p>
           <p>바로 그 답답함 때문에 Volly를 만들었습니다.</p>
         </div>
@@ -781,13 +792,21 @@
         <div class="paths-grid">
           <div>
             <div class="tabs" role="tablist" aria-label="볼륨 조절 방식">
-              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>1</span><b>시스템 볼륨</b></button>
-              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>2</span><b>모니터 볼륨(DDC)</b></button>
-              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="path-panel"><span>3</span><b>소프트웨어 볼륨</b></button>
+              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="panel-system" tabindex="-1"><span>1</span><b>시스템 볼륨</b></button>
+              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="panel-ddc" tabindex="-1"><span>2</span><b>모니터 볼륨(DDC)</b></button>
+              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="panel-software"><span>3</span><b>소프트웨어 볼륨</b></button>
             </div>
-            <div class="path-panel" id="path-panel" role="tabpanel" aria-labelledby="tab-software" aria-live="polite">
-              <p id="path-text">앞의 두 방식이 모두 작동하지 않으면 오디오는 Volly가 설치하는 가상 출력인 Volly Audio를 거칩니다. 여기서 레벨을 낮춘 뒤 모니터로 전달합니다.</p>
-              <p id="path-note">오디오 드라이버가 필요합니다. 스테레오 출력만 지원하며, 채널이 두 개보다 많은 출력은 변경하지 않습니다.</p>
+            <div class="path-panel" id="panel-system" data-panel="system" role="tabpanel" aria-labelledby="tab-system" hidden>
+              <p>macOS가 이미 출력 볼륨을 바꿀 수 있다면 Volly는 그 기능을 그대로 사용합니다. 앱과 스피커 사이에 다른 장치를 끼우지 않습니다.</p>
+              <p>주로 내장 스피커, 헤드폰, macOS에서 이미 조절할 수 있는 출력에 해당합니다.</p>
+            </div>
+            <div class="path-panel" id="panel-ddc" data-panel="ddc" role="tabpanel" aria-labelledby="tab-ddc" hidden>
+              <p>오디오는 최대 레벨로 Mac을 떠납니다. Volly가 디스플레이 케이블로 모니터에 볼륨 명령을 보내면 모니터 자체 스피커가 음량을 낮춥니다. 밝기도 같은 통로를 사용합니다.</p>
+              <p>Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없습니다. 모니터 자체 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수도 있습니다.</p>
+            </div>
+            <div class="path-panel" id="panel-software" data-panel="software" role="tabpanel" aria-labelledby="tab-software">
+              <p>앞의 두 방식이 모두 작동하지 않으면 오디오는 Volly가 설치하는 가상 출력인 Volly Audio를 거칩니다. 여기서 레벨을 낮춘 뒤 모니터로 전달합니다.</p>
+              <p>오디오 드라이버가 필요합니다. 스테레오 출력만 지원하며, 채널이 두 개보다 많은 출력은 변경하지 않습니다.</p>
             </div>
             <div class="path-vol">
               <label for="path-vol">볼륨 <output id="path-vol-out" for="path-vol">45%</output></label>
@@ -927,7 +946,7 @@
         <h2>자주 묻는 질문</h2>
         <div>
           <details open>
-            <summary>외장 모니터에서 Mac 볼륨 키가 작동하지 않는 이유는 무엇인가요?</summary>
+            <summary>맥북·Mac 외장 모니터에서 볼륨 키가 작동하지 않는 이유는 무엇인가요?</summary>
             <p>HDMI, DisplayPort, Thunderbolt는 고정 레벨의 디지털 신호를 전달하므로 macOS는 이 연결로 전송하는 오디오의 볼륨 조절을 비활성화합니다. Apple은 CEC(가전제품 제어)를 지원하지 않아 키보드 볼륨 키가 작동하지 않습니다. Volly는 많은 환경에서 모니터 자체의 볼륨 제어(DDC)나 소프트웨어 볼륨으로 이 제한을 우회합니다.</p>
           </details>
           <details>
@@ -943,8 +962,8 @@
             <p>MonitorControl은 DDC로 외장 모니터 볼륨을 조절하는데, 일부 모니터와 연결 방식은 DDC를 지원하지 않습니다(예: 일부 Mac의 내장 HDMI 포트, 일부 Samsung/Dell 모델). Volly는 가능할 때 DDC를 사용하고 소프트웨어 오디오 프록시도 포함하므로, DDC를 쓸 수 없는 환경에서도 볼륨을 조절할 수 있는 경우가 많습니다. 소프트웨어 볼륨은 스테레오 출력에서만 작동합니다.</p>
           </details>
           <details>
-            <summary>Volly는 Mac mini, MacBook Pro, MacBook Air, iMac에서 작동하나요?</summary>
-            <p>Volly는 macOS 14(Sonoma) 이상을 실행하는 Apple Silicon Mac(M1 이상)이 필요합니다. Intel Mac은 지원하지 않습니다. 기능 호환성은 기기와 연결 방식에 따라 달라지므로 무료 체험 중 확인하세요.</p>
+            <summary>Volly는 Mac mini(맥미니), MacBook Pro, MacBook Air(맥북), iMac에서 작동하나요?</summary>
+            <p>Volly는 macOS 14(Sonoma) 이상을 실행하는 Apple Silicon Mac(M1, M2, M3, M4 이상)이 필요합니다. Intel Mac은 지원하지 않습니다. 기능 호환성은 기기와 연결 방식에 따라 달라지므로 무료 체험 중 확인하세요.</p>
           </details>
           <details>
             <summary>Volly는 구독 서비스인가요?</summary>
@@ -962,6 +981,14 @@
             <summary>Volly를 어떻게 제거하나요?</summary>
             <p>Volly 메뉴에서 Volly 제거…를 선택하세요. 오디오를 음소거된 물리 출력으로 옮긴 뒤 오디오 드라이버, 백그라운드 서비스, 로그인 항목을 한 번에 제거합니다. Volly를 휴지통으로 드래그하면 끝납니다. 재설치할 수 있도록 라이선스는 키체인에 남습니다.</p>
           </details>
+          <div class="faq-guides">
+            <p class="faq-guides-title">문제 해결 및 비교 가이드</p>
+            <ul>
+              <li><a href="/ko/guides/mac-external-monitor-volume-greyed-out/">맥북·Mac 외장 모니터 볼륨 조절 안됨(비활성화) 원인과 해결법</a></li>
+              <li><a href="/ko/guides/mac-hdmi-volume-not-working/">맥미니·맥북 내장 HDMI 볼륨 조절 안될 때(DDC 불가) 해결법</a></li>
+              <li><a href="/ko/guides/monitorcontrol-volume-not-working/">MonitorControl 볼륨 조절 안됨? Volly와 MonitorControl 비교</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1003,6 +1030,7 @@
     <div class="wrap foot">
       <div>© 2026 Tsuki Inc. 모든 권리 보유.</div>
       <ul class="footer-links">
+        <li><a href="/ko/guides/">가이드</a></li>
         <li><a href="mailto:admin@tsuki-inc.net">지원</a></li>
         <li><a href="/privacy/" hreflang="en">개인정보 처리방침 (영문)</a></li>
         <li><a href="/terms/" hreflang="en">이용약관 (영문)</a></li>
@@ -1039,20 +1067,6 @@
     "모니터 볼륨(DDC)",
     "소프트웨어 볼륨"
   ],
-  "paths": {
-    "system": [
-      "macOS가 이미 출력 볼륨을 바꿀 수 있다면 Volly는 그 기능을 그대로 사용합니다. 앱과 스피커 사이에 다른 장치를 끼우지 않습니다.",
-      "주로 내장 스피커, 헤드폰, macOS에서 이미 조절할 수 있는 출력에 해당합니다."
-    ],
-    "ddc": [
-      "오디오는 최대 레벨로 Mac을 떠납니다. Volly가 디스플레이 케이블로 모니터에 볼륨 명령을 보내면 모니터 자체 스피커가 음량을 낮춥니다. 밝기도 같은 통로를 사용합니다.",
-      "Mac 내장 HDMI 포트에 연결한 모니터는 보통 DDC로 조절할 수 없습니다. 모니터 자체 메뉴(OSD)의 절전, 동적 명암비, HDR 같은 설정이 조절을 막을 수도 있습니다."
-    ],
-    "software": [
-      "앞의 두 방식이 모두 작동하지 않으면 오디오는 Volly가 설치하는 가상 출력인 Volly Audio를 거칩니다. 여기서 레벨을 낮춘 뒤 모니터로 전달합니다.",
-      "오디오 드라이버가 필요합니다. 스테레오 출력만 지원하며, 채널이 두 개보다 많은 출력은 변경하지 않습니다."
-    ]
-  },
   "mixed": "혼합",
   "allCount": "모든 디스플레이(2)",
   "briOne": "{name} 밝기",
@@ -1697,8 +1711,7 @@
     (function initBoard() {
       var view = $('#board-view'), board = $('#board');
       var fillPath = $('#wave-fill'), linePath = $('#wave-line'), dotEl = $('#arc-dot'), spk = $$('#spk path'), vollyState = $('#volly-state');
-      var tabs = $$('.tab'), text = $('#path-text'), note = $('#path-note'), panel = $('#path-panel');
-      var COPY = I.paths;
+      var tabs = $$('.tab'), panels = $$('.path-panel');
       var GX = { system: 0, ddc: 520, software: 260 };
       var mode = 'software', gx = GX[mode], tilt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vol = effVol(), T = 0, last = 0, visible = true, scrollK = 0;
 
@@ -1707,9 +1720,11 @@
         tabs.forEach(function (t) {
           var on = t.getAttribute('data-mode') === m;
           t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-          if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+          if (on && focus) t.focus();
         });
-        text.textContent = COPY[m][0]; note.textContent = COPY[m][1];
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== m;
+        });
         vollyState.textContent = m === 'software' ? I.vollyOn : I.vollyOff;
       }
       tabs.forEach(function (t, i) {

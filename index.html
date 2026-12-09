@@ -289,6 +289,7 @@
     .tab[data-mode="ddc"][aria-selected="true"] { border-color: var(--light); }
     .tab[data-mode="ddc"][aria-selected="true"] span { color: var(--light); }
     .path-panel { margin-top: 22px; min-height: 10.5em; }
+    .path-panel[hidden] { display: none; }
     .path-panel p { color: var(--mute); font-size: 16px; }
     .path-panel p + p { margin-top: 10px; font-size: 14px; }
     .path-vol { margin-top: 18px; max-width: 340px; }
@@ -426,6 +427,10 @@
     .faq summary::after { content: ""; position: absolute; right: 8px; top: 26px; width: 9px; height: 9px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
     .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
     .faq details p { color: var(--mute); font-size: 15.5px; padding: 0 40px 22px 0; max-width: 40em; }
+    .faq-guides { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .faq-guides-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .faq-guides ul { list-style: none; display: grid; gap: 8px; }
+    .faq-guides li { font-size: 14.5px; line-height: 1.45; }
 
     /* Get Volly */
     .buy { background: linear-gradient(to bottom, var(--night), var(--desk) 30%); border-bottom: 1px solid var(--line); }
@@ -545,6 +550,12 @@
   "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.6/Volly-1.6.dmg",
   "softwareVersion": "1.6",
   "image": "https://volly.space/og-image.png",
+  "featureList": [
+    "Monitor volume control",
+    "Use your volume keys",
+    "Brightness for one display, or all of them",
+    "Clean menu bar UI"
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Tsuki Inc."
@@ -602,7 +613,7 @@
       "name": "Does Volly work on Mac mini, MacBook Pro, MacBook Air, and iMac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly requires an Apple Silicon Mac (M1 or later) running macOS 14 (Sonoma) or later. Intel Macs are not supported. Feature compatibility depends on your devices and connections; check your setup during the free trial."
+        "text": "Volly requires an Apple Silicon Mac (M1, M2, M3, M4, or later) running macOS 14 (Sonoma) or later. Intel Macs are not supported. Feature compatibility depends on your devices and connections; check your setup during the free trial."
       }
     },
     {
@@ -692,7 +703,7 @@
       </div>
 
       <div class="hero-copy">
-        <h1>Monitor volume,<br>from your keyboard.</h1>
+        <h1>Mac monitor volume,<br>from your keyboard.</h1>
         <div class="hero-side">
           <p>Tired of reaching behind your monitor to change the volume? On supported setups, Volly lets you use your keyboard volume keys instead.</p>
           <div class="cta">
@@ -782,13 +793,21 @@
         <div class="paths-grid">
           <div>
             <div class="tabs" role="tablist" aria-label="Volume control method">
-              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>1</span><b>System volume</b></button>
-              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>2</span><b>Monitor volume (DDC)</b></button>
-              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="path-panel"><span>3</span><b>Software volume</b></button>
+              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="panel-system" tabindex="-1"><span>1</span><b>System volume</b></button>
+              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="panel-ddc" tabindex="-1"><span>2</span><b>Monitor volume (DDC)</b></button>
+              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="panel-software"><span>3</span><b>Software volume</b></button>
             </div>
-            <div class="path-panel" id="path-panel" role="tabpanel" aria-labelledby="tab-software" aria-live="polite">
-              <p id="path-text">When neither of the first two works, your audio goes through Volly Audio, a virtual output that Volly installs. The level is lowered there, then passed on to your monitor.</p>
-              <p id="path-note">Needs the audio driver. Stereo outputs only; outputs with more than two channels are left unchanged.</p>
+            <div class="path-panel" id="panel-system" data-panel="system" role="tabpanel" aria-labelledby="tab-system" hidden>
+              <p>When macOS can already change an output&#x27;s volume, Volly uses that control directly. Nothing sits between your apps and the speakers.</p>
+              <p>Typical for built-in speakers, headphones, and outputs that macOS already lets you adjust.</p>
+            </div>
+            <div class="path-panel" id="panel-ddc" data-panel="ddc" role="tabpanel" aria-labelledby="tab-ddc" hidden>
+              <p>Audio leaves your Mac at full level. Volly sends the monitor a volume command over the display cable, and the monitor&#x27;s own speakers turn down. Brightness uses the same channel.</p>
+              <p>Monitors on a Mac&#x27;s built-in HDMI port usually can&#x27;t be controlled over DDC. Some settings in the monitor&#x27;s own menu (OSD), such as Eco Saving, Dynamic Contrast, or HDR, can block it too.</p>
+            </div>
+            <div class="path-panel" id="panel-software" data-panel="software" role="tabpanel" aria-labelledby="tab-software">
+              <p>When neither of the first two works, your audio goes through Volly Audio, a virtual output that Volly installs. The level is lowered there, then passed on to your monitor.</p>
+              <p>Needs the audio driver. Stereo outputs only; outputs with more than two channels are left unchanged.</p>
             </div>
             <div class="path-vol">
               <label for="path-vol">Volume <output id="path-vol-out" for="path-vol">45%</output></label>
@@ -945,7 +964,7 @@
           </details>
           <details>
             <summary>Does Volly work on Mac mini, MacBook Pro, MacBook Air, and iMac?</summary>
-            <p>Volly requires an Apple Silicon Mac (M1 or later) running macOS 14 (Sonoma) or later. Intel Macs are not supported. Feature compatibility depends on your devices and connections; check your setup during the free trial.</p>
+            <p>Volly requires an Apple Silicon Mac (M1, M2, M3, M4, or later) running macOS 14 (Sonoma) or later. Intel Macs are not supported. Feature compatibility depends on your devices and connections; check your setup during the free trial.</p>
           </details>
           <details>
             <summary>Is Volly a subscription?</summary>
@@ -963,6 +982,14 @@
             <summary>How do I remove Volly?</summary>
             <p>Choose Uninstall Volly… in the Volly menu. It moves your audio to a muted physical output, then removes the audio driver, background service, and login item in one step. Drag Volly to the Trash to finish. Your license stays in the keychain in case you reinstall.</p>
           </details>
+          <div class="faq-guides">
+            <p class="faq-guides-title">Troubleshooting &amp; comparison guides</p>
+            <ul>
+              <li><a href="/guides/mac-external-monitor-volume-greyed-out/">Mac external monitor volume greyed out: causes and fixes</a></li>
+              <li><a href="/guides/mac-hdmi-volume-not-working/">Mac built-in HDMI volume not working (M1–M4 Mac mini &amp; MacBook Pro)</a></li>
+              <li><a href="/guides/monitorcontrol-volume-not-working/">MonitorControl volume not working? Volly vs MonitorControl</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1004,6 +1031,7 @@
     <div class="wrap foot">
       <div>© 2026 Tsuki Inc. All rights reserved.</div>
       <ul class="footer-links">
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="mailto:admin@tsuki-inc.net">Support</a></li>
         <li><a href="/privacy/" hreflang="en">Privacy</a></li>
         <li><a href="/terms/" hreflang="en">Terms</a></li>
@@ -1040,20 +1068,6 @@
     "Monitor volume (DDC)",
     "Software volume"
   ],
-  "paths": {
-    "system": [
-      "When macOS can already change an output's volume, Volly uses that control directly. Nothing sits between your apps and the speakers.",
-      "Typical for built-in speakers, headphones, and outputs that macOS already lets you adjust."
-    ],
-    "ddc": [
-      "Audio leaves your Mac at full level. Volly sends the monitor a volume command over the display cable, and the monitor's own speakers turn down. Brightness uses the same channel.",
-      "Monitors on a Mac's built-in HDMI port usually can't be controlled over DDC. Some settings in the monitor's own menu (OSD), such as Eco Saving, Dynamic Contrast, or HDR, can block it too."
-    ],
-    "software": [
-      "When neither of the first two works, your audio goes through Volly Audio, a virtual output that Volly installs. The level is lowered there, then passed on to your monitor.",
-      "Needs the audio driver. Stereo outputs only; outputs with more than two channels are left unchanged."
-    ]
-  },
   "mixed": "Mixed",
   "allCount": "All displays (2)",
   "briOne": "Brightness for {name}",
@@ -1698,8 +1712,7 @@
     (function initBoard() {
       var view = $('#board-view'), board = $('#board');
       var fillPath = $('#wave-fill'), linePath = $('#wave-line'), dotEl = $('#arc-dot'), spk = $$('#spk path'), vollyState = $('#volly-state');
-      var tabs = $$('.tab'), text = $('#path-text'), note = $('#path-note'), panel = $('#path-panel');
-      var COPY = I.paths;
+      var tabs = $$('.tab'), panels = $$('.path-panel');
       var GX = { system: 0, ddc: 520, software: 260 };
       var mode = 'software', gx = GX[mode], tilt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vol = effVol(), T = 0, last = 0, visible = true, scrollK = 0;
 
@@ -1708,9 +1721,11 @@
         tabs.forEach(function (t) {
           var on = t.getAttribute('data-mode') === m;
           t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-          if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+          if (on && focus) t.focus();
         });
-        text.textContent = COPY[m][0]; note.textContent = COPY[m][1];
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== m;
+        });
         vollyState.textContent = m === 'software' ? I.vollyOn : I.vollyOff;
       }
       tabs.forEach(function (t, i) {

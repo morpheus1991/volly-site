@@ -84,6 +84,62 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/"/>
   </url>
+  <url>
+    <loc>https://volly.space/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ko/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ko/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ko/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
   <url><loc>https://volly.space/privacy/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://volly.space/terms/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://volly.space/refund/</loc><lastmod>2026-12-09</lastmod></url>

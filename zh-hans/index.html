@@ -288,6 +288,7 @@
     .tab[data-mode="ddc"][aria-selected="true"] { border-color: var(--light); }
     .tab[data-mode="ddc"][aria-selected="true"] span { color: var(--light); }
     .path-panel { margin-top: 22px; min-height: 10.5em; }
+    .path-panel[hidden] { display: none; }
     .path-panel p { color: var(--mute); font-size: 16px; }
     .path-panel p + p { margin-top: 10px; font-size: 14px; }
     .path-vol { margin-top: 18px; max-width: 340px; }
@@ -425,6 +426,10 @@
     .faq summary::after { content: ""; position: absolute; right: 8px; top: 26px; width: 9px; height: 9px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
     .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
     .faq details p { color: var(--mute); font-size: 15.5px; padding: 0 40px 22px 0; max-width: 40em; }
+    .faq-guides { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .faq-guides-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .faq-guides ul { list-style: none; display: grid; gap: 8px; }
+    .faq-guides li { font-size: 14.5px; line-height: 1.45; }
 
     /* Get Volly */
     .buy { background: linear-gradient(to bottom, var(--night), var(--desk) 30%); border-bottom: 1px solid var(--line); }
@@ -544,6 +549,12 @@
   "downloadUrl": "https://github.com/morpheus1991/volly-site/releases/download/v1.6/Volly-1.6.dmg",
   "softwareVersion": "1.6",
   "image": "https://volly.space/og-image.png",
+  "featureList": [
+    "显示器音量控制",
+    "继续使用音量键",
+    "调节一块屏幕或所有屏幕的亮度",
+    "简洁的菜单栏界面"
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Tsuki Inc."
@@ -601,7 +612,7 @@
       "name": "Volly 能在 Mac mini、MacBook Pro、MacBook Air 和 iMac 上运行吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Volly 需要运行 macOS 14（Sonoma）或更高版本的 Apple Silicon Mac（M1 或更新机型），不支持 Intel Mac。功能兼容性取决于设备和连接方式，请在免费试用期间检查你的配置。"
+        "text": "Volly 需要运行 macOS 14（Sonoma）或更高版本的 Apple Silicon Mac（M1、M2、M3、M4 或更新机型），不支持 Intel Mac。功能兼容性取决于设备和连接方式，请在免费试用期间检查你的配置。"
       }
     },
     {
@@ -781,13 +792,21 @@
         <div class="paths-grid">
           <div>
             <div class="tabs" role="tablist" aria-label="音量控制方式">
-              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>1</span><b>系统音量</b></button>
-              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="path-panel" tabindex="-1"><span>2</span><b>显示器音量 (DDC)</b></button>
-              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="path-panel"><span>3</span><b>软件音量</b></button>
+              <button type="button" class="tab" role="tab" id="tab-system" data-mode="system" aria-selected="false" aria-controls="panel-system" tabindex="-1"><span>1</span><b>系统音量</b></button>
+              <button type="button" class="tab" role="tab" id="tab-ddc" data-mode="ddc" aria-selected="false" aria-controls="panel-ddc" tabindex="-1"><span>2</span><b>显示器音量 (DDC)</b></button>
+              <button type="button" class="tab" role="tab" id="tab-software" data-mode="software" aria-selected="true" aria-controls="panel-software"><span>3</span><b>软件音量</b></button>
             </div>
-            <div class="path-panel" id="path-panel" role="tabpanel" aria-labelledby="tab-software" aria-live="polite">
-              <p id="path-text">当前两种方式都无效时，音频会经过 Volly 安装的虚拟输出 Volly Audio。在那里降低电平后，再传给显示器。</p>
-              <p id="path-note">需要音频驱动。仅支持立体声输出；超过两个声道的输出保持不变。</p>
+            <div class="path-panel" id="panel-system" data-panel="system" role="tabpanel" aria-labelledby="tab-system" hidden>
+              <p>如果 macOS 已能改变某个输出的音量，Volly 会直接使用这一控制功能。应用和扬声器之间不会插入其他环节。</p>
+              <p>通常适用于内置扬声器、耳机以及 macOS 已允许调节的输出。</p>
+            </div>
+            <div class="path-panel" id="panel-ddc" data-panel="ddc" role="tabpanel" aria-labelledby="tab-ddc" hidden>
+              <p>音频以满幅电平离开 Mac。Volly 通过显示器线缆发送音量指令，由显示器自身的扬声器降低音量。亮度也使用同一通道。</p>
+              <p>连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制。显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。</p>
+            </div>
+            <div class="path-panel" id="panel-software" data-panel="software" role="tabpanel" aria-labelledby="tab-software">
+              <p>当前两种方式都无效时，音频会经过 Volly 安装的虚拟输出 Volly Audio。在那里降低电平后，再传给显示器。</p>
+              <p>需要音频驱动。仅支持立体声输出；超过两个声道的输出保持不变。</p>
             </div>
             <div class="path-vol">
               <label for="path-vol">音量 <output id="path-vol-out" for="path-vol">45%</output></label>
@@ -944,7 +963,7 @@
           </details>
           <details>
             <summary>Volly 能在 Mac mini、MacBook Pro、MacBook Air 和 iMac 上运行吗？</summary>
-            <p>Volly 需要运行 macOS 14（Sonoma）或更高版本的 Apple Silicon Mac（M1 或更新机型），不支持 Intel Mac。功能兼容性取决于设备和连接方式，请在免费试用期间检查你的配置。</p>
+            <p>Volly 需要运行 macOS 14（Sonoma）或更高版本的 Apple Silicon Mac（M1、M2、M3、M4 或更新机型），不支持 Intel Mac。功能兼容性取决于设备和连接方式，请在免费试用期间检查你的配置。</p>
           </details>
           <details>
             <summary>Volly 是订阅制吗？</summary>
@@ -962,6 +981,14 @@
             <summary>如何移除 Volly？</summary>
             <p>在 Volly 菜单中选择卸载 Volly…。它会先将音频切换到已静音的物理输出，再一次性移除音频驱动、后台服务和登录项。最后将 Volly 拖入废纸篓即可。许可证会保留在钥匙串中，以便重新安装。</p>
           </details>
+          <div class="faq-guides">
+            <p class="faq-guides-title">故障排除与对比指南</p>
+            <ul>
+              <li><a href="/guides/mac-external-monitor-volume-greyed-out/" hreflang="en">Mac external monitor volume greyed out: causes and fixes (英文)</a></li>
+              <li><a href="/guides/mac-hdmi-volume-not-working/" hreflang="en">Mac built-in HDMI volume not working (M1–M4 Mac mini &amp; MacBook Pro) (英文)</a></li>
+              <li><a href="/guides/monitorcontrol-volume-not-working/" hreflang="en">MonitorControl volume not working? Volly vs MonitorControl (英文)</a></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1003,6 +1030,7 @@
     <div class="wrap foot">
       <div>© 2026 Tsuki Inc. 保留所有权利。</div>
       <ul class="footer-links">
+        <li><a href="/guides/" hreflang="en">指南 (英文)</a></li>
         <li><a href="mailto:admin@tsuki-inc.net">支持</a></li>
         <li><a href="/privacy/" hreflang="en">隐私政策 (英文)</a></li>
         <li><a href="/terms/" hreflang="en">使用条款 (英文)</a></li>
@@ -1039,20 +1067,6 @@
     "显示器音量 (DDC)",
     "软件音量"
   ],
-  "paths": {
-    "system": [
-      "如果 macOS 已能改变某个输出的音量，Volly 会直接使用这一控制功能。应用和扬声器之间不会插入其他环节。",
-      "通常适用于内置扬声器、耳机以及 macOS 已允许调节的输出。"
-    ],
-    "ddc": [
-      "音频以满幅电平离开 Mac。Volly 通过显示器线缆发送音量指令，由显示器自身的扬声器降低音量。亮度也使用同一通道。",
-      "连接 Mac 内置 HDMI 端口的显示器通常无法通过 DDC 控制。显示器菜单（OSD）中的节能、动态对比度或 HDR 等设置也可能阻止控制。"
-    ],
-    "software": [
-      "当前两种方式都无效时，音频会经过 Volly 安装的虚拟输出 Volly Audio。在那里降低电平后，再传给显示器。",
-      "需要音频驱动。仅支持立体声输出；超过两个声道的输出保持不变。"
-    ]
-  },
   "mixed": "不一致",
   "allCount": "所有显示器 (2)",
   "briOne": "{name} 的亮度",
@@ -1697,8 +1711,7 @@
     (function initBoard() {
       var view = $('#board-view'), board = $('#board');
       var fillPath = $('#wave-fill'), linePath = $('#wave-line'), dotEl = $('#arc-dot'), spk = $$('#spk path'), vollyState = $('#volly-state');
-      var tabs = $$('.tab'), text = $('#path-text'), note = $('#path-note'), panel = $('#path-panel');
-      var COPY = I.paths;
+      var tabs = $$('.tab'), panels = $$('.path-panel');
       var GX = { system: 0, ddc: 520, software: 260 };
       var mode = 'software', gx = GX[mode], tilt = { x: 0, y: 0 }, cur = { x: 0, y: 0 }, vol = effVol(), T = 0, last = 0, visible = true, scrollK = 0;
 
@@ -1707,9 +1720,11 @@
         tabs.forEach(function (t) {
           var on = t.getAttribute('data-mode') === m;
           t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-          if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); }
+          if (on && focus) t.focus();
         });
-        text.textContent = COPY[m][0]; note.textContent = COPY[m][1];
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-panel') !== m;
+        });
         vollyState.textContent = m === 'software' ? I.vollyOn : I.vollyOff;
       }
       tabs.forEach(function (t, i) {
