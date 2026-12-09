@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mac の HDMI で音量調整できない原因と対処法（M1〜M4 Mac mini・MacBook Pro） — Volly</title>
+  <meta name="description" content="M1、M2、M3、M4 Mac の内蔵 HDMI ポートで DDC によるモニター音量調整がブロックされることが多い理由と、HDMI スピーカーの音量をキーボードで調整する方法を解説します。">
+  <link rel="canonical" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/">
+  <link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Volly">
+  <meta property="og:title" content="Mac の HDMI で音量調整できない原因と対処法（M1〜M4 Mac mini・MacBook Pro） — Volly">
+  <meta property="og:description" content="M1、M2、M3、M4 Mac の内蔵 HDMI ポートで DDC によるモニター音量調整がブロックされることが多い理由と、HDMI スピーカーの音量をキーボードで調整する方法を解説します。">
+  <meta property="og:url" content="https://volly.space/ja/guides/mac-hdmi-volume-not-working/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://volly.space/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Volly。モニターの音量と明るさをキーボードから。Apple Silicon、macOS 14 以降、US$9 の買い切り。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac の HDMI で音量調整できない原因と対処法（M1〜M4 Mac mini・MacBook Pro） — Volly">
+  <meta name="twitter:description" content="M1、M2、M3、M4 Mac の内蔵 HDMI ポートで DDC によるモニター音量調整がブロックされることが多い理由と、HDMI スピーカーの音量をキーボードで調整する方法を解説します。">
+  <meta name="twitter:image" content="https://volly.space/og-image.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --night: #06070b;
+      --desk: #0e0f16;
+      --panel: #171822;
+      --panel-soft: #12131c;
+      --line: #272935;
+      --line-strong: #3a3c4d;
+      --text: #eeeef4;
+      --mute: #9a9cae;
+      --sound: #8b8fff;
+      --sound-strong: #575ae6;
+      --light: #ffc46b;
+      --font: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      --wrap: 860px;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.65;
+      background: var(--night);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    :lang(ja) { line-break: strict; overflow-wrap: break-word; }
+    :lang(zh-Hans) { overflow-wrap: break-word; }
+    :lang(de), :lang(fr), :lang(es) { overflow-wrap: break-word; hyphens: auto; }
+
+    a { color: #b3b6ff; text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 6px; }
+
+    .skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--text); color: var(--night); padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 54px;
+      background: rgba(8, 9, 14, .78);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .bar-in { height: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: var(--text); text-decoration: none; }
+    .logo:hover { color: var(--text); text-decoration: none; }
+    .logo i { font-style: normal; color: var(--sound); }
+    .logo-mark { width: 20px; height: 18px; color: var(--sound); }
+    .bar-links { display: flex; gap: 20px; list-style: none; margin-right: auto; }
+    .bar-links a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .bar-links a:hover, .bar-links a[aria-current="page"] { color: var(--text); }
+    .bar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lang { position: relative; flex: none; }
+    .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 6px; cursor: pointer; color: var(--mute); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.08); }
+    .lang summary svg { width: 16px; height: 16px; flex: none; }
+    .lang-list { position: absolute; right: 0; top: 38px; z-index: 110; min-width: 156px; padding: 6px; list-style: none; border-radius: 10px; background: #1b1c26; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -10px rgba(0,0,0,.8); }
+    .lang-list a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .lang-list a:hover { background: rgba(255,255,255,.08); color: var(--text); }
+    .lang-list a[aria-current="page"] { color: var(--sound); font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 20px;
+      border-radius: 10px; border: 1px solid transparent;
+      font-size: 15px; font-weight: 600; letter-spacing: -.005em;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .16s, border-color .16s;
+    }
+    .btn-primary { background: var(--sound-strong); color: #fff; }
+    .btn-primary:hover { background: #4c4fd9; color: #fff; text-decoration: none; }
+    .btn-quiet { background: rgba(255,255,255,.04); color: var(--text); border-color: var(--line-strong); }
+    .btn-quiet:hover { border-color: #6a6d85; background: rgba(255,255,255,.08); color: var(--text); text-decoration: none; }
+    .btn-small { min-height: 34px; padding: 0 14px; font-size: 13.5px; border-radius: 8px; white-space: nowrap; }
+    .cta-short { display: none; }
+
+    main { max-width: var(--wrap); margin: 0 auto; padding: 104px 24px 88px; }
+
+    .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; font-size: 13.5px; color: var(--mute); margin-bottom: 22px; }
+    .crumb a { color: var(--mute); text-decoration: none; }
+    .crumb a:hover { color: var(--text); text-decoration: underline; }
+    .crumb li + li::before { content: "/"; margin-right: 8px; color: var(--line-strong); }
+
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sound); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.028em; text-wrap: balance; }
+    .lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44em; }
+    .meta-line { margin-top: 14px; font-size: 13.5px; color: var(--mute); }
+
+    .quick-box {
+      margin-top: 32px; padding: 20px 22px; border-radius: 14px;
+      background: linear-gradient(160deg, rgba(87, 90, 230, .14), rgba(23, 24, 34, .92));
+      border: 1px solid rgba(139, 143, 255, .32);
+    }
+    .quick-box strong { display: block; font-size: 14px; letter-spacing: .01em; color: #c9cbff; margin-bottom: 8px; }
+    .quick-box p { color: var(--text); font-size: 16px; line-height: 1.6; }
+
+    article section { margin-top: 44px; }
+    h2 { font-size: clamp(21px, 2.6vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -.018em; margin-bottom: 14px; }
+    h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 22px 0 8px; }
+    article p { color: var(--mute); margin-top: 12px; }
+    article p strong, article li strong { color: var(--text); font-weight: 600; }
+    article ul, article ol { margin: 14px 0 0 22px; color: var(--mute); display: grid; gap: 9px; }
+
+    .note {
+      margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      background: rgba(255, 196, 107, .07); border: 1px solid rgba(255, 196, 107, .32);
+    }
+    .note strong { display: block; font-size: 14.5px; color: var(--light); margin-bottom: 6px; }
+    .note p { margin-top: 0; font-size: 15px; color: var(--text); }
+
+    .table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-soft); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { background: var(--panel); color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody td:first-child { color: var(--text); font-weight: 600; }
+    tbody td { color: var(--mute); }
+
+    .faq { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 34px 18px 0; position: relative; font-size: 16.5px; font-weight: 600; color: var(--text); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 8px; height: 8px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
+    .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
+    .faq details p { margin: 0; padding: 0 32px 18px 0; font-size: 15.5px; color: var(--mute); }
+
+    .cta-box {
+      margin-top: 56px; padding: 28px 26px; border-radius: 18px;
+      background: linear-gradient(150deg, #212238, #12131c 68%);
+      border: 1px solid #3b3d58;
+    }
+    .cta-box h2 { margin-bottom: 10px; font-size: clamp(20px, 2.5vw, 26px); }
+    .cta-box p { margin-top: 0; color: var(--mute); font-size: 15.5px; max-width: 44em; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .guide-grid { margin-top: 32px; display: grid; gap: 18px; }
+    .guide-card {
+      display: block; padding: 22px 24px; border-radius: 16px;
+      background: linear-gradient(160deg, #181924, #11121a 75%);
+      border: 1px solid var(--line); text-decoration: none;
+      transition: border-color .18s, transform .18s;
+    }
+    .guide-card:hover { border-color: var(--sound); transform: translateY(-2px); text-decoration: none; }
+    .guide-card .card-eyebrow { font-size: 12.5px; font-weight: 600; color: var(--sound); margin-bottom: 6px; }
+    .guide-card h2 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+    .guide-card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.55; }
+    .guide-card .card-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: #b3b6ff; }
+
+    .related { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .related h2 { font-size: 18px; margin-bottom: 14px; }
+    .related ul { list-style: none; margin: 0; display: grid; gap: 10px; }
+    .related li { font-size: 15.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 24px 44px; }
+    .foot { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13.5px; color: var(--mute); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
+    .foot a { color: var(--mute); text-decoration: none; }
+    .foot a:hover { color: var(--text); }
+    .foot-lang { flex-basis: 100%; }
+    .foot-lang ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; }
+    .foot-lang a[aria-current="page"] { color: var(--text); }
+
+    @media (max-width: 719px) {
+      body { font-size: 16px; }
+      .bar-in { padding: 0 18px; gap: 12px; }
+      .bar-links { display: none; }
+      .lang-cur { display: none; }
+      .lang summary { width: 30px; padding: 0; justify-content: center; }
+      .cta-long { display: none; }
+      .cta-short { display: inline; }
+      main { padding: 92px 18px 68px; }
+      .cta-box { padding: 22px 20px; }
+      .cta-actions .btn { flex: 1 1 100%; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Mac の HDMI 接続で外部モニターの音量が調整できない？内蔵 HDMI ポートの DDC 制限への対処法",
+  "description": "M1、M2、M3、M4 Mac の内蔵 HDMI ポートで DDC によるモニター音量調整がブロックされることが多い理由と、HDMI スピーカーの音量をキーボードで調整する方法を解説します。",
+  "url": "https://volly.space/ja/guides/mac-hdmi-volume-not-working/",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "ja",
+  "image": "https://volly.space/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Tsuki Inc.",
+    "url": "https://volly.space/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tsuki Inc.",
+    "url": "https://volly.space/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://volly.space/ja/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ガイド",
+      "item": "https://volly.space/ja/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Mac の内蔵 HDMI で音量が調整できない（M1〜M4 Mac mini・MacBook Pro）",
+      "item": "https://volly.space/ja/guides/mac-hdmi-volume-not-working/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "HDMI でテレビやモニターに接続した Mac mini でも Volly は使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ステレオの HDMI 環境の多くでは使えます。内蔵 HDMI ポートでは通常 DDC がブロックされるため、Volly はソフトウェアオーディオプロキシを使って、キーボードからステレオ音量を調整します。14 日間の無料体験で、お使いの Mac mini、ケーブル、ディスプレイの組み合わせをテストしてください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "モニターのヘッドフォン端子にデスクトップスピーカーをつないでいても、ソフトウェア音量は使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。macOS が HDMI、USB-C、DisplayPort のいずれかでモニターにステレオ音声を送り、モニターがその音声を 3.5mm 端子に出力していれば使えます。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+      <symbol id="i-vmeter" viewBox="0 0 18 16" fill="currentColor"><rect x=".7" y="2" width="2.2" height="6" rx="1.1"/><rect x="4.3" y="2" width="2.2" height="9" rx="1.1"/><rect x="7.9" y="2" width="2.2" height="12" rx="1.1"/><rect x="11.5" y="2" width="2.2" height="9" rx="1.1"/><rect x="15.1" y="2" width="2.2" height="6" rx="1.1"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">本文へスキップ</a>
+
+  <header class="bar">
+    <nav class="bar-in" aria-label="メイン">
+      <a href="/ja/" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#i-vmeter"/></svg><span>Volly<i>.</i></span></a>
+      <ul class="bar-links">
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+      </ul>
+      <div class="bar-right">
+        <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">言語: 日本語</span><span class="lang-cur" aria-hidden="true">日本語</span></summary><ul class="lang-list"><li><a href="/guides/mac-hdmi-volume-not-working/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/mac-hdmi-volume-not-working/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/mac-hdmi-volume-not-working/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="/zh-hans/guides/mac-hdmi-volume-not-working/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/mac-hdmi-volume-not-working/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/mac-hdmi-volume-not-working/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/mac-hdmi-volume-not-working/" lang="fr" hreflang="fr">Français</a></li></ul></details>
+        <a class="btn btn-primary btn-small" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=ja"><span class="cta-long">14日間無料で試す</span><span class="cta-short">無料で試す</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav aria-label="パンくずリスト">
+      <ol class="crumb">
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li aria-current="page">Mac の内蔵 HDMI で音量が調整できない（M1〜M4 Mac mini・MacBook Pro）</li>
+      </ol>
+    </nav>
+    <article>
+      <div class="eyebrow">HDMI と DDC</div>
+      <h1>Mac の HDMI 接続で外部モニターの音量が調整できない？内蔵 HDMI ポートの DDC 制限への対処法</h1>
+      <p class="lede">多くの Mac mini や MacBook Pro のユーザーが、内蔵 HDMI ポートにディスプレイを直接つないだあとで、macOS でも DDC の音量ユーティリティでもモニターのスピーカー音量を変えられないことに気づきます。</p>
+      <p class="meta-line">更新日: <time datetime="2026-12-09">2026-12-09</time></p>
+      <div class="quick-box">
+        <strong>要点</strong>
+        <p>Mac の内蔵 HDMI ポートに接続したモニターは、通常 DDC/CI で制御できません。選択肢は 2 つです。モニターが USB-C/DisplayPort 接続で DDC に対応しているならその接続に切り替えるか、HDMI ケーブルはそのままにして、ソフトウェア音量のルーティング（Volly Audio など）で Mac のキーボードからステレオ音量を調整するかです。</p>
+      </div>
+      <section>
+        <h2>Mac の内蔵 HDMI ポートが USB-C や DisplayPort と異なる理由</h2>
+        <p>多くの Apple Silicon Mac（M1、M2、M3、M4 の Mac mini や MacBook Pro を含む）では、内蔵 HDMI ポートが外部ディスプレイへ DDC/CI コマンドを確実には伝えません。DisplayPort や USB-C では DDC の音量コマンドを受け付けるまったく同じモニターでも、Mac の HDMI ポートにつなぐと DDC による音量や明るさの調整が反応しなくなることがよくあります。</p>
+        <p>同時に、HDMI では CEC に対応しない固定レベルのデジタルストリームが送られるため、macOS は HDMI 音声に対して標準の「出力音量」スライダーをロックします。</p>
+      </section>
+      <section>
+        <h2>方法 1：HDMI ケーブルのままソフトウェア音量を使う</h2>
+        <p>内蔵 HDMI ポートを使う必要がある場合（たとえば Mac mini の Thunderbolt/USB-C ポートを空けておきたい場合や、モニターやテレビに HDMI しかない場合）は、ソフトウェア音量なら DDC をまったく使わずに済みます。</p>
+        <ul>
+          <li>モニター本体のボタンやリモコンで、モニター自体のスピーカー音量を一度だけ設定します（60%〜80% 程度にしておくと十分な調整幅があります）。</li>
+          <li>Volly はステレオ音声をローカルの仮想出力デバイス Volly Audio に通し、Mac 内で音量レベルを調整してから、HDMI でモニターへ送ります。</li>
+          <li>Mac のキーボードの音量を上げるキー、下げるキー、消音キーが、おなじみの画面表示（HUD）とともに使えます。</li>
+        </ul>
+        <aside class="note">
+          <strong>ステレオ出力のみ対応</strong>
+          <p>Volly のソフトウェア音量はステレオ出力でのみ機能します。マルチチャンネル出力（5.1/7.1 の AV アンプなど、2 チャンネルを超える出力）は変更しません。</p>
+        </aside>
+      </section>
+      <section>
+        <h2>方法 2：内蔵 HDMI から USB-C または DisplayPort に切り替える</h2>
+        <p>音量に加えて DDC によるハードウェアの明るさ調整も使いたい場合は、USB-C to DisplayPort ケーブルや USB-C ディスプレイケーブルで直接つなぐと、DDC/CI 通信が復活することがよくあります。ただし、モニターのファームウェア自体が DDC に対応していることが前提です。</p>
+        <p>なお、USB-C や DisplayPort で接続していても、省エネ、ダイナミックコントラスト、HDR など一部のモニターの OSD 設定が DDC コマンドをブロックする場合があります。DDC が応答しない場合、Volly は自動的にソフトウェア音量に切り替えます。</p>
+      </section>
+      <section>
+        <h2>HDMI 環境で確認すること</h2>
+        <ol>
+          <li>お使いの Mac が macOS 14（Sonoma）以降を搭載した Apple Silicon Mac（M1 以降）であることを確認します。</li>
+          <li>Volly の 14 日間無料体験版をダウンロードし、求められたらログイン項目、アクセシビリティ（キーボードの音量キー用）、オーディオドライバを許可します。</li>
+          <li>購入する前に、体験期間中に HDMI 接続で音量キー、消音、スリープと復帰をテストします。</li>
+        </ol>
+      </section>
+      <section class="faq">
+        <h2>よくある質問</h2>
+        <details open>
+          <summary>HDMI でテレビやモニターに接続した Mac mini でも Volly は使えますか？</summary>
+          <p>ステレオの HDMI 環境の多くでは使えます。内蔵 HDMI ポートでは通常 DDC がブロックされるため、Volly はソフトウェアオーディオプロキシを使って、キーボードからステレオ音量を調整します。14 日間の無料体験で、お使いの Mac mini、ケーブル、ディスプレイの組み合わせをテストしてください。</p>
+        </details>
+        <details>
+          <summary>モニターのヘッドフォン端子にデスクトップスピーカーをつないでいても、ソフトウェア音量は使えますか？</summary>
+          <p>はい。macOS が HDMI、USB-C、DisplayPort のいずれかでモニターにステレオ音声を送り、モニターがその音声を 3.5mm 端子に出力していれば使えます。</p>
+        </details>
+      </section>
+    </article>
+    <section class="cta-box">
+      <h2>お使いの Mac と外部モニターで Volly を 14 日間無料でお試しください</h2>
+      <p>カード不要、自動課金なし。まずはお使いの環境で、音声、キーボードの音量キー、明るさ、スリープと復帰を確認してください。macOS 14 以降を搭載した Apple Silicon Mac（M1 以降）が必要です。使い続ける場合は US$9 の買い切りです。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=ja">14日間無料で試す</a>
+        <a class="btn btn-quiet" href="/ja/#paths">Volly のしくみを見る</a>
+      </div>
+    </section>
+    <nav class="related" aria-label="外部モニターの音声に関するその他のガイド">
+      <h2>外部モニターの音声に関するその他のガイド</h2>
+      <ul>
+        <li><a href="/ja/guides/mac-external-monitor-volume-greyed-out/">Mac の外部モニター音量がグレーアウトする原因と対処法</a></li>
+        <li><a href="/ja/guides/monitorcontrol-volume-not-working/">MonitorControl で音量が効かない？Volly と MonitorControl の比較</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>© 2026 Tsuki Inc. 無断転載を禁じます。</div>
+      <ul class="footer-links">
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/ja/guides/">ガイド</a></li>
+        <li><a href="mailto:admin@tsuki-inc.net">サポート</a></li>
+        <li><a href="/privacy/" hreflang="en">プライバシーポリシー (英語)</a></li>
+        <li><a href="/terms/" hreflang="en">利用規約 (英語)</a></li>
+        <li><a href="/refund/" hreflang="en">返金ポリシー (英語)</a></li>
+      </ul>
+      <nav class="foot-lang" aria-label="言語"><ul><li><a href="/guides/mac-hdmi-volume-not-working/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/mac-hdmi-volume-not-working/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/mac-hdmi-volume-not-working/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="/zh-hans/guides/mac-hdmi-volume-not-working/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/mac-hdmi-volume-not-working/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/mac-hdmi-volume-not-working/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/mac-hdmi-volume-not-working/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
+    </div>
+  </footer>
+</body>
+</html>

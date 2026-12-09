@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume d&#x27;un écran externe sur Mac : guides et solutions — Volly</title>
+  <meta name="description" content="Volume grisé, touches de volume inactives, limite DDC en HDMI : nos guides de dépannage et comparatifs pour régler le son d&#x27;un écran externe sur Mac.">
+  <link rel="canonical" href="https://volly.space/fr/guides/">
+  <link rel="alternate" hreflang="en" href="https://volly.space/guides/">
+  <link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/">
+  <link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/">
+  <link rel="alternate" hreflang="de" href="https://volly.space/de/guides/">
+  <link rel="alternate" hreflang="es" href="https://volly.space/es/guides/">
+  <link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/">
+  <link rel="alternate" hreflang="x-default" href="https://volly.space/guides/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Volly">
+  <meta property="og:title" content="Volume d&#x27;un écran externe sur Mac : guides et solutions — Volly">
+  <meta property="og:description" content="Volume grisé, touches de volume inactives, limite DDC en HDMI : nos guides de dépannage et comparatifs pour régler le son d&#x27;un écran externe sur Mac.">
+  <meta property="og:url" content="https://volly.space/fr/guides/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:image" content="https://volly.space/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Volly. Volume et luminosité de l&#x27;écran depuis votre clavier. Apple Silicon, macOS 14 ou ultérieur, US$9 en paiement unique.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volume d&#x27;un écran externe sur Mac : guides et solutions — Volly">
+  <meta name="twitter:description" content="Volume grisé, touches de volume inactives, limite DDC en HDMI : nos guides de dépannage et comparatifs pour régler le son d&#x27;un écran externe sur Mac.">
+  <meta name="twitter:image" content="https://volly.space/og-image.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --night: #06070b;
+      --desk: #0e0f16;
+      --panel: #171822;
+      --panel-soft: #12131c;
+      --line: #272935;
+      --line-strong: #3a3c4d;
+      --text: #eeeef4;
+      --mute: #9a9cae;
+      --sound: #8b8fff;
+      --sound-strong: #575ae6;
+      --light: #ffc46b;
+      --font: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      --wrap: 860px;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.65;
+      background: var(--night);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    :lang(ja) { line-break: strict; overflow-wrap: break-word; }
+    :lang(zh-Hans) { overflow-wrap: break-word; }
+    :lang(de), :lang(fr), :lang(es) { overflow-wrap: break-word; hyphens: auto; }
+
+    a { color: #b3b6ff; text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 6px; }
+
+    .skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--text); color: var(--night); padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 54px;
+      background: rgba(8, 9, 14, .78);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .bar-in { height: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: var(--text); text-decoration: none; }
+    .logo:hover { color: var(--text); text-decoration: none; }
+    .logo i { font-style: normal; color: var(--sound); }
+    .logo-mark { width: 20px; height: 18px; color: var(--sound); }
+    .bar-links { display: flex; gap: 20px; list-style: none; margin-right: auto; }
+    .bar-links a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .bar-links a:hover, .bar-links a[aria-current="page"] { color: var(--text); }
+    .bar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lang { position: relative; flex: none; }
+    .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 6px; cursor: pointer; color: var(--mute); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.08); }
+    .lang summary svg { width: 16px; height: 16px; flex: none; }
+    .lang-list { position: absolute; right: 0; top: 38px; z-index: 110; min-width: 156px; padding: 6px; list-style: none; border-radius: 10px; background: #1b1c26; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -10px rgba(0,0,0,.8); }
+    .lang-list a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .lang-list a:hover { background: rgba(255,255,255,.08); color: var(--text); }
+    .lang-list a[aria-current="page"] { color: var(--sound); font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 20px;
+      border-radius: 10px; border: 1px solid transparent;
+      font-size: 15px; font-weight: 600; letter-spacing: -.005em;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .16s, border-color .16s;
+    }
+    .btn-primary { background: var(--sound-strong); color: #fff; }
+    .btn-primary:hover { background: #4c4fd9; color: #fff; text-decoration: none; }
+    .btn-quiet { background: rgba(255,255,255,.04); color: var(--text); border-color: var(--line-strong); }
+    .btn-quiet:hover { border-color: #6a6d85; background: rgba(255,255,255,.08); color: var(--text); text-decoration: none; }
+    .btn-small { min-height: 34px; padding: 0 14px; font-size: 13.5px; border-radius: 8px; white-space: nowrap; }
+    .cta-short { display: none; }
+
+    main { max-width: var(--wrap); margin: 0 auto; padding: 104px 24px 88px; }
+
+    .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; font-size: 13.5px; color: var(--mute); margin-bottom: 22px; }
+    .crumb a { color: var(--mute); text-decoration: none; }
+    .crumb a:hover { color: var(--text); text-decoration: underline; }
+    .crumb li + li::before { content: "/"; margin-right: 8px; color: var(--line-strong); }
+
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sound); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.028em; text-wrap: balance; }
+    .lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44em; }
+    .meta-line { margin-top: 14px; font-size: 13.5px; color: var(--mute); }
+
+    .quick-box {
+      margin-top: 32px; padding: 20px 22px; border-radius: 14px;
+      background: linear-gradient(160deg, rgba(87, 90, 230, .14), rgba(23, 24, 34, .92));
+      border: 1px solid rgba(139, 143, 255, .32);
+    }
+    .quick-box strong { display: block; font-size: 14px; letter-spacing: .01em; color: #c9cbff; margin-bottom: 8px; }
+    .quick-box p { color: var(--text); font-size: 16px; line-height: 1.6; }
+
+    article section { margin-top: 44px; }
+    h2 { font-size: clamp(21px, 2.6vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -.018em; margin-bottom: 14px; }
+    h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 22px 0 8px; }
+    article p { color: var(--mute); margin-top: 12px; }
+    article p strong, article li strong { color: var(--text); font-weight: 600; }
+    article ul, article ol { margin: 14px 0 0 22px; color: var(--mute); display: grid; gap: 9px; }
+
+    .note {
+      margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      background: rgba(255, 196, 107, .07); border: 1px solid rgba(255, 196, 107, .32);
+    }
+    .note strong { display: block; font-size: 14.5px; color: var(--light); margin-bottom: 6px; }
+    .note p { margin-top: 0; font-size: 15px; color: var(--text); }
+
+    .table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-soft); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { background: var(--panel); color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody td:first-child { color: var(--text); font-weight: 600; }
+    tbody td { color: var(--mute); }
+
+    .faq { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 34px 18px 0; position: relative; font-size: 16.5px; font-weight: 600; color: var(--text); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 8px; height: 8px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
+    .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
+    .faq details p { margin: 0; padding: 0 32px 18px 0; font-size: 15.5px; color: var(--mute); }
+
+    .cta-box {
+      margin-top: 56px; padding: 28px 26px; border-radius: 18px;
+      background: linear-gradient(150deg, #212238, #12131c 68%);
+      border: 1px solid #3b3d58;
+    }
+    .cta-box h2 { margin-bottom: 10px; font-size: clamp(20px, 2.5vw, 26px); }
+    .cta-box p { margin-top: 0; color: var(--mute); font-size: 15.5px; max-width: 44em; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .guide-grid { margin-top: 32px; display: grid; gap: 18px; }
+    .guide-card {
+      display: block; padding: 22px 24px; border-radius: 16px;
+      background: linear-gradient(160deg, #181924, #11121a 75%);
+      border: 1px solid var(--line); text-decoration: none;
+      transition: border-color .18s, transform .18s;
+    }
+    .guide-card:hover { border-color: var(--sound); transform: translateY(-2px); text-decoration: none; }
+    .guide-card .card-eyebrow { font-size: 12.5px; font-weight: 600; color: var(--sound); margin-bottom: 6px; }
+    .guide-card h2 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+    .guide-card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.55; }
+    .guide-card .card-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: #b3b6ff; }
+
+    .related { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .related h2 { font-size: 18px; margin-bottom: 14px; }
+    .related ul { list-style: none; margin: 0; display: grid; gap: 10px; }
+    .related li { font-size: 15.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 24px 44px; }
+    .foot { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13.5px; color: var(--mute); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
+    .foot a { color: var(--mute); text-decoration: none; }
+    .foot a:hover { color: var(--text); }
+    .foot-lang { flex-basis: 100%; }
+    .foot-lang ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; }
+    .foot-lang a[aria-current="page"] { color: var(--text); }
+
+    @media (max-width: 719px) {
+      body { font-size: 16px; }
+      .bar-in { padding: 0 18px; gap: 12px; }
+      .bar-links { display: none; }
+      .lang-cur { display: none; }
+      .lang summary { width: 30px; padding: 0; justify-content: center; }
+      .cta-long { display: none; }
+      .cta-short { display: inline; }
+      main { padding: 92px 18px 68px; }
+      .cta-box { padding: 22px 20px; }
+      .cta-actions .btn { flex: 1 1 100%; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Régler le volume d'un écran externe sur Mac : nos guides",
+  "description": "Volume grisé, touches de volume inactives, limite DDC en HDMI : nos guides de dépannage et comparatifs pour régler le son d'un écran externe sur Mac.",
+  "url": "https://volly.space/fr/guides/",
+  "inLanguage": "fr"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://volly.space/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://volly.space/fr/guides/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+      <symbol id="i-vmeter" viewBox="0 0 18 16" fill="currentColor"><rect x=".7" y="2" width="2.2" height="6" rx="1.1"/><rect x="4.3" y="2" width="2.2" height="9" rx="1.1"/><rect x="7.9" y="2" width="2.2" height="12" rx="1.1"/><rect x="11.5" y="2" width="2.2" height="9" rx="1.1"/><rect x="15.1" y="2" width="2.2" height="6" rx="1.1"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="bar">
+    <nav class="bar-in" aria-label="Navigation principale">
+      <a href="/fr/" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#i-vmeter"/></svg><span>Volly<i>.</i></span></a>
+      <ul class="bar-links">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/" aria-current="page">Guides</a></li>
+      </ul>
+      <div class="bar-right">
+        <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">Langue: Français</span><span class="lang-cur" aria-hidden="true">Français</span></summary><ul class="lang-list"><li><a href="/guides/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/" lang="fr" hreflang="fr" aria-current="page">Français</a></li></ul></details>
+        <a class="btn btn-primary btn-small" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=fr"><span class="cta-long">Essai gratuit de 14 jours</span><span class="cta-short">Essai gratuit</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav aria-label="Fil d&#x27;Ariane">
+      <ol class="crumb">
+        <li><a href="/fr/">Accueil</a></li>
+        <li aria-current="page">Guides</li>
+      </ol>
+    </nav>
+    <div class="eyebrow">Guides</div>
+    <h1>Régler le volume d&#x27;un écran externe sur Mac : nos guides</h1>
+    <p class="lede">Des explications concrètes : pourquoi macOS verrouille le volume des haut-parleurs d&#x27;un écran externe en HDMI, USB-C et DisplayPort, et quelle méthode fonctionne vraiment avec votre configuration.</p>
+    <div class="guide-grid">
+      <a class="guide-card" href="/fr/guides/mac-external-monitor-volume-greyed-out/">
+        <div class="card-eyebrow">Dépannage</div>
+        <h2>Volume grisé sur un écran externe Mac : causes et solutions</h2>
+        <p>Pourquoi macOS verrouille le curseur de volume de sortie en HDMI, DisplayPort et Thunderbolt, et comment le volume système, DDC et le volume logiciel règlent le problème.</p>
+        <span class="card-more">Lire le guide →</span>
+      </a>
+      <a class="guide-card" href="/fr/guides/mac-hdmi-volume-not-working/">
+        <div class="card-eyebrow">HDMI et DDC</div>
+        <h2>Volume impossible à régler sur le HDMI intégré du Mac (Mac mini et MacBook Pro M1–M4)</h2>
+        <p>Pourquoi le port HDMI intégré des Mac Apple Silicon bloque généralement le réglage du volume par DDC, et comment régler le volume du son HDMI sans changer de câble.</p>
+        <span class="card-more">Lire le guide →</span>
+      </a>
+      <a class="guide-card" href="/fr/guides/monitorcontrol-volume-not-working/">
+        <div class="card-eyebrow">Comparatif</div>
+        <h2>Le volume ne fonctionne pas avec MonitorControl ? Volly vs MonitorControl</h2>
+        <p>Pourquoi les utilitaires qui reposent uniquement sur DDC échouent sur les ports HDMI intégrés et certains écrans Samsung ou Dell, avec un comparatif honnête entre MonitorControl et Volly.</p>
+        <span class="card-more">Lire le guide →</span>
+      </a>
+    </div>
+    <section class="cta-box">
+      <h2>Testez Volly gratuitement pendant 14 jours avec votre Mac et votre écran externe</h2>
+      <p>Sans carte ni débit automatique. Vérifiez d&#x27;abord le son, les touches de volume du clavier, la luminosité et la veille/réactivation sur votre propre configuration. Nécessite un Mac Apple Silicon (M1 ou ultérieur) sous macOS 14 ou ultérieur. US$9 en paiement unique si vous décidez de le garder.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=fr">Essai gratuit de 14 jours</a>
+        <a class="btn btn-quiet" href="/fr/#paths">Découvrir le fonctionnement de Volly</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>© 2026 Tsuki Inc. Tous droits réservés.</div>
+      <ul class="footer-links">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/">Guides</a></li>
+        <li><a href="mailto:admin@tsuki-inc.net">Assistance</a></li>
+        <li><a href="/privacy/" hreflang="en">Confidentialité (en anglais)</a></li>
+        <li><a href="/terms/" hreflang="en">Conditions (en anglais)</a></li>
+        <li><a href="/refund/" hreflang="en">Remboursement (en anglais)</a></li>
+      </ul>
+      <nav class="foot-lang" aria-label="Langue"><ul><li><a href="/guides/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/" lang="fr" hreflang="fr" aria-current="page">Français</a></li></ul></nav>
+    </div>
+  </footer>
+</body>
+</html>

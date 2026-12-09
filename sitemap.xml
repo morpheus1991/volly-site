@@ -89,6 +89,11 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
   </url>
   <url>
@@ -96,6 +101,71 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ja/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/zh-hans/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/de/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/es/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/fr/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/"/>
   </url>
   <url>
@@ -103,6 +173,11 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
   </url>
   <url>
@@ -110,6 +185,71 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/"/>
   </url>
   <url>
@@ -117,6 +257,11 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
   </url>
   <url>
@@ -124,6 +269,71 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ja/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/de/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/es/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/fr/guides/mac-hdmi-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-hdmi-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-hdmi-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-hdmi-volume-not-working/"/>
   </url>
   <url>
@@ -131,6 +341,11 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
   </url>
   <url>
@@ -138,6 +353,71 @@
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/ja/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/de/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/es/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+  </url>
+  <url>
+    <loc>https://volly.space/fr/guides/monitorcontrol-volume-not-working/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://volly.space/de/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://volly.space/es/guides/monitorcontrol-volume-not-working/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/monitorcontrol-volume-not-working/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://volly.space/guides/monitorcontrol-volume-not-working/"/>
   </url>
   <url><loc>https://volly.space/privacy/</loc><lastmod>2026-12-09</lastmod></url>

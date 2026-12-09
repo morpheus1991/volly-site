@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volume grisé sur un écran externe Mac ? Causes et solutions — Volly</title>
+  <meta name="description" content="Pourquoi macOS grise le curseur de volume et désactive les touches de volume du clavier avec un écran HDMI, USB-C ou DisplayPort, et 3 façons d&#x27;y remédier.">
+  <link rel="canonical" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="en" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="de" href="https://volly.space/de/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="es" href="https://volly.space/es/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="alternate" hreflang="x-default" href="https://volly.space/guides/mac-external-monitor-volume-greyed-out/">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Volly">
+  <meta property="og:title" content="Volume grisé sur un écran externe Mac ? Causes et solutions — Volly">
+  <meta property="og:description" content="Pourquoi macOS grise le curseur de volume et désactive les touches de volume du clavier avec un écran HDMI, USB-C ou DisplayPort, et 3 façons d&#x27;y remédier.">
+  <meta property="og:url" content="https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:image" content="https://volly.space/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Volly. Volume et luminosité de l&#x27;écran depuis votre clavier. Apple Silicon, macOS 14 ou ultérieur, US$9 en paiement unique.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Volume grisé sur un écran externe Mac ? Causes et solutions — Volly">
+  <meta name="twitter:description" content="Pourquoi macOS grise le curseur de volume et désactive les touches de volume du clavier avec un écran HDMI, USB-C ou DisplayPort, et 3 façons d&#x27;y remédier.">
+  <meta name="twitter:image" content="https://volly.space/og-image.png">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070b">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --night: #06070b;
+      --desk: #0e0f16;
+      --panel: #171822;
+      --panel-soft: #12131c;
+      --line: #272935;
+      --line-strong: #3a3c4d;
+      --text: #eeeef4;
+      --mute: #9a9cae;
+      --sound: #8b8fff;
+      --sound-strong: #575ae6;
+      --light: #ffc46b;
+      --font: "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+      --wrap: 860px;
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.65;
+      background: var(--night);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    :lang(ja) { line-break: strict; overflow-wrap: break-word; }
+    :lang(zh-Hans) { overflow-wrap: break-word; }
+    :lang(de), :lang(fr), :lang(es) { overflow-wrap: break-word; hyphens: auto; }
+
+    a { color: #b3b6ff; text-underline-offset: 3px; }
+    a:hover { color: #fff; }
+    svg { display: block; }
+    :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; border-radius: 6px; }
+
+    .skip { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--text); color: var(--night); padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    .bar {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: 54px;
+      background: rgba(8, 9, 14, .78);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .bar-in { height: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 700; letter-spacing: -.03em; color: var(--text); text-decoration: none; }
+    .logo:hover { color: var(--text); text-decoration: none; }
+    .logo i { font-style: normal; color: var(--sound); }
+    .logo-mark { width: 20px; height: 18px; color: var(--sound); }
+    .bar-links { display: flex; gap: 20px; list-style: none; margin-right: auto; }
+    .bar-links a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .bar-links a:hover, .bar-links a[aria-current="page"] { color: var(--text); }
+    .bar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lang { position: relative; flex: none; }
+    .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 6px; cursor: pointer; color: var(--mute); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.08); }
+    .lang summary svg { width: 16px; height: 16px; flex: none; }
+    .lang-list { position: absolute; right: 0; top: 38px; z-index: 110; min-width: 156px; padding: 6px; list-style: none; border-radius: 10px; background: #1b1c26; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -10px rgba(0,0,0,.8); }
+    .lang-list a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .lang-list a:hover { background: rgba(255,255,255,.08); color: var(--text); }
+    .lang-list a[aria-current="page"] { color: var(--sound); font-weight: 600; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 20px;
+      border-radius: 10px; border: 1px solid transparent;
+      font-size: 15px; font-weight: 600; letter-spacing: -.005em;
+      text-decoration: none; cursor: pointer;
+      transition: background-color .16s, border-color .16s;
+    }
+    .btn-primary { background: var(--sound-strong); color: #fff; }
+    .btn-primary:hover { background: #4c4fd9; color: #fff; text-decoration: none; }
+    .btn-quiet { background: rgba(255,255,255,.04); color: var(--text); border-color: var(--line-strong); }
+    .btn-quiet:hover { border-color: #6a6d85; background: rgba(255,255,255,.08); color: var(--text); text-decoration: none; }
+    .btn-small { min-height: 34px; padding: 0 14px; font-size: 13.5px; border-radius: 8px; white-space: nowrap; }
+    .cta-short { display: none; }
+
+    main { max-width: var(--wrap); margin: 0 auto; padding: 104px 24px 88px; }
+
+    .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; font-size: 13.5px; color: var(--mute); margin-bottom: 22px; }
+    .crumb a { color: var(--mute); text-decoration: none; }
+    .crumb a:hover { color: var(--text); text-decoration: underline; }
+    .crumb li + li::before { content: "/"; margin-right: 8px; color: var(--line-strong); }
+
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sound); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.028em; text-wrap: balance; }
+    .lede { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44em; }
+    .meta-line { margin-top: 14px; font-size: 13.5px; color: var(--mute); }
+
+    .quick-box {
+      margin-top: 32px; padding: 20px 22px; border-radius: 14px;
+      background: linear-gradient(160deg, rgba(87, 90, 230, .14), rgba(23, 24, 34, .92));
+      border: 1px solid rgba(139, 143, 255, .32);
+    }
+    .quick-box strong { display: block; font-size: 14px; letter-spacing: .01em; color: #c9cbff; margin-bottom: 8px; }
+    .quick-box p { color: var(--text); font-size: 16px; line-height: 1.6; }
+
+    article section { margin-top: 44px; }
+    h2 { font-size: clamp(21px, 2.6vw, 27px); font-weight: 600; line-height: 1.25; letter-spacing: -.018em; margin-bottom: 14px; }
+    h3 { font-size: 18px; font-weight: 600; line-height: 1.3; margin: 22px 0 8px; }
+    article p { color: var(--mute); margin-top: 12px; }
+    article p strong, article li strong { color: var(--text); font-weight: 600; }
+    article ul, article ol { margin: 14px 0 0 22px; color: var(--mute); display: grid; gap: 9px; }
+
+    .note {
+      margin-top: 18px; padding: 16px 18px; border-radius: 12px;
+      background: rgba(255, 196, 107, .07); border: 1px solid rgba(255, 196, 107, .32);
+    }
+    .note strong { display: block; font-size: 14.5px; color: var(--light); margin-bottom: 6px; }
+    .note p { margin-top: 0; font-size: 15px; color: var(--text); }
+
+    .table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-soft); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: left; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead th { background: var(--panel); color: var(--text); font-weight: 600; font-size: 14px; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody td:first-child { color: var(--text); font-weight: 600; }
+    tbody td { color: var(--mute); }
+
+    .faq { margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .faq details { border-top: 1px solid var(--line); }
+    .faq details:last-child { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 34px 18px 0; position: relative; font-size: 16.5px; font-weight: 600; color: var(--text); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 8px; height: 8px; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); transform: rotate(45deg); transition: transform .2s; }
+    .faq details[open] summary::after { transform: translateY(4px) rotate(225deg); }
+    .faq details p { margin: 0; padding: 0 32px 18px 0; font-size: 15.5px; color: var(--mute); }
+
+    .cta-box {
+      margin-top: 56px; padding: 28px 26px; border-radius: 18px;
+      background: linear-gradient(150deg, #212238, #12131c 68%);
+      border: 1px solid #3b3d58;
+    }
+    .cta-box h2 { margin-bottom: 10px; font-size: clamp(20px, 2.5vw, 26px); }
+    .cta-box p { margin-top: 0; color: var(--mute); font-size: 15.5px; max-width: 44em; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .guide-grid { margin-top: 32px; display: grid; gap: 18px; }
+    .guide-card {
+      display: block; padding: 22px 24px; border-radius: 16px;
+      background: linear-gradient(160deg, #181924, #11121a 75%);
+      border: 1px solid var(--line); text-decoration: none;
+      transition: border-color .18s, transform .18s;
+    }
+    .guide-card:hover { border-color: var(--sound); transform: translateY(-2px); text-decoration: none; }
+    .guide-card .card-eyebrow { font-size: 12.5px; font-weight: 600; color: var(--sound); margin-bottom: 6px; }
+    .guide-card h2 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+    .guide-card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.55; }
+    .guide-card .card-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: #b3b6ff; }
+
+    .related { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .related h2 { font-size: 18px; margin-bottom: 14px; }
+    .related ul { list-style: none; margin: 0; display: grid; gap: 10px; }
+    .related li { font-size: 15.5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 36px 24px 44px; }
+    .foot { max-width: var(--wrap); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 13.5px; color: var(--mute); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
+    .foot a { color: var(--mute); text-decoration: none; }
+    .foot a:hover { color: var(--text); }
+    .foot-lang { flex-basis: 100%; }
+    .foot-lang ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; }
+    .foot-lang a[aria-current="page"] { color: var(--text); }
+
+    @media (max-width: 719px) {
+      body { font-size: 16px; }
+      .bar-in { padding: 0 18px; gap: 12px; }
+      .bar-links { display: none; }
+      .lang-cur { display: none; }
+      .lang summary { width: 30px; padding: 0; justify-content: center; }
+      .cta-long { display: none; }
+      .cta-short { display: inline; }
+      main { padding: 92px 18px 68px; }
+      .cta-box { padding: 22px 20px; }
+      .cta-actions .btn { flex: 1 1 100%; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Volume grisé sur un écran externe Mac ? Pourquoi, et comment y remédier",
+  "description": "Pourquoi macOS grise le curseur de volume et désactive les touches de volume du clavier avec un écran HDMI, USB-C ou DisplayPort, et 3 façons d'y remédier.",
+  "url": "https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "inLanguage": "fr",
+  "image": "https://volly.space/og-image.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Tsuki Inc.",
+    "url": "https://volly.space/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Tsuki Inc.",
+    "url": "https://volly.space/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://volly.space/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://volly.space/fr/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Volume grisé sur un écran externe Mac : causes et solutions",
+      "item": "https://volly.space/fr/guides/mac-external-monitor-volume-greyed-out/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "fr",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Pourquoi la luminosité fonctionne-t-elle sur mon moniteur, mais pas le volume, voire aucun des deux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La luminosité du moniteur et le volume matériel reposent tous deux sur DDC/CI. Si votre Mac est branché sur un port HDMI intégré ou sur une station d'accueil qui supprime les commandes DDC, les réglages DDC échouent. Le volume logiciel fonctionne indépendamment de DDC, en ajustant le flux audio avant qu'il ne quitte votre Mac."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Le volume logiciel fonctionne-t-il avec un ampli home cinéma en son surround 5.1 ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le volume logiciel de Volly ne prend en charge que les sorties stéréo (2 canaux) et laisse inchangées les sorties de plus de deux canaux."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je supprimer proprement le pilote audio virtuel si je désinstalle Volly ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Choisissez Désinstaller Volly… dans le menu Volly : le son bascule vers une sortie physique muette, puis le pilote audio, le service en arrière-plan et l'élément d'ouverture sont supprimés en une seule étape."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+      <symbol id="i-vmeter" viewBox="0 0 18 16" fill="currentColor"><rect x=".7" y="2" width="2.2" height="6" rx="1.1"/><rect x="4.3" y="2" width="2.2" height="9" rx="1.1"/><rect x="7.9" y="2" width="2.2" height="12" rx="1.1"/><rect x="11.5" y="2" width="2.2" height="9" rx="1.1"/><rect x="15.1" y="2" width="2.2" height="6" rx="1.1"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="bar">
+    <nav class="bar-in" aria-label="Navigation principale">
+      <a href="/fr/" class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#i-vmeter"/></svg><span>Volly<i>.</i></span></a>
+      <ul class="bar-links">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/">Guides</a></li>
+      </ul>
+      <div class="bar-right">
+        <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">Langue: Français</span><span class="lang-cur" aria-hidden="true">Français</span></summary><ul class="lang-list"><li><a href="/guides/mac-external-monitor-volume-greyed-out/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/mac-external-monitor-volume-greyed-out/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/mac-external-monitor-volume-greyed-out/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/mac-external-monitor-volume-greyed-out/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/mac-external-monitor-volume-greyed-out/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/mac-external-monitor-volume-greyed-out/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/mac-external-monitor-volume-greyed-out/" lang="fr" hreflang="fr" aria-current="page">Français</a></li></ul></details>
+        <a class="btn btn-primary btn-small" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=fr"><span class="cta-long">Essai gratuit de 14 jours</span><span class="cta-short">Essai gratuit</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav aria-label="Fil d&#x27;Ariane">
+      <ol class="crumb">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/">Guides</a></li>
+        <li aria-current="page">Volume grisé sur un écran externe Mac : causes et solutions</li>
+      </ol>
+    </nav>
+    <article>
+      <div class="eyebrow">Dépannage</div>
+      <h1>Volume grisé sur un écran externe Mac ? Pourquoi, et comment y remédier</h1>
+      <p class="lede">Branchez un écran externe sur un MacBook ou un Mac mini : bien souvent, les touches de volume du clavier ne répondent plus et le curseur de volume de sortie de macOS devient gris. Voici pourquoi macOS se comporte ainsi, et comment retrouver le réglage du volume au clavier.</p>
+      <p class="meta-line">Mis à jour: <time datetime="2026-12-09">2026-12-09</time></p>
+      <div class="quick-box">
+        <strong>En bref</strong>
+        <p>macOS traite le son envoyé en HDMI, DisplayPort et Thunderbolt comme un flux numérique à niveau fixe et ne prend pas en charge HDMI-CEC. Pour régler le volume depuis le clavier de votre Mac, il vous faut soit des commandes matérielles DDC/CI envoyées par le câble de l&#x27;écran, soit un proxy audio logiciel qui abaisse le signal stéréo avant qu&#x27;il n&#x27;atteigne le moniteur.</p>
+      </div>
+      <section>
+        <h2>Pourquoi macOS désactive le curseur de volume avec un écran externe</h2>
+        <p>Quand votre Mac envoie le son aux haut-parleurs intégrés ou à un casque, macOS contrôle directement l&#x27;amplificateur. En HDMI, USB-C (DisplayPort Alt Mode), DisplayPort ou Thunderbolt, macOS transmet un flux audio numérique à niveau fixe et compte sur le moniteur lui-même pour gérer l&#x27;amplification.</p>
+        <p>Comme Apple n&#x27;implémente pas HDMI-CEC sur les Mac, macOS verrouille le curseur Volume de sortie dans Réglages Système et ignore les touches de volume de votre clavier. Cela concerne les MacBook Air, MacBook Pro, Mac mini, Mac Studio et iMac sous macOS 14 Sonoma et versions ultérieures.</p>
+      </section>
+      <section>
+        <h2>3 façons de régler le volume d&#x27;un écran externe sur Mac</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Méthode</th><th>Fonctionnement</th><th>Idéal pour</th><th>Principales limites</th></tr></thead>
+            <tbody>
+              <tr><td>1. Volume système</td><td>macOS modifie nativement le gain de sortie.</td><td>Haut-parleurs intégrés, casques, DAC USB, certains écrans Apple.</td><td>Désactivé par macOS sur la plupart des moniteurs HDMI, DisplayPort et USB-C.</td></tr>
+              <tr><td>2. Volume du moniteur (DDC/CI)</td><td>Envoie des commandes de volume au moniteur par le câble de l&#x27;écran.</td><td>Moniteurs USB-C ou DisplayPort qui exposent le réglage audio par DDC.</td><td>Généralement bloqué sur les ports HDMI intégrés des Mac ; certains réglages OSD ou modèles de moniteur ignorent DDC.</td></tr>
+              <tr><td>3. Volume logiciel</td><td>Fait passer le son stéréo par un périphérique de sortie virtuel et ajuste le gain avant de l&#x27;envoyer au moniteur.</td><td>Moniteurs branchés sur le port HDMI intégré et écrans sur lesquels DDC ne fonctionne pas.</td><td>Nécessite un pilote audio local ; sorties stéréo uniquement (les sorties de plus de 2 canaux restent inchangées).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Si vous n&#x27;essayez qu&#x27;un utilitaire basé sur DDC et que votre moniteur ou votre port HDMI bloque DDC, le curseur de volume reste bloqué. Associer DDC à un volume logiciel de secours automatique couvre bien plus de configurations réelles.</p>
+      </section>
+      <section>
+        <h2>Vérifications rapides avant d&#x27;installer quoi que ce soit</h2>
+        <ol>
+          <li>Vérifiez que la bonne sortie est sélectionnée dans Réglages Système &gt; Son &gt; Sortie (le nom de votre moniteur, pas les haut-parleurs du Mac).</li>
+          <li>Ouvrez le menu à l&#x27;écran du moniteur (OSD) et réglez le volume de ses haut-parleurs à un niveau de base confortable (environ 50 à 80 %) si vous comptez utiliser le volume logiciel : vous gardez ainsi de la marge sans distorsion.</li>
+          <li>Si vous voulez le réglage par DDC, vérifiez si l&#x27;économie d&#x27;énergie (Eco Saving), le contraste dynamique (Dynamic Contrast) ou le HDR est activé dans l&#x27;OSD du moniteur : ces réglages peuvent bloquer les commandes DDC sur plusieurs modèles Samsung, Dell et LG.</li>
+          <li>Si la sortie audio 3.5mm de votre moniteur est reliée à des enceintes de bureau, n&#x27;oubliez pas que macOS la voit toujours comme la sortie audio HDMI/DisplayPort du moniteur.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Comment Volly gère automatiquement les trois méthodes</h2>
+        <p>Volly est une app de barre des menus pour les Mac Apple Silicon (M1, M2, M3, M4 ou ultérieur) sous macOS 14 ou ultérieur. Pour chaque sortie audio, le mode automatique essaie d&#x27;abord le volume système, puis le volume du moniteur (DDC), et se rabat sur Volly Audio (volume logiciel) lorsque le moniteur ne peut pas être contrôlé directement.</p>
+        <aside class="note">
+          <strong>Testez votre configuration pendant l&#x27;essai gratuit de 14 jours</strong>
+          <p>Le firmware des écrans, les câbles, les stations d&#x27;accueil et les mises à jour de macOS varient énormément. Volly propose un essai gratuit de 14 jours avec toutes les fonctions et sans carte : vous pouvez vérifier les touches de volume, la luminosité et la veille/réactivation sur votre propre Mac et votre moniteur avant de payer US$9 en une seule fois.</p>
+        </aside>
+      </section>
+      <section class="faq">
+        <h2>Questions fréquentes</h2>
+        <details open>
+          <summary>Pourquoi la luminosité fonctionne-t-elle sur mon moniteur, mais pas le volume, voire aucun des deux ?</summary>
+          <p>La luminosité du moniteur et le volume matériel reposent tous deux sur DDC/CI. Si votre Mac est branché sur un port HDMI intégré ou sur une station d&#x27;accueil qui supprime les commandes DDC, les réglages DDC échouent. Le volume logiciel fonctionne indépendamment de DDC, en ajustant le flux audio avant qu&#x27;il ne quitte votre Mac.</p>
+        </details>
+        <details>
+          <summary>Le volume logiciel fonctionne-t-il avec un ampli home cinéma en son surround 5.1 ?</summary>
+          <p>Non. Le volume logiciel de Volly ne prend en charge que les sorties stéréo (2 canaux) et laisse inchangées les sorties de plus de deux canaux.</p>
+        </details>
+        <details>
+          <summary>Puis-je supprimer proprement le pilote audio virtuel si je désinstalle Volly ?</summary>
+          <p>Oui. Choisissez Désinstaller Volly… dans le menu Volly : le son bascule vers une sortie physique muette, puis le pilote audio, le service en arrière-plan et l&#x27;élément d&#x27;ouverture sont supprimés en une seule étape.</p>
+        </details>
+      </section>
+    </article>
+    <section class="cta-box">
+      <h2>Testez Volly gratuitement pendant 14 jours avec votre Mac et votre écran externe</h2>
+      <p>Sans carte ni débit automatique. Vérifiez d&#x27;abord le son, les touches de volume du clavier, la luminosité et la veille/réactivation sur votre propre configuration. Nécessite un Mac Apple Silicon (M1 ou ultérieur) sous macOS 14 ou ultérieur. US$9 en paiement unique si vous décidez de le garder.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=fr">Essai gratuit de 14 jours</a>
+        <a class="btn btn-quiet" href="/fr/#paths">Découvrir le fonctionnement de Volly</a>
+      </div>
+    </section>
+    <nav class="related" aria-label="Autres guides sur le son des écrans externes">
+      <h2>Autres guides sur le son des écrans externes</h2>
+      <ul>
+        <li><a href="/fr/guides/mac-hdmi-volume-not-working/">Volume impossible à régler sur le HDMI intégré du Mac (Mac mini et MacBook Pro M1–M4)</a></li>
+        <li><a href="/fr/guides/monitorcontrol-volume-not-working/">Le volume ne fonctionne pas avec MonitorControl ? Volly vs MonitorControl</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>© 2026 Tsuki Inc. Tous droits réservés.</div>
+      <ul class="footer-links">
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/guides/">Guides</a></li>
+        <li><a href="mailto:admin@tsuki-inc.net">Assistance</a></li>
+        <li><a href="/privacy/" hreflang="en">Confidentialité (en anglais)</a></li>
+        <li><a href="/terms/" hreflang="en">Conditions (en anglais)</a></li>
+        <li><a href="/refund/" hreflang="en">Remboursement (en anglais)</a></li>
+      </ul>
+      <nav class="foot-lang" aria-label="Langue"><ul><li><a href="/guides/mac-external-monitor-volume-greyed-out/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/mac-external-monitor-volume-greyed-out/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/ja/guides/mac-external-monitor-volume-greyed-out/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/mac-external-monitor-volume-greyed-out/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/mac-external-monitor-volume-greyed-out/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/mac-external-monitor-volume-greyed-out/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/mac-external-monitor-volume-greyed-out/" lang="fr" hreflang="fr" aria-current="page">Français</a></li></ul></nav>
+    </div>
+  </footer>
+</body>
+</html>

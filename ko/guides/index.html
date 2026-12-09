@@ -8,6 +8,11 @@
   <link rel="canonical" href="https://volly.space/ko/guides/">
   <link rel="alternate" hreflang="en" href="https://volly.space/guides/">
   <link rel="alternate" hreflang="ko" href="https://volly.space/ko/guides/">
+  <link rel="alternate" hreflang="ja" href="https://volly.space/ja/guides/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://volly.space/zh-hans/guides/">
+  <link rel="alternate" hreflang="de" href="https://volly.space/de/guides/">
+  <link rel="alternate" hreflang="es" href="https://volly.space/es/guides/">
+  <link rel="alternate" hreflang="fr" href="https://volly.space/fr/guides/">
   <link rel="alternate" hreflang="x-default" href="https://volly.space/guides/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -18,6 +23,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
   <meta property="og:image" content="https://volly.space/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -59,6 +69,9 @@
     }
 
     :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+    :lang(ja) { line-break: strict; overflow-wrap: break-word; }
+    :lang(zh-Hans) { overflow-wrap: break-word; }
+    :lang(de), :lang(fr), :lang(es) { overflow-wrap: break-word; hyphens: auto; }
 
     a { color: #b3b6ff; text-underline-offset: 3px; }
     a:hover { color: #fff; }
@@ -83,8 +96,16 @@
     .bar-links a { color: var(--mute); text-decoration: none; font-size: 14px; font-weight: 500; }
     .bar-links a:hover, .bar-links a[aria-current="page"] { color: var(--text); }
     .bar-right { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-    .lang-pill { padding: 5px 10px; border-radius: 7px; border: 1px solid var(--line); color: var(--mute); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-    .lang-pill:hover { color: var(--text); border-color: var(--line-strong); text-decoration: none; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .lang { position: relative; flex: none; }
+    .lang summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px; border-radius: 6px; cursor: pointer; color: var(--mute); font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary:hover, .lang[open] summary { color: var(--text); background: rgba(255,255,255,.08); }
+    .lang summary svg { width: 16px; height: 16px; flex: none; }
+    .lang-list { position: absolute; right: 0; top: 38px; z-index: 110; min-width: 156px; padding: 6px; list-style: none; border-radius: 10px; background: #1b1c26; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 20px 50px -10px rgba(0,0,0,.8); }
+    .lang-list a { display: block; padding: 7px 10px; border-radius: 6px; color: var(--text); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .lang-list a:hover { background: rgba(255,255,255,.08); color: var(--text); }
+    .lang-list a[aria-current="page"] { color: var(--sound); font-weight: 600; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -184,11 +205,16 @@
     .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; }
     .foot a { color: var(--mute); text-decoration: none; }
     .foot a:hover { color: var(--text); }
+    .foot-lang { flex-basis: 100%; }
+    .foot-lang ul { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; }
+    .foot-lang a[aria-current="page"] { color: var(--text); }
 
     @media (max-width: 719px) {
       body { font-size: 16px; }
       .bar-in { padding: 0 18px; gap: 12px; }
       .bar-links { display: none; }
+      .lang-cur { display: none; }
+      .lang summary { width: 30px; padding: 0; justify-content: center; }
       .cta-long { display: none; }
       .cta-short { display: inline; }
       main { padding: 92px 18px 68px; }
@@ -231,6 +257,7 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
       <symbol id="i-vmeter" viewBox="0 0 18 16" fill="currentColor"><rect x=".7" y="2" width="2.2" height="6" rx="1.1"/><rect x="4.3" y="2" width="2.2" height="9" rx="1.1"/><rect x="7.9" y="2" width="2.2" height="12" rx="1.1"/><rect x="11.5" y="2" width="2.2" height="9" rx="1.1"/><rect x="15.1" y="2" width="2.2" height="6" rx="1.1"/></symbol>
     </defs>
   </svg>
@@ -245,7 +272,7 @@
         <li><a href="/ko/guides/" aria-current="page">가이드</a></li>
       </ul>
       <div class="bar-right">
-        <a class="lang-pill" href="/guides/" lang="en" hreflang="en">English</a>
+        <details class="lang"><summary><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="sr">언어: 한국어</span><span class="lang-cur" aria-hidden="true">한국어</span></summary><ul class="lang-list"><li><a href="/guides/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li><li><a href="/ja/guides/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/" lang="fr" hreflang="fr">Français</a></li></ul></details>
         <a class="btn btn-primary btn-small" href="https://volly-telemetry.morpheus1991.workers.dev/d/v1.6?lang=ko"><span class="cta-long">14일 무료 체험</span><span class="cta-short">무료 체험</span></a>
       </div>
     </nav>
@@ -302,6 +329,7 @@
         <li><a href="/terms/" hreflang="en">이용약관 (영문)</a></li>
         <li><a href="/refund/" hreflang="en">환불 정책 (영문)</a></li>
       </ul>
+      <nav class="foot-lang" aria-label="언어"><ul><li><a href="/guides/" lang="en" hreflang="en">English</a></li><li><a href="/ko/guides/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li><li><a href="/ja/guides/" lang="ja" hreflang="ja">日本語</a></li><li><a href="/zh-hans/guides/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li><li><a href="/de/guides/" lang="de" hreflang="de">Deutsch</a></li><li><a href="/es/guides/" lang="es" hreflang="es">Español</a></li><li><a href="/fr/guides/" lang="fr" hreflang="fr">Français</a></li></ul></nav>
     </div>
   </footer>
 </body>
