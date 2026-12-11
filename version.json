@@ -1,7 +1,7 @@
 {
-  "version": "1.6",
+  "version": "1.6.1",
   "min_macos": "14.0",
-  "download_url": "https://github.com/morpheus1991/volly-site/releases/download/v1.6/Volly-1.6.dmg",
+  "download_url": "https://github.com/morpheus1991/volly-site/releases/download/v1.6.1/Volly-1.6.1.dmg",
   "download_redirect_base": "https://volly-telemetry.morpheus1991.workers.dev",
-  "release_url": "https://github.com/morpheus1991/volly-site/releases/tag/v1.6"
+  "release_url": "https://github.com/morpheus1991/volly-site/releases/tag/v1.6.1"
 }
